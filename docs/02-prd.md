@@ -80,7 +80,7 @@ v2는 Next.js와 직접 만든 백엔드로 다시 만들어 **모바일에서 �
 | 영역 | 선택 | 결정 기록 |
 | --- | --- | --- |
 | 프론트엔드 | Next.js (App Router), TypeScript | |
-| 스타일 | `[확인 필요]` CSS Modules 또는 Tailwind | |
+| 스타일 | Tailwind CSS, 아이콘 Lucide | [ADR-0005](adr/0005-tailwind-lucide.md) |
 | 백엔드 | Next.js Route Handlers + Prisma | [ADR-0002](adr/0002-backend-route-handlers-prisma.md) |
 | DB | PostgreSQL (관리형, 예: Neon) | [ADR-0002](adr/0002-backend-route-handlers-prisma.md) |
 | 인증 | Auth.js 소셜 로그인 (카카오·구글) | [ADR-0003](adr/0003-auth-social-login.md) |
@@ -118,7 +118,6 @@ v2는 Next.js와 직접 만든 백엔드로 다시 만들어 **모바일에서 �
 
 ## 9. 열린 질문
 
-- [ ] 스타일링 방식(CSS Modules / Tailwind)
 - [ ] 푸시 알림 발송 방식(APNs 직접 연동 또는 Firebase Cloud Messaging)
 - [ ] 파일 업로드 저장소와 용량 제한
 - [ ] 관리자 화면을 같은 앱 안(`/admin`)에 둘지 분리할지
