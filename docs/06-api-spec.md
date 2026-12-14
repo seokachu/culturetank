@@ -15,7 +15,7 @@ flowchart LR
     CRON[예약 작업] --> RH
     RH --> SV
     SV --> DB[(PostgreSQL<br/>Prisma)]
-    SV --> ST[(파일 저장소)]
+    SV --> ST[(Cloudflare R2)]
     SV --> PUSH[APNs / FCM]
 ```
 
@@ -266,13 +266,13 @@ API-010 항목에 `time`, `target`, `fee`, `contact`, `content`, `favoriteCount`
 
 ### API-041 `POST /api/uploads` · API-046 `POST /api/uploads/{id}/complete`
 
-파일은 서버를 거치지 않고 저장소로 바로 올린다. 서버리스 환경은 요청 본문 크기 제한(Vercel 기준 4.5MB)이 있어서 10MB 파일을 서버로 받을 수 없기 때문이다. `[확인 필요: 저장소 결정 후 방식 확정]`
+파일은 서버를 거치지 않고 저장소로 바로 올린다. 서버리스 환경은 요청 본문 크기 제한(Vercel 기준 4.5MB)이 있어서 10MB 파일을 서버로 받을 수 없기 때문이다. 저장소는 Cloudflare R2([ADR-0006](adr/0006-file-storage-r2.md)).
 
 ```mermaid
 sequenceDiagram
     participant C as 브라우저·앱
     participant A as /api/uploads
-    participant S as 파일 저장소
+    participant S as Cloudflare R2
     C->>A: 1. POST /api/uploads (파일 이름, 형식, 크기, 용도)
     A->>A: 형식·용량·요청 제한 확인, Attachment 행 생성
     A-->>C: attachmentId, 업로드 주소(몇 분만 유효)
@@ -479,7 +479,7 @@ PATCH는 보낸 필드만 바꾼다. **Response 200**: 바뀐 전체 설정.
 
 ## 5. 열린 질문
 
-- [ ] 파일 저장소 결정 (업로드 방식이 여기에 따라 달라짐)
+- [x] 파일 저장소: Cloudflare R2 ([ADR-0006](adr/0006-file-storage-r2.md))
 - [ ] 예약 작업 실행 방법 (Vercel Cron 등, 배포처와 함께 결정)
 - [ ] 요청 제한 저장 위치 (DB 테이블 / Redis)
 - [ ] 공지·행사 본문 형식 (HTML / 마크다운) — 에디터 선택과 함께 결정

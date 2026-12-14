@@ -84,7 +84,7 @@ v2는 Next.js와 직접 만든 백엔드로 다시 만들어 **모바일에서 �
 | 백엔드 | Next.js Route Handlers + Prisma | [ADR-0002](adr/0002-backend-route-handlers-prisma.md) |
 | DB | PostgreSQL (관리형, 예: Neon) | [ADR-0002](adr/0002-backend-route-handlers-prisma.md) |
 | 인증 | Auth.js 소셜 로그인 (카카오·구글) | [ADR-0003](adr/0003-auth-social-login.md) |
-| 파일 저장 | `[확인 필요]` 예: Vercel Blob, Cloudflare R2 | |
+| 파일 저장 | Cloudflare R2 | [ADR-0006](adr/0006-file-storage-r2.md) |
 | 입력값 검증 | Zod | |
 | 앱 | iOS 웹뷰 앱, App Store 배포 (`[확인 필요]` Capacitor 또는 React Native WebView) | |
 | 배포 | `[확인 필요]` 예: Vercel | |
@@ -119,6 +119,6 @@ v2는 Next.js와 직접 만든 백엔드로 다시 만들어 **모바일에서 �
 ## 9. 열린 질문
 
 - [ ] 푸시 알림 발송 방식(APNs 직접 연동 또는 Firebase Cloud Messaging)
-- [ ] 파일 업로드 저장소와 용량 제한
+- [ ] 파일 용량 제한 확정 (문의 10MB·3개로 가정)
 - [ ] 관리자 화면을 같은 앱 안(`/admin`)에 둘지 분리할지
 - [ ] 목표 완료 시점
