@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>문화비축기지 v2 관리자 와이어프레임</title><style>
+body{margin:0;font-family:var(--font-sans,-apple-system,"Apple SD Gothic Neo",sans-serif);background:var(--background,#fff);color:var(--foreground,#171717)}
+.intro{font-size:13px;color:var(--muted-foreground,#666);margin:0 0 12px;line-height:1.6}
+.scr{margin:0 0 28px}.scr h3{font-size:14px;margin:0 0 6px}.scr h3 small{font-weight:400;color:var(--muted-foreground,#666)}
+.win{border:2px solid #444;border-radius:12px;background:#fff;color:#333;font-size:11px;overflow:hidden;position:relative;min-width:640px}
+.wrap{overflow-x:auto}
+.bar{height:22px;background:#eee;border-bottom:1px solid #ccc;display:flex;align-items:center;gap:5px;padding:0 10px}.bar i{width:8px;height:8px;border-radius:50%;background:#bbb}.bar span{margin-left:10px;background:#fff;border-radius:4px;padding:1px 10px;font-size:9px;color:#888;flex:1;max-width:300px}
+.hd{display:flex;align-items:center;gap:22px;padding:10px 28px;border-bottom:1px solid #ddd;position:relative}
+.logo{width:96px;height:16px;background:#bbb;border-radius:3px}
+.sp{flex:1}.ic{width:16px;height:16px;border:1.5px solid #777;border-radius:4px;flex:none;display:inline-block}.ic.r{border-radius:50%}
+.menu{display:flex;gap:26px;font-weight:700;font-size:12px}.menu .on{text-decoration:underline;text-underline-offset:4px}
+.mega{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:2px solid #444;border-top:1px solid #ddd;display:flex;gap:0;padding:12px 28px 14px 150px;z-index:2;box-shadow:0 8px 16px rgba(0,0,0,.08)}
+.mega div{width:100px;line-height:1.9;color:#555}.mega div b{color:#333}
+.bd{padding:16px 28px 22px}
+.img{background:repeating-linear-gradient(45deg,#eee 0 6px,#e2e2e2 6px 12px);border:1px solid #ccc;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#888;position:relative}
+.ln{height:7px;background:#d5d5d5;border-radius:3px;margin:5px 0}.ln.s{width:45%}.ln.m{width:70%}.ln.dk{background:#999;height:9px}
+.t{font-weight:700;font-size:15px;margin:4px 0}.st{font-weight:700;font-size:13px;margin:16px 0 8px;display:flex;justify-content:space-between;align-items:center}.st span{font-weight:400;color:#888;font-size:10px}
+.row{display:flex;gap:8px;align-items:center}.col{display:flex;flex-direction:column;gap:8px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.chip{border:1px solid #999;border-radius:999px;padding:2px 9px;font-size:10px;white-space:nowrap;display:inline-block}.chip.on{background:#555;color:#fff;border-color:#555}
+.btn{border:1.5px solid #555;border-radius:12px;padding:7px 14px;text-align:center;font-weight:700;display:inline-block}.btn.f{background:#555;color:#fff}.btn.s{padding:3px 8px;border-radius:8px;font-weight:400}
+.card{border:1px solid #ccc;border-radius:16px;padding:10px}
+table{width:100%;border-collapse:collapse}th{background:#f1f1f1;font-weight:700;text-align:left;padding:7px 8px;border-top:2px solid #555}td{padding:7px 8px;border-bottom:1px solid #e3e3e3}
+.inp{border:1px solid #999;border-radius:8px;height:26px;display:flex;align-items:center;padding:0 8px;color:#999;margin:3px 0 10px}.inp.ta{height:110px;align-items:flex-start;padding-top:6px}
+.lbl{font-size:10px;font-weight:700}
+.ft{background:#f3f3f3;border-top:1px solid #ddd;padding:12px 28px;display:flex;gap:16px;color:#777;font-size:10px}
+.n{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:#E0245E;color:#fff;font-size:9px;font-weight:700;font-style:normal;flex:none;vertical-align:middle}
+.img .n{position:absolute;top:6px;left:6px}
+.v1{position:absolute;left:10px;bottom:10px;background:#333;color:#fff;border-radius:999px;padding:3px 9px;font-size:9px}
+.side{width:150px;background:#f4f4f4;border-right:1px solid #ddd;padding:14px 10px;flex:none}.side div{padding:6px 8px;border-radius:8px;margin-bottom:2px}.side .on{background:#555;color:#fff;font-weight:700}
+.stat{border:1px solid #ccc;border-radius:12px;padding:10px}.stat b{font-size:20px;display:block}
+.notes{margin:8px 0 0;padding:0;list-style:none;font-size:12px;line-height:1.55;columns:2;column-gap:24px}
+.notes li{display:flex;gap:6px;margin-bottom:3px;break-inside:avoid}.notes code{font-size:11px;color:var(--muted-foreground,#666)}
+.modal{position:absolute;inset:22px 0 0 0;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}.modal .card{background:#fff;width:280px;padding:16px}
+</style></head><body>
+<p class="intro">관리자(<code>/admin</code>, 데스크톱 기준) 로우파이 와이어프레임 5화면. 모든 화면은 <code>role = ADMIN</code>만 접근 <code>FN-090</code>. 왼쪽 사이드바 공통.</p>
+
+<div class="scr"><h3>대시보드 <small>SCR-080</small></h3><div class="wrap"><div class="win">
+<div class="bar"><i></i><i></i><i></i><span>culturetank.app/admin</span></div>
+<div class="row" style="align-items:stretch;gap:0"><div class="side"><div style="font-weight:700;margin-bottom:8px">관리자</div><div class="on">대시보드</div><div>공지</div><div>행사</div><div>FAQ</div><div>문의</div><div style="margin-top:20px;color:#888">사이트로 가기 ›</div></div>
+<div class="bd" style="flex:1"><div class="t" style="font-size:18px">대시보드</div>
+<div class="g4" style="margin:10px 0"><div class="stat">미답변 문의<b>4</b><span style="color:#888">가장 오래된 것 5일 전</span> <i class="n">1</i></div><div class="stat">진행 중 행사<b>3</b></div><div class="stat">예정 행사<b>5</b></div><div class="stat">고정 공지<b>2 / 3</b> <i class="n">2</i></div></div>
+<div class="row" style="align-items:flex-start;gap:14px"><div class="card" style="flex:1"><div class="st" style="margin-top:0">미답변 문의 <span>전체 ›</span></div><div class="ln m"></div><div class="ln"></div><div class="ln s"></div></div>
+<div class="card" style="flex:1"><div class="st" style="margin-top:0">빠른 작업 <i class="n">3</i></div><div class="col"><span class="btn s">+ 공지 등록</span><span class="btn s">+ 행사 등록</span><span class="btn s">+ FAQ 등록</span></div></div></div>
+</div></div></div></div>
+<ol class="notes"><li><i class="n">1</i><span>미답변 문의 수와 가장 오래 기다린 시간 <code>FN-095</code></span></li><li><i class="n">2</i><span>고정 공지 사용량(최대 3)</span></li><li><i class="n">3</i><span>자주 하는 작업 바로가기</span></li></ol></div>
+
+<div class="scr"><h3>문의 관리 목록 <small>SCR-084</small></h3><div class="wrap"><div class="win">
+<div class="bar"><i></i><i></i><i></i><span>culturetank.app/admin/inquiry?status=RECEIVED</span></div>
+<div class="row" style="align-items:stretch;gap:0"><div class="side"><div style="font-weight:700;margin-bottom:8px">관리자</div><div>대시보드</div><div>공지</div><div>행사</div><div>FAQ</div><div class="on">문의</div><div style="margin-top:20px;color:#888">사이트로 가기 ›</div></div>
+<div class="bd" style="flex:1"><div class="t" style="font-size:18px">문의 관리</div>
+<div class="row" style="margin:8px 0 12px"><span class="chip on">접수 4</span><span class="chip">답변 완료</span><span class="chip">전체</span><span style="margin-left:10px" class="btn s">분류: 전체 ⌄</span><i class="n">1</i></div>
+<table><tr><th style="width:40px">번호</th><th style="width:60px">분류</th><th>제목</th><th style="width:70px">작성자</th><th style="width:80px">작성일</th><th style="width:60px">상태</th></tr>
+<tr><td>28</td><td>대관</td><td><div class="ln dk m"></div></td><td>김○○</td><td>2026.12.10 <i class="n">2</i></td><td><span class="chip">접수</span></td></tr>
+<tr><td>29</td><td>촬영</td><td><div class="ln dk s"></div></td><td>이○○</td><td>2026.12.12</td><td><span class="chip">접수</span></td></tr>
+<tr><td>31</td><td>시설</td><td><div class="ln dk m"></div></td><td>박○○</td><td>2026.12.15</td><td><span class="chip">접수</span></td></tr></table>
+</div></div></div></div>
+<ol class="notes"><li><i class="n">1</i><span>상태·분류 필터 <code>FN-094</code></span></li><li><i class="n">2</i><span>기본 정렬: 미답변 중 오래된 순. 작성자 이름 일부 가림</span></li></ol></div>
+
+<div class="scr"><h3>문의 상세·답변 <small>SCR-084</small></h3><div class="wrap"><div class="win">
+<div class="bar"><i></i><i></i><i></i><span>culturetank.app/admin/inquiry/28</span></div>
+<div class="row" style="align-items:stretch;gap:0"><div class="side"><div style="font-weight:700;margin-bottom:8px">관리자</div><div>대시보드</div><div>공지</div><div>행사</div><div>FAQ</div><div class="on">문의</div><div style="margin-top:20px;color:#888">사이트로 가기 ›</div></div>
+<div class="bd" style="flex:1"><div style="color:#888">‹ 문의 목록</div>
+<div class="row" style="align-items:flex-start;gap:16px;margin-top:8px">
+<div class="card" style="flex:1"><span class="chip">대관</span> <span class="chip">접수</span><div class="t">주말 촬영 대관 문의</div><div style="color:#888">김○○ · 2026.12.10 14:02</div><div class="ln" style="margin-top:10px"></div><div class="ln"></div><div class="ln m"></div><div class="ln"></div><div class="row" style="margin-top:10px"><span class="chip">📎 대관문의.pdf</span> <i class="n">1</i></div></div>
+<div style="flex:1"><div class="lbl">답변 <i class="n">2</i></div><div class="inp ta" style="height:150px">10~2000자</div><div class="row"><span style="color:#888;font-size:10px">등록하면 작성자에게 앱 알림이 가요 <i class="n">3</i></span><div class="sp"></div><span class="btn f">답변 등록</span></div></div>
+</div></div></div></div></div>
+<ol class="notes"><li><i class="n">1</i><span>문의 원문과 첨부(비공개 서명 주소)</span></li><li><i class="n">2</i><span>답변 작성, 등록 후 수정 가능(수정일 표시) <code>FN-094</code></span></li><li><i class="n">3</i><span>처음 등록할 때만 푸시 발송 <code>FN-083</code></span></li></ol></div>
+
+<div class="scr"><h3>행사 등록·수정 <small>SCR-082</small></h3><div class="wrap"><div class="win">
+<div class="bar"><i></i><i></i><i></i><span>culturetank.app/admin/event/new</span></div>
+<div class="row" style="align-items:stretch;gap:0"><div class="side"><div style="font-weight:700;margin-bottom:8px">관리자</div><div>대시보드</div><div>공지</div><div class="on">행사</div><div>FAQ</div><div>문의</div><div style="margin-top:20px;color:#888">사이트로 가기 ›</div></div>
+<div class="bd" style="flex:1"><div class="t" style="font-size:18px">행사 등록</div>
+<div class="row" style="align-items:flex-start;gap:16px;margin-top:8px">
+<div style="flex:2"><div class="lbl">제목 *</div><div class="inp">2~100자</div>
+<div class="row"><div style="flex:1"><div class="lbl">시작일 *</div><div class="inp">YYYY-MM-DD 📅</div></div><div style="flex:1"><div class="lbl">종료일 *</div><div class="inp">YYYY-MM-DD 📅 <i class="n" style="margin-left:auto">1</i></div></div></div>
+<div class="row"><div style="flex:1"><div class="lbl">장소 *</div><div class="inp"></div></div><div style="flex:1"><div class="lbl">시간</div><div class="inp">예: 매일 18:00~20:00</div></div></div>
+<div class="row"><div style="flex:1"><div class="lbl">대상</div><div class="inp"></div></div><div style="flex:1"><div class="lbl">요금</div><div class="inp"></div></div><div style="flex:1"><div class="lbl">문의처</div><div class="inp"></div></div></div>
+<div class="lbl">본문 * <i class="n">2</i></div><div class="inp ta"><span>B I U · 목록 · 링크 · 이미지</span></div></div>
+<div style="flex:1"><div class="lbl">대표 이미지 <i class="n">3</i></div><div class="img" style="height:120px;border-style:dashed">끌어다 놓기 또는 선택<br>jpg·png·webp 5MB</div>
+<div class="card" style="margin-top:10px;color:#666">미리보기: 목록 카드 <i class="n">4</i><div class="img" style="height:50px;margin-top:6px"></div><div class="ln dk"></div><div class="ln s"></div></div></div></div>
+<div class="row" style="justify-content:flex-end;margin-top:12px"><span class="btn">취소</span><span class="btn f">저장</span></div>
+</div></div></div></div>
+<ol class="notes"><li><i class="n">1</i><span>종료일 ≥ 시작일 검증 <code>FN-092</code></span></li><li><i class="n">2</i><span>서식 있는 본문 (에디터 종류 미정)</span></li><li><i class="n">3</i><span>이미지 R2 직접 업로드</span></li><li><i class="n">4</i><span>목록 카드 미리보기</span></li></ol></div>
+
+<div class="scr"><h3>FAQ 관리 <small>SCR-083</small></h3><div class="wrap"><div class="win">
+<div class="bar"><i></i><i></i><i></i><span>culturetank.app/admin/faq</span></div>
+<div class="row" style="align-items:stretch;gap:0"><div class="side"><div style="font-weight:700;margin-bottom:8px">관리자</div><div>대시보드</div><div>공지</div><div>행사</div><div class="on">FAQ</div><div>문의</div><div style="margin-top:20px;color:#888">사이트로 가기 ›</div></div>
+<div class="bd" style="flex:1"><div class="row"><div class="t" style="font-size:18px">FAQ 관리</div><div class="sp"></div><span class="btn f">+ FAQ 등록</span></div>
+<div class="row" style="margin:8px 0 12px"><span class="chip">이용</span><span class="chip on">대관</span><span class="chip">시설</span><span class="chip">기타</span></div>
+<table><tr><th style="width:50px">순서</th><th>질문</th><th style="width:110px">순서 변경</th><th style="width:90px"></th></tr>
+<tr><td>1</td><td><div class="ln dk m"></div></td><td><span class="btn s">▲</span> <span class="btn s">▼</span> <i class="n">1</i></td><td><span class="btn s">수정</span> <span class="btn s">삭제</span></td></tr>
+<tr><td>2</td><td><div class="ln dk s"></div></td><td><span class="btn s">▲</span> <span class="btn s">▼</span></td><td><span class="btn s">수정</span> <span class="btn s">삭제</span> <i class="n">2</i></td></tr>
+<tr><td>3</td><td><div class="ln dk m"></div></td><td><span class="btn s">▲</span> <span class="btn s">▼</span></td><td><span class="btn s">수정</span> <span class="btn s">삭제</span></td></tr></table>
+</div></div>
+<div class="modal"><div class="card"><b>FAQ를 삭제할까요?</b><div style="color:#666;margin:6px 0 12px">삭제하면 되돌릴 수 없어요.</div><div class="row" style="justify-content:flex-end"><span class="btn s">취소</span><span class="btn s f">삭제</span></div></div></div>
+</div></div>
+<ol class="notes"><li><i class="n">1</i><span>끌어서 놓기 대신 위·아래 버튼(키보드 가능) <code>FN-093</code></span></li><li><i class="n">2</i><span>삭제 확인 모달(포커스 가두기, Esc 닫기)</span></li></ol></div>
+</body></html>
