@@ -17,5 +17,5 @@ export function parseMessage(data: string): WebToApp | null {
 /** 웹뷰 안에서 기기 토큰을 등록하는 스크립트 */
 export function registerDeviceScript(token: string) {
   const body = JSON.stringify({ token, platform: "ios" });
-  return `fetch("/api/me/devices",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:${JSON.stringify(body)}}).catch(function(){});true;`;
+  return `fetch("/api/me/devices",{method:"PUT",credentials:"include",headers:{"Content-Type":"application/json"},body:${JSON.stringify(body)}}).catch(function(){});true;`;
 }

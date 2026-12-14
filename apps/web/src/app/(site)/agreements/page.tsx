@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -8,6 +9,7 @@ import { agreeTerms } from "@/server/services/me";
 export const metadata: Metadata = { title: "약관 동의" };
 
 async function AgreementForm({ searchParams }: { searchParams: PageProps<"/agreements">["searchParams"] }) {
+  await connection();
   const sp = await searchParams;
   const next = typeof sp.next === "string" && sp.next.startsWith("/") && !sp.next.startsWith("//") ? sp.next : "/mypage";
   const user = await getCurrentUser();

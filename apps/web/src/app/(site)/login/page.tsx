@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { devLoginEnabled, enabledProviders, signIn } from "@/auth";
 import { getCurrentUser } from "@/server/session";
@@ -44,6 +45,7 @@ function safeNext(v: unknown) {
 }
 
 async function LoginButtons({ searchParams }: { searchParams: PageProps<"/login">["searchParams"] }) {
+  await connection(); // 서버 액션 인자 암호화(무작위 값)는 요청 시점에만
   const sp = await searchParams;
   const next = safeNext(sp.next);
   // 이미 로그인한 사용자는 원래 가려던 곳(기본 마이페이지)으로 (IA 5장)

@@ -1,10 +1,12 @@
 import "server-only";
+import { connection } from "next/server";
 import { auth } from "@/auth";
 import { db } from "@/server/db";
 import { AppError } from "@/server/errors";
 
 /** 로그인한 회원 (없으면 null). 탈퇴·권한 변경을 바로 반영하려고 DB에서 다시 읽는다. */
 export async function getCurrentUser() {
+  await connection(); // 세션은 요청마다 다르다: 미리 렌더링하지 않음
   const session = await auth();
   const id = session?.user?.id;
   if (!id) return null;
