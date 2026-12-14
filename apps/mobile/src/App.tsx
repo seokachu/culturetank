@@ -1,13 +1,13 @@
 import { type ComponentRef, useCallback, useEffect, useRef, useState } from "react";
-import { Linking, Pressable, StyleSheet, Text, useColorScheme, View } from "react-native";
+import { AppState, Linking, Pressable, StyleSheet, Text, useColorScheme, View } from "react-native";
 import NetInfo from "@react-native-community/netinfo";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { WebView, type WebViewNavigation } from "react-native-webview";
-import { parseMessage, registerDeviceScript } from "./bridge";
+import { appStateScript, parseMessage, registerDeviceScript } from "./bridge";
 import { APP_UA, BRAND, TABS, WEB_ORIGIN, WEB_URL, tabForPath, type TabKey } from "./config";
 import { openMap } from "./maps";
-import { getPushToken, onNotificationOpen } from "./push";
+import { getPushToken, onNotificationOpen, pushPermission, type PushPermission } from "./push";
 
 export default function App() {
   return (
@@ -30,6 +30,18 @@ function Main() {
   const [paths, setPaths] = useState<Partial<Record<TabKey, string>>>({});
 
   useEffect(() => NetInfo.addEventListener((s) => setOnline(s.isConnected !== false)), []);
+
+  // 알림 권한 상태를 웹에 알려 준다 (iOS 설정에서 돌아오면 다시 확인)
+  const [permission, setPermission] = useState<PushPermission>("undetermined");
+  useEffect(() => {
+    const check = () => pushPermission().then(setPermission).catch(() => {});
+    check();
+    const sub = AppState.addEventListener("change", (s) => s === "active" && check());
+    return () => sub.remove();
+  }, []);
+  useEffect(() => {
+    for (const v of Object.values(views.current)) v?.injectJavaScript(appStateScript(permission));
+  }, [permission]);
 
   const go = useCallback((key: TabKey, path?: string) => {
     setMounted((m) => (m.has(key) ? m : new Set(m).add(key)));
@@ -54,10 +66,12 @@ function Main() {
     const msg = parseMessage(e.nativeEvent.data);
     if (!msg) return;
     if (msg.type === "OPEN_MAP") await openMap(msg.payload);
+    if (msg.type === "OPEN_SETTINGS") await Linking.openSettings();
     if (msg.type === "OPEN_EXTERNAL" && /^https?:/.test(msg.payload.url)) await Linking.openURL(msg.payload.url);
     if (msg.type === "REQUEST_PUSH") {
       const token = await getPushToken().catch(() => null);
       if (token) views.current[key]?.injectJavaScript(registerDeviceScript(token));
+      setPermission(await pushPermission());
     }
   };
 
@@ -80,6 +94,7 @@ function Main() {
               }}
               source={{ uri: WEB_URL + (paths[t.key] ?? t.path) }}
               applicationNameForUserAgent={APP_UA}
+              injectedJavaScriptBeforeContentLoaded={appStateScript(permission)}
               sharedCookiesEnabled
               allowsBackForwardNavigationGestures
               pullToRefreshEnabled

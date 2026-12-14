@@ -18,7 +18,7 @@ npm run typecheck
 | 파일 | 역할 |
 | --- | --- |
 | `src/App.tsx` | 하단 탭 바(홈·행사·오시는길·마이), 탭마다 웹뷰 유지, 오프라인 화면(FN-102), 외부 링크는 브라우저로 |
-| `src/bridge.ts` | 웹 ↔ 앱 메시지 `{ type, payload }` (REQUEST_PUSH, OPEN_MAP, OPEN_EXTERNAL) |
+| `src/bridge.ts` | 웹 ↔ 앱 메시지 `{ type, payload }` (REQUEST_PUSH, OPEN_MAP, OPEN_EXTERNAL, OPEN_SETTINGS), 앱 → 웹 알림 권한 상태 |
 | `src/push.ts` | 알림 권한·Expo 푸시 토큰(FN-080), 알림을 누르면 `data.url` 열기 |
 | `src/maps.ts` | 애플 지도·카카오맵·네이버 지도 길찾기(FN-022) |
 | `src/config.ts` | 웹 주소, User-Agent 표식 `CultureTankApp/1.0`, 탭 정의 |

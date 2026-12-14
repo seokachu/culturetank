@@ -12,3 +12,10 @@ export function postToApp(type: string, payload?: unknown) {
   w.ReactNativeWebView.postMessage(JSON.stringify({ type, payload }));
   return true;
 }
+
+/** 앱이 웹뷰에 넣어 주는 iOS 알림 권한 상태 (apps/mobile src/App.tsx) */
+export type PushPermission = "granted" | "denied" | "undetermined";
+export function appPushPermission(): PushPermission | null {
+  if (typeof window === "undefined") return null;
+  return (window as Window & { CultureTankApp?: { pushPermission?: PushPermission } }).CultureTankApp?.pushPermission ?? null;
+}

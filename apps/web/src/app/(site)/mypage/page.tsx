@@ -1,3 +1,4 @@
+import { WebOnly } from "@/components/common/web-only";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight, Heart, MessageSquareText, Shield } from "lucide-react";
@@ -33,9 +34,11 @@ export default async function MypagePage() {
           </p>
         </div>
         {user.role === "ADMIN" && (
+          <WebOnly>
           <Link href="/admin" className="inline-flex h-10 shrink-0 items-center gap-1 rounded-full bg-background px-4 text-sm hover:text-brand">
             <Shield className="size-4" /> 관리자
           </Link>
+          </WebOnly>
         )}
       </section>
 
