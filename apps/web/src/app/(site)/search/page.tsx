@@ -1,0 +1,147 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
+import { ChevronRight, Search, SearchX } from "lucide-react";
+import { PageBody } from "@/components/common/page-header";
+import { EmptyState } from "@/components/common/empty-state";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { searchAll } from "@/lib/sample-data";
+
+export const metadata: Metadata = { title: "검색" };
+
+function Highlight({ text, q }: { text: string; q: string }) {
+  const parts = text.split(q);
+  return (
+    <>
+      {parts.map((p, i) => (
+        <span key={i}>
+          {p}
+          {i < parts.length - 1 && <mark className="rounded bg-brand-subtle px-0.5 text-brand">{q}</mark>}
+        </span>
+      ))}
+    </>
+  );
+}
+
+function Group({ title, count, more, children }: { title: string; count: number; more: string; children: React.ReactNode }) {
+  if (count === 0) return null;
+  return (
+    <section className="mt-10">
+      <div className="mb-3 flex items-end justify-between">
+        <h2 className="text-xl">
+          {title} <span className="font-sans text-base text-brand">{count}</span>
+        </h2>
+        <Link href={more} className="flex min-h-11 items-center text-sm text-muted-foreground hover:text-brand">
+          더 보기 <ChevronRight className="size-4" />
+        </Link>
+      </div>
+      <ul className="divide-y border-y">{children}</ul>
+    </section>
+  );
+}
+
+async function Results({ searchParams }: { searchParams: PageProps<"/search">["searchParams"] }) {
+  const sp = await searchParams;
+  const q = typeof sp.q === "string" ? sp.q.trim() : "";
+
+  return (
+    <>
+      <form action="/search" role="search" className="flex gap-2">
+        <label htmlFor="q" className="sr-only">
+          검색어
+        </label>
+        <Input id="q" name="q" defaultValue={q} placeholder="공지, 행사, 자주하는 질문 검색" minLength={2} maxLength={50} className="h-14 rounded-full px-6 text-lg" autoFocus={!q} />
+        <Button type="submit" size="icon" className="size-14 shrink-0 rounded-full" aria-label="검색">
+          <Search className="size-6" />
+        </Button>
+      </form>
+
+      {!q ? (
+        <p className="mt-8 text-center text-muted-foreground">검색어를 2자 이상 입력해 주세요.</p>
+      ) : q.length < 2 ? (
+        <p role="alert" className="mt-8 text-center text-destructive">
+          2자 이상 입력해 주세요
+        </p>
+      ) : (
+        <SearchResults q={q} />
+      )}
+    </>
+  );
+}
+
+function SearchResults({ q }: { q: string }) {
+  const r = searchAll(q);
+  const total = r.notices.length + r.events.length + r.faqs.length;
+  if (total === 0)
+    return (
+      <div className="mt-10">
+        <EmptyState icon={SearchX} title={`'${q}'에 대한 결과가 없습니다`}>
+          <Link href="/faq" className="text-brand underline underline-offset-4">
+            자주하는 질문 보기
+          </Link>
+        </EmptyState>
+      </div>
+    );
+
+  const row = "block py-4 hover:text-brand";
+  return (
+    <>
+      <p className="mt-8 text-muted-foreground">
+        &lsquo;<strong className="text-foreground">{q}</strong>&rsquo; 검색 결과 {total}건
+      </p>
+      <Group title="행사" count={r.events.length} more="/event?status=all">
+        {r.events.slice(0, 5).map((e) => (
+          <li key={e.id}>
+            <Link href={`/event/${e.id}`} className={row}>
+              <p className="font-medium">
+                <Highlight text={e.title} q={q} />
+              </p>
+              <p className="mt-1 line-clamp-1 text-sm text-muted-foreground">
+                <Highlight text={e.summary} q={q} />
+              </p>
+            </Link>
+          </li>
+        ))}
+      </Group>
+      <Group title="공지사항" count={r.notices.length} more={`/notice?keyword=${encodeURIComponent(q)}`}>
+        {r.notices.slice(0, 5).map((n) => (
+          <li key={n.id}>
+            <Link href={`/notice/${n.id}`} className={row}>
+              <p className="font-medium">
+                <Highlight text={n.title} q={q} />
+              </p>
+              <p className="mt-1 text-sm text-muted-foreground">{n.date.replaceAll("-", ".")}</p>
+            </Link>
+          </li>
+        ))}
+      </Group>
+      <Group title="자주하는 질문" count={r.faqs.length} more="/faq">
+        {r.faqs.slice(0, 5).map((f) => (
+          <li key={f.id}>
+            <Link href={`/faq#faq-${f.id}`} className={row}>
+              <p className="font-medium">
+                <Highlight text={f.question} q={q} />
+              </p>
+              <p className="mt-1 line-clamp-1 text-sm text-muted-foreground">
+                <Highlight text={f.answer} q={q} />
+              </p>
+            </Link>
+          </li>
+        ))}
+      </Group>
+    </>
+  );
+}
+
+// SCR-050 통합 검색 (FN-002)
+export default function SearchPage({ searchParams }: PageProps<"/search">) {
+  return (
+    <PageBody narrow>
+      <h1 className="mb-6 text-3xl text-brand">검색</h1>
+      <Suspense>
+        <Results searchParams={searchParams} />
+      </Suspense>
+    </PageBody>
+  );
+}

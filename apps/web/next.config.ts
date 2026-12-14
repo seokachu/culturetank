@@ -17,6 +17,8 @@ const legacyPages: Record<string, string> = {
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  // 왼쪽 아래는 "v1 보기" 버튼 자리 (FN-003)
+  devIndicators: { position: "bottom-right" },
   partialPrefetching: true,
   turbopack: {
     rules: {
