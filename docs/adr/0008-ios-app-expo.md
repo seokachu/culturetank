@@ -33,4 +33,4 @@ Expo(EAS Build·Submit) + `react-native-webview`로 만든다.
 
 - 앱 코드는 별도 폴더(예: `apps/mobile`)에 둔다. 저장소 구조는 Next.js 설정 때 정한다.
 - 웹에서 앱을 구분할 User-Agent 문자열을 정한다(FN 공통 규칙).
-- 푸시 발송은 Expo 푸시 서비스 또는 APNs 직접 연동 중에서 정한다(PRD 열린 질문).
+- 푸시 발송은 Expo 푸시 서비스로 한다([ADR-0009](0009-push-expo.md)).

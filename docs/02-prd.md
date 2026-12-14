@@ -87,6 +87,7 @@ v2는 Next.js와 직접 만든 백엔드로 다시 만들어 **모바일에서 �
 | 파일 저장 | Cloudflare R2 | [ADR-0006](adr/0006-file-storage-r2.md) |
 | 입력값 검증 | Zod | |
 | 앱 | iOS 웹뷰 앱: Expo + react-native-webview, EAS로 빌드·App Store 제출 | [ADR-0008](adr/0008-ios-app-expo.md) |
+| 푸시 알림 | Expo 푸시 서비스 (`expo-notifications`, `expo-server-sdk`) | [ADR-0009](adr/0009-push-expo.md) |
 | 배포 | Vercel (예약 작업은 Vercel Cron) | [ADR-0007](adr/0007-deploy-vercel.md) |
 
 ## 7. 일정 `[확인 필요]`
@@ -118,7 +119,6 @@ v2는 Next.js와 직접 만든 백엔드로 다시 만들어 **모바일에서 �
 
 ## 9. 열린 질문
 
-- [ ] 푸시 알림 발송 방식(Expo 푸시 서비스 또는 APNs 직접 연동)
 - [ ] 파일 용량 제한 확정 (문의 10MB·3개로 가정)
 - [ ] 관리자 화면을 같은 앱 안(`/admin`)에 둘지 분리할지
 - [ ] 목표 완료 시점

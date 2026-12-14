@@ -16,7 +16,7 @@ flowchart LR
     RH --> SV
     SV --> DB[(PostgreSQL<br/>Prisma)]
     SV --> ST[(Cloudflare R2)]
-    SV --> PUSH[APNs / FCM]
+    SV --> PUSH[Expo 푸시 서비스]
 ```
 
 - 화면을 그릴 때의 조회(공지 목록 등)는 서버 컴포넌트가 `service` 함수를 직접 부른다. 같은 함수를 Route Handler도 부르므로 결과가 같다.
@@ -393,7 +393,7 @@ sequenceDiagram
 **Request (API-060)**
 
 ```json
-{ "token": "a1b2c3...", "platform": "ios" }
+{ "token": "ExponentPushToken[xxxxxxxxxxxxxxxxxxxxxx]", "platform": "ios" }
 ```
 
 같은 토큰이 이미 있으면 회원과 `lastSeenAt`만 갱신한다(기기 주인이 바뀐 경우 포함). **Response 204**
@@ -471,7 +471,7 @@ PATCH는 보낸 필드만 바꾼다. **Response 200**: 바뀐 전체 설정.
 1. 시작일이 내일(KST)인 행사를 찾는다.
 2. 관심 등록했고 `notifyEvent = true`인 회원의 기기 토큰을 모은다.
 3. `PushLog`에 (회원, EVENT_REMINDER, 행사)가 없는 대상에게만 보내고 기록한다.
-4. 기기 없음 응답을 받은 토큰은 삭제한다.
+4. Expo 푸시 서비스로 묶어서 보내고([ADR-0009](adr/0009-push-expo.md)), 발송 결과가 `DeviceNotRegistered`인 토큰은 삭제한다.
 
 **Response 200**: `{ "events": 2, "sent": 37, "skipped": 4, "invalidTokens": 1 }`
 

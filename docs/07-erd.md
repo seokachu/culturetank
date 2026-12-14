@@ -145,7 +145,7 @@ Auth.js가 쓰는 `Account`, `Session`, `VerificationToken`은 [Prisma 어댑터
 | Inquiry | 1:1 문의 | FN-060~062 | 답변이 있으면 수정·삭제 불가(API에서 확인) |
 | InquiryAnswer | 문의 답변 | FN-094 | `inquiryId` unique → 문의 1개에 답변 1개 |
 | Attachment | 공지·문의 첨부파일 정보. 파일 자체는 외부 저장소에 둠 | FN-060, 091 | `noticeId`, `inquiryId` 중 최대 하나만 값이 있음 |
-| DeviceToken | 푸시 알림용 iOS 기기 토큰 | FN-080 | `token` unique. 회원 1명이 여러 기기 가능 |
+| DeviceToken | 푸시 알림용 Expo 푸시 토큰 ([ADR-0009](adr/0009-push-expo.md)) | FN-080 | `token` unique. 회원 1명이 여러 기기 가능 |
 | PushLog | 보낸 푸시 기록 | FN-082, 083 | (`userId`, `type`, `eventId`) unique → 같은 행사 알림 중복 발송 방지 |
 
 ## 3. 설계 결정
