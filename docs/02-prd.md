@@ -80,7 +80,7 @@ v2는 Next.js와 직접 만든 백엔드로 다시 만들어 **모바일에서 �
 | 영역 | 선택 | 결정 기록 |
 | --- | --- | --- |
 | 프론트엔드 | Next.js (App Router), TypeScript | |
-| 스타일 | Tailwind CSS, 아이콘 Lucide | [ADR-0005](adr/0005-tailwind-lucide.md) |
+| 스타일 | Tailwind CSS, shadcn/ui, 아이콘 Lucide | [ADR-0005](adr/0005-tailwind-lucide-shadcn.md) |
 | 백엔드 | Next.js Route Handlers + Prisma | [ADR-0002](adr/0002-backend-route-handlers-prisma.md) |
 | DB | PostgreSQL (관리형, 예: Neon) | [ADR-0002](adr/0002-backend-route-handlers-prisma.md) |
 | 인증 | Auth.js 소셜 로그인 (카카오·구글) | [ADR-0003](adr/0003-auth-social-login.md) |

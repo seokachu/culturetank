@@ -138,10 +138,12 @@ v1에서 쓴 15가지 크기를 8단계로 줄였다. (v1의 54·45·40px 제목
 
 | 항목 | v2 | v1 |
 | --- | --- | --- |
-| 아이콘 | Lucide 한 세트만 사용 ([ADR-0005](adr/0005-tailwind-lucide.md)), 둥근 선 끝으로 콘셉트에 맞음 | Font Awesome + Material Icons |
+| 아이콘 | Lucide 한 세트만 사용 ([ADR-0005](adr/0005-tailwind-lucide-shadcn.md)), 둥근 선 끝으로 콘셉트에 맞음 | Font Awesome + Material Icons |
 | 모션 | 150~250ms, `ease-out`. 사용자가 "동작 줄이기"를 켜면(`prefers-reduced-motion`) 슬라이드 자동 재생과 전환 효과를 끔 | 기준 없음 |
 
 ## 4. 컴포넌트
+
+shadcn/ui를 기본으로 쓰고 우리 토큰으로 스타일을 고친다. ([ADR-0005](adr/0005-tailwind-lucide-shadcn.md)) shadcn/ui에 없는 BottomTabBar, 메인 비주얼 Slider, EmptyState는 직접 만든다.
 
 | 컴포넌트 | 변형(variant) | 상태 | 접근성 체크 | 쓰이는 화면 |
 | --- | --- | --- | --- | --- |
@@ -165,7 +167,7 @@ v1에서 쓴 15가지 크기를 8단계로 줄였다. (v1의 54·45·40px 제목
 
 ## 5. 구현 방식
 
-- 토큰은 `app/styles/tokens.css`에 CSS 변수로 정의한다. Tailwind 테마에 이 변수를 연결해 클래스로 쓴다. ([ADR-0005](adr/0005-tailwind-lucide.md))
+- 토큰은 `app/styles/tokens.css`에 CSS 변수로 정의한다. Tailwind 테마에 이 변수를 연결해 클래스로 쓴다. ([ADR-0005](adr/0005-tailwind-lucide-shadcn.md))
 - 다크 모드(Must)는 `<html data-theme="dark">`에서 토큰 값만 바꾼다. 컴포넌트에 색 값을 직접 쓰지 않는다. Figma에서도 색 변수에 Light / Dark 모드 2개를 만든다.
 - Figma에 디자인 시스템(변수·컴포넌트)을 만들고, 토큰·컴포넌트 이름을 이 문서와 같게 맞춘다. (확정)
 
