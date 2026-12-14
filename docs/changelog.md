@@ -2,6 +2,12 @@
 
 형식: 날짜 · 버전 · 변경 내용 (최신이 위)
 
+## 2026-12-15
+
+- 기획 문서 초안: PRD, IA, 디자인 시스템, 기능명세서, API 명세, ERD, ADR 0002~0010
+- 와이어프레임(모바일·데스크톱·관리자)과 HTML 디자인 시안, Figma 디자인 시스템 1차
+- 웹 개발 시작: `apps/web` (Next.js 16 + Tailwind v4 + shadcn/ui), 색상 토큰·다크 모드·폰트(Pretendard, Jua), 공통 헤더·푸터·하단 탭, 메인 화면(샘플 데이터), 옛 주소 308 이동 ([ADR-0010](adr/0010-repo-structure-apps.md))
+
 ## 2026-12-13
 
 - v1을 `v1-legacy` 태그와 `/v1/` 폴더로 동결 ([ADR-0001](adr/0001-freeze-v1.md))
