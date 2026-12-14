@@ -3,7 +3,8 @@ import { ChevronRight, Clock, Info, MapPin, MessageCircleQuestion, Pin } from "l
 import { HeroSlider } from "@/components/home/hero-slider";
 import { EventCard } from "@/components/event/event-card";
 import { EmptyState } from "@/components/common/empty-state";
-import { favoriteEventIds, isNew, listEvents, listNotices } from "@/lib/sample-data";
+import { listEvents } from "@/server/services/events";
+import { listNotices } from "@/server/services/notices";
 
 const quickLinks = [
   { href: "/guide", label: "이용안내", icon: Clock },
@@ -24,11 +25,8 @@ function SectionTitle({ title, href, more }: { title: string; href: string; more
 }
 
 // SCR-001 메인 (FN-010, FN-011)
-export default function HomePage() {
-  const upcoming = listEvents("all")
-    .filter((e) => e.status !== "ended")
-    .slice(0, 3);
-  const latestNotices = listNotices().slice(0, 5);
+export default async function HomePage() {
+  const [upcoming, { items: latestNotices }] = await Promise.all([listEvents("active", 3), listNotices({ pageSize: 5 })]);
 
   return (
     <div className="mx-auto max-w-[1200px] px-4 pt-4 md:px-6 md:pt-8">
@@ -56,7 +54,7 @@ export default function HomePage() {
           <ul className="-mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0">
             {upcoming.map((event) => (
               <li key={event.id} className="w-[78%] shrink-0 snap-start md:w-auto">
-                <EventCard event={event} favorite={favoriteEventIds.includes(event.id)} />
+                <EventCard event={event} />
               </li>
             ))}
           </ul>
@@ -70,13 +68,13 @@ export default function HomePage() {
             {latestNotices.map((n) => (
               <li key={n.id}>
                 <Link href={`/notice/${n.id}`} className="flex min-h-13 items-center gap-2 py-3.5 hover:text-brand">
-                  {n.pinned && (
+                  {n.isPinned && (
                     <span className="flex shrink-0 items-center gap-0.5 text-xs font-semibold text-brand">
                       <Pin className="size-3" aria-hidden /> 고정
                     </span>
                   )}
                   <span className="flex-1 truncate">{n.title}</span>
-                  {isNew(n.date) && <span className="shrink-0 text-xs font-semibold text-rose-text">N</span>}
+                  {n.isNew && <span className="shrink-0 text-xs font-semibold text-rose-text">N</span>}
                   <time dateTime={n.date} className="shrink-0 text-sm text-muted-foreground tabular-nums">
                     {n.date.slice(5).replace("-", ".")}
                   </time>

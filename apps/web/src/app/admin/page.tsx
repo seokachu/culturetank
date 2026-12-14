@@ -1,17 +1,21 @@
 import Link from "next/link";
 import { CalendarCheck, CalendarClock, MessageSquareWarning, Users } from "lucide-react";
-import { adminStats, inquiries } from "@/lib/sample-data";
 import { InquiryStatusBadge } from "@/components/mypage/inquiry-status-badge";
+import { dotDate } from "@/lib/dates";
+import { pageAdmin } from "@/server/page-auth";
+import { dashboard } from "@/server/services/admin";
+import { adminListInquiries } from "@/server/services/inquiries";
 
-// SCR-080 대시보드 (FN-095)
-export default function AdminDashboardPage() {
+// SCR-080 대시보드 (FN-095, API-130)
+export default async function AdminDashboardPage() {
+  if (!(await pageAdmin())) return null;
+  const [stats, pending] = await Promise.all([dashboard(), adminListInquiries({ status: "RECEIVED", pageSize: 5 })]);
   const cards = [
-    { label: "미답변 문의", value: adminStats.unansweredInquiries, href: "/admin/inquiry?status=received", icon: MessageSquareWarning, highlight: true },
-    { label: "진행 중 행사", value: adminStats.ongoingEvents, href: "/admin/event", icon: CalendarCheck },
-    { label: "예정 행사", value: adminStats.upcomingEvents, href: "/admin/event", icon: CalendarClock },
-    { label: "회원", value: adminStats.members.toLocaleString(), icon: Users },
+    { label: "미답변 문의", value: stats.unansweredInquiries, href: "/admin/inquiry", icon: MessageSquareWarning, highlight: true },
+    { label: "진행 중 행사", value: stats.ongoingEvents, href: "/admin/event", icon: CalendarCheck },
+    { label: "예정 행사", value: stats.upcomingEvents, href: "/admin/event", icon: CalendarClock },
+    { label: "회원", value: stats.members.toLocaleString(), icon: Users },
   ];
-  const pending = inquiries.filter((q) => q.status === "received");
 
   return (
     <>
@@ -41,17 +45,21 @@ export default function AdminDashboardPage() {
 
       <section className="mt-10">
         <h2 className="mb-3 font-sans text-lg font-semibold">답변을 기다리는 문의</h2>
-        <ul className="divide-y rounded-2xl border">
-          {pending.map((q) => (
-            <li key={q.id}>
-              <Link href={`/admin/inquiry/${q.id}`} className="flex items-center gap-3 p-4 hover:bg-muted">
-                <InquiryStatusBadge status={q.status} />
-                <span className="flex-1 truncate">{q.title}</span>
-                <span className="text-sm text-muted-foreground">{q.date.replaceAll("-", ".")}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        {pending.items.length === 0 ? (
+          <p className="rounded-2xl border p-6 text-center text-muted-foreground">모든 문의에 답변했어요</p>
+        ) : (
+          <ul className="divide-y rounded-2xl border">
+            {pending.items.map((q) => (
+              <li key={q.id}>
+                <Link href={`/admin/inquiry/${q.id}`} className="flex items-center gap-3 p-4 hover:bg-muted">
+                  <InquiryStatusBadge status={q.status} />
+                  <span className="flex-1 truncate">{q.title}</span>
+                  <span className="text-sm text-muted-foreground">{dotDate(q.date)}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
     </>
   );

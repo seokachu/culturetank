@@ -3,14 +3,15 @@
 import { Navigation } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { PARK } from "@/lib/sample-data";
+import { postToApp } from "@/lib/app-bridge";
+import { PARK } from "@/lib/content";
 
 const name = encodeURIComponent(PARK.name);
 // FN-022 웹 길찾기 주소 (앱에서는 각 지도 앱 URL 스킴으로 바꾼다)
 const maps = [
-  { label: "카카오맵", href: `https://map.kakao.com/link/to/${name},${PARK.lat},${PARK.lng}` },
-  { label: "네이버 지도", href: `https://map.naver.com/p/directions/-/${PARK.lng},${PARK.lat},${name}/-/transit` },
-  { label: "Apple 지도", href: `https://maps.apple.com/?daddr=${PARK.lat},${PARK.lng}&q=${name}` },
+  { app: "kakao", label: "카카오맵", href: `https://map.kakao.com/link/to/${name},${PARK.lat},${PARK.lng}` },
+  { app: "naver", label: "네이버 지도", href: `https://map.naver.com/p/directions/-/${PARK.lng},${PARK.lat},${name}/-/transit` },
+  { app: "apple", label: "Apple 지도", href: `https://maps.apple.com/?daddr=${PARK.lat},${PARK.lng}&q=${name}` },
 ];
 
 export function DirectionsSheet() {
@@ -33,6 +34,10 @@ export function DirectionsSheet() {
                 href={m.href}
                 target="_blank"
                 rel="noreferrer"
+                onClick={(e) => {
+                  // 앱에서는 지도 앱 URL 스킴으로 연다
+                  if (postToApp("OPEN_MAP", { app: m.app, name: PARK.name, lat: PARK.lat, lng: PARK.lng })) e.preventDefault();
+                }}
                 className="flex h-14 items-center justify-between rounded-2xl border px-5 text-base hover:border-brand hover:text-brand"
               >
                 {m.label}

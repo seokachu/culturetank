@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site";
 import type { Metadata, Viewport } from "next";
 import { Jua } from "next/font/google";
 import localFont from "next/font/local";
@@ -20,6 +21,7 @@ const jua = Jua({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: { default: "문화비축기지", template: "%s | 문화비축기지" },
   description: "석유 대신 문화를 채운 공원, 문화비축기지의 행사·공지·오시는길 안내",
 };

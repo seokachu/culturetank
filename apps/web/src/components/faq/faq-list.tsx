@@ -6,12 +6,14 @@ import { MessageCircleQuestion, Search } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Input } from "@/components/ui/input";
 import { EmptyState } from "@/components/common/empty-state";
-import { faqCategories, faqs, type FaqCategory } from "@/lib/sample-data";
+import { faqCategoryKeys, faqCategoryLabel, type FaqCategoryKey } from "@/lib/labels";
+
+type Faq = { id: number; category: FaqCategoryKey; question: string; answer: string };
 import { cn } from "@/lib/utils";
 
 // FN-050: 분류 탭 + 검색 + 여러 개 열리는 아코디언, #faq-12 로 들어오면 해당 질문을 연다
-export function FaqList() {
-  const [category, setCategory] = useState<FaqCategory | "전체">("전체");
+export function FaqList({ faqs }: { faqs: Faq[] }) {
+  const [category, setCategory] = useState<FaqCategoryKey | "ALL">("ALL");
   const [keyword, setKeyword] = useState("");
   const [open, setOpen] = useState<string[]>([]);
 
@@ -28,9 +30,9 @@ export function FaqList() {
   const list = useMemo(
     () =>
       faqs.filter(
-        (f) => (category === "전체" || f.category === category) && (!keyword.trim() || f.question.includes(keyword.trim()) || f.answer.includes(keyword.trim())),
+        (f) => (category === "ALL" || f.category === category) && (!keyword.trim() || f.question.includes(keyword.trim()) || f.answer.includes(keyword.trim())),
       ),
-    [category, keyword],
+    [faqs, category, keyword],
   );
 
   return (
@@ -44,7 +46,7 @@ export function FaqList() {
       </div>
 
       <div role="group" aria-label="분류" className="mt-5 flex gap-2 overflow-x-auto">
-        {(["전체", ...faqCategories] as const).map((c) => (
+        {(["ALL", ...faqCategoryKeys] as const).map((c) => (
           <button
             key={c}
             type="button"
@@ -55,7 +57,7 @@ export function FaqList() {
               category === c ? "border-primary bg-primary text-primary-foreground" : "hover:border-brand hover:text-brand",
             )}
           >
-            {c}
+            {c === "ALL" ? "전체" : faqCategoryLabel[c]}
           </button>
         ))}
       </div>
@@ -77,7 +79,7 @@ export function FaqList() {
                       Q
                     </span>
                     <span>
-                      <span className="mr-2 text-sm text-muted-foreground">[{f.category}]</span>
+                      <span className="mr-2 text-sm text-muted-foreground">[{faqCategoryLabel[f.category]}]</span>
                       {f.question}
                     </span>
                   </span>

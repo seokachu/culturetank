@@ -2,6 +2,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { TabBar } from "@/components/layout/tab-bar";
 import { V1Switch } from "@/components/layout/v1-switch";
+import { FlashToast } from "@/components/common/flash-toast";
 
 export default function SiteLayout({ children }: LayoutProps<"/">) {
   return (
@@ -19,6 +20,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
       <SiteFooter />
       <V1Switch />
       <TabBar />
+      <FlashToast />
     </>
   );
 }

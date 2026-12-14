@@ -6,7 +6,8 @@ import { PageBody } from "@/components/common/page-header";
 import { EmptyState } from "@/components/common/empty-state";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { searchAll } from "@/lib/sample-data";
+import { searchAll } from "@/server/services/search";
+import { dotDate } from "@/lib/dates";
 
 export const metadata: Metadata = { title: "검색" };
 
@@ -70,9 +71,9 @@ async function Results({ searchParams }: { searchParams: PageProps<"/search">["s
   );
 }
 
-function SearchResults({ q }: { q: string }) {
-  const r = searchAll(q);
-  const total = r.notices.length + r.events.length + r.faqs.length;
+async function SearchResults({ q }: { q: string }) {
+  const r = await searchAll(q.slice(0, 50));
+  const total = r.notices.total + r.events.total + r.faqs.total;
   if (total === 0)
     return (
       <div className="mt-10">
@@ -90,8 +91,8 @@ function SearchResults({ q }: { q: string }) {
       <p className="mt-8 text-muted-foreground">
         &lsquo;<strong className="text-foreground">{q}</strong>&rsquo; 검색 결과 {total}건
       </p>
-      <Group title="행사" count={r.events.length} more="/event?status=all">
-        {r.events.slice(0, 5).map((e) => (
+      <Group title="행사" count={r.events.total} more="/event?status=all">
+        {r.events.items.map((e) => (
           <li key={e.id}>
             <Link href={`/event/${e.id}`} className={row}>
               <p className="font-medium">
@@ -104,20 +105,20 @@ function SearchResults({ q }: { q: string }) {
           </li>
         ))}
       </Group>
-      <Group title="공지사항" count={r.notices.length} more={`/notice?keyword=${encodeURIComponent(q)}`}>
-        {r.notices.slice(0, 5).map((n) => (
+      <Group title="공지사항" count={r.notices.total} more={`/notice?keyword=${encodeURIComponent(q)}`}>
+        {r.notices.items.map((n) => (
           <li key={n.id}>
             <Link href={`/notice/${n.id}`} className={row}>
               <p className="font-medium">
                 <Highlight text={n.title} q={q} />
               </p>
-              <p className="mt-1 text-sm text-muted-foreground">{n.date.replaceAll("-", ".")}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{dotDate(n.date)}</p>
             </Link>
           </li>
         ))}
       </Group>
-      <Group title="자주하는 질문" count={r.faqs.length} more="/faq">
-        {r.faqs.slice(0, 5).map((f) => (
+      <Group title="자주하는 질문" count={r.faqs.total} more="/faq">
+        {r.faqs.items.map((f) => (
           <li key={f.id}>
             <Link href={`/faq#faq-${f.id}`} className={row}>
               <p className="font-medium">

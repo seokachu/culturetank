@@ -3,29 +3,37 @@ import Link from "next/link";
 import { ChevronRight, Heart, MessageSquareText, Shield } from "lucide-react";
 import { ThemeSetting } from "@/components/mypage/theme-setting";
 import { AccountActions } from "@/components/mypage/account-actions";
-import { favoriteEventIds, inquiries, sampleUser } from "@/lib/sample-data";
+import { db } from "@/server/db";
+import { pageUser } from "@/server/page-auth";
+import { logout } from "@/server/actions";
+import { providerLabel } from "@/lib/labels";
 
 export const metadata: Metadata = { title: "마이페이지" };
 
-const providerLabel = { kakao: "카카오", google: "Google", apple: "Apple" };
-
 // SCR-070 마이페이지 (FN-072 탈퇴, FN-104 테마)
-export default function MypagePage() {
-  const myInquiries = inquiries.filter((q) => q.author === sampleUser.name);
+export default async function MypagePage() {
+  const user = await pageUser("/mypage");
+  const [inquiryCount, favoriteCount, account] = await Promise.all([
+    db.inquiry.count({ where: { userId: user.id } }),
+    db.eventFavorite.count({ where: { userId: user.id } }),
+    db.account.findFirst({ where: { userId: user.id }, select: { provider: true } }),
+  ]);
+  const provider = providerLabel[account?.provider ?? "dev-login"];
+
   return (
     <div className="space-y-8">
       <section className="flex items-center gap-4 rounded-[24px_0_24px_24px] bg-brand-subtle p-6">
-        <span className="flex size-14 items-center justify-center rounded-full bg-primary font-heading text-2xl text-primary-foreground" aria-hidden>
-          {sampleUser.name[0]}
+        <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-primary font-heading text-2xl text-primary-foreground" aria-hidden>
+          {(user.name ?? "회")[0]}
         </span>
         <div className="min-w-0 flex-1">
-          <h1 className="font-sans text-xl font-bold">{sampleUser.name}님</h1>
+          <h1 className="font-sans text-xl font-bold">{user.name ?? "회원"}님</h1>
           <p className="truncate text-sm text-muted-foreground">
-            {providerLabel[sampleUser.provider]} 로그인 · {sampleUser.email}
+            {provider} 로그인{user.email && ` · ${user.email}`}
           </p>
         </div>
-        {sampleUser.role === "ADMIN" && (
-          <Link href="/admin" className="inline-flex h-10 items-center gap-1 rounded-full bg-background px-4 text-sm hover:text-brand">
+        {user.role === "ADMIN" && (
+          <Link href="/admin" className="inline-flex h-10 shrink-0 items-center gap-1 rounded-full bg-background px-4 text-sm hover:text-brand">
             <Shield className="size-4" /> 관리자
           </Link>
         )}
@@ -35,12 +43,12 @@ export default function MypagePage() {
         <Link href="/mypage/inquiry" className="rounded-2xl border p-5 hover:border-brand">
           <MessageSquareText className="size-5 text-brand" aria-hidden />
           <p className="mt-3 text-sm text-muted-foreground">내 문의</p>
-          <p className="text-2xl font-bold">{myInquiries.length}</p>
+          <p className="text-2xl font-bold">{inquiryCount}</p>
         </Link>
         <Link href="/mypage/favorite" className="rounded-2xl border p-5 hover:border-brand">
           <Heart className="size-5 text-brand" aria-hidden />
           <p className="mt-3 text-sm text-muted-foreground">관심 행사</p>
-          <p className="text-2xl font-bold">{favoriteEventIds.length}</p>
+          <p className="text-2xl font-bold">{favoriteCount}</p>
         </Link>
       </div>
 
@@ -69,7 +77,7 @@ export default function MypagePage() {
         </ul>
       </section>
 
-      <AccountActions />
+      <AccountActions logout={logout} />
     </div>
   );
 }

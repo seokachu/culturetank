@@ -42,3 +42,10 @@ next-env.d.ts
 
 # v1 동결본 복사본 (scripts/copy-v1.mjs가 생성)
 /public/v1
+!.env.example
+
+# Prisma 생성 코드
+/src/generated
+
+# 로컬 업로드 파일
+/.uploads

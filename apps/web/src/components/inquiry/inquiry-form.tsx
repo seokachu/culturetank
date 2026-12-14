@@ -1,15 +1,18 @@
 "use client";
 
+import { postToApp } from "@/lib/app-bridge";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { FileText, Paperclip, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { FileText, Loader2, Paperclip, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { inquiryCategories } from "@/lib/sample-data";
+import { inquiryCategoryKeys, inquiryCategoryLabel } from "@/lib/labels";
+import { inquiryCreateInput, inquiryInput } from "@/lib/validation";
+import { ApiError, api, goLogin, uploadFile } from "@/lib/api-client";
 import { cn } from "@/lib/utils";
 
 const MAX_FILES = 3;
@@ -19,14 +22,18 @@ const ALLOWED = ["image/jpeg", "image/png", "application/pdf"];
 type Errors = Partial<Record<"category" | "title" | "content" | "files" | "agree", string>>;
 
 export type InquiryDefaults = { category?: string; title?: string; content?: string };
+type Uploaded = { localId: string; name: string; size: number; attachmentId?: string; uploading: boolean };
 
-// FN-060 문의 등록 / FN-062 수정 공용 폼. 서버 연결 전이라 검증과 화면 흐름만 동작한다.
-export function InquiryForm({ defaults, mode = "create" }: { defaults?: InquiryDefaults; mode?: "create" | "edit" }) {
+// FN-060 문의 등록 / FN-062 수정 공용 폼 (API-040, API-041, API-044)
+export function InquiryForm({ defaults, mode = "create", inquiryId }: { defaults?: InquiryDefaults; mode?: "create" | "edit"; inquiryId?: number }) {
   const router = useRouter();
   const [category, setCategory] = useState(defaults?.category ?? "");
   const [title, setTitle] = useState(defaults?.title ?? "");
   const [content, setContent] = useState(defaults?.content ?? "");
-  const [files, setFiles] = useState<File[]>([]);
+  const [files, setFiles] = useState<Uploaded[]>([]);
+  // 등록 버튼을 여러 번 눌러도 문의가 하나만 생기도록 (FN-060 완료 조건)
+  const idempotencyKey = useMemo(() => crypto.randomUUID(), []);
+  const uploading = files.some((f) => f.uploading);
   const [agree, setAgree] = useState(mode === "edit");
   const [errors, setErrors] = useState<Errors>({});
   const [submitting, setSubmitting] = useState(false);
@@ -41,7 +48,7 @@ export function InquiryForm({ defaults, mode = "create" }: { defaults?: InquiryD
     return () => window.removeEventListener("beforeunload", onBeforeUnload);
   }, [dirty, submitting]);
 
-  function addFiles(list: FileList | null) {
+  async function addFiles(list: FileList | null) {
     if (!list) return;
     const picked = Array.from(list);
     const bad = picked.find((f) => !ALLOWED.includes(f.type) || f.size > MAX_SIZE);
@@ -54,19 +61,39 @@ export function InquiryForm({ defaults, mode = "create" }: { defaults?: InquiryD
       return;
     }
     setErrors((e) => ({ ...e, files: undefined }));
-    setFiles((f) => [...f, ...picked]);
+    // 고르자마자 바로 올린다 (FN-060 처리 흐름 1)
+    for (const file of picked) {
+      const localId = crypto.randomUUID();
+      setFiles((f) => [...f, { localId, name: file.name, size: file.size, uploading: true }]);
+      try {
+        const done = await uploadFile(file, "INQUIRY");
+        setFiles((f) => f.map((x) => (x.localId === localId ? { ...x, uploading: false, attachmentId: done.attachmentId } : x)));
+      } catch (err) {
+        setFiles((f) => f.filter((x) => x.localId !== localId));
+        if (err instanceof ApiError && err.status === 401) return goLogin();
+        setErrors((e) => ({ ...e, files: err instanceof ApiError ? err.message : "파일을 올리지 못했어요" }));
+      }
+    }
+  }
+
+  function removeFile(f: Uploaded) {
+    setFiles((list) => list.filter((x) => x.localId !== f.localId));
+    if (f.attachmentId) void api(`/api/uploads/${f.attachmentId}`, { method: "DELETE" }).catch(() => {});
   }
 
   function validate(): Errors {
+    const body = { category, title, content, attachmentIds: [], agreePrivacy: agree };
+    const r = (mode === "edit" ? inquiryInput : inquiryCreateInput).safeParse(body);
+    if (r.success) return {};
     const e: Errors = {};
-    if (!category) e.category = "분류를 골라 주세요";
-    if (title.trim().length < 2 || title.trim().length > 50) e.title = "제목은 2~50자로 입력해 주세요";
-    if (content.trim().length < 10 || content.length > 2000) e.content = "내용은 10~2000자로 입력해 주세요";
-    if (!agree) e.agree = "개인정보 수집·이용에 동의해 주세요";
+    for (const issue of r.error.issues) {
+      const key = String(issue.path[0]) === "agreePrivacy" ? "agree" : (String(issue.path[0]) as keyof Errors);
+      e[key] ??= issue.message;
+    }
     return e;
   }
 
-  function onSubmit(ev: React.FormEvent) {
+  async function onSubmit(ev: React.FormEvent) {
     ev.preventDefault();
     if (submitting) return;
     const e = validate();
@@ -77,11 +104,31 @@ export function InquiryForm({ defaults, mode = "create" }: { defaults?: InquiryD
       return;
     }
     setSubmitting(true);
-    // TODO(API-040): idempotency key와 함께 등록 요청
-    setTimeout(() => {
-      toast.success(mode === "edit" ? "문의를 수정했어요" : "문의가 접수되었습니다");
-      router.push("/mypage/inquiry/3");
-    }, 600);
+    const attachmentIds = files.flatMap((f) => (f.attachmentId ? [f.attachmentId] : []));
+    try {
+      if (mode === "edit" && inquiryId) {
+        await api(`/api/inquiries/${inquiryId}`, { method: "PATCH", body: { category, title, content } });
+        sessionStorage.setItem("flash", "문의를 수정했어요");
+        router.push(`/mypage/inquiry/${inquiryId}`);
+      } else {
+        const res = await api<{ id: number }>("/api/inquiries", {
+          method: "POST",
+          body: { category, title, content, attachmentIds, agreePrivacy: agree },
+          headers: { "Idempotency-Key": idempotencyKey },
+        });
+        toast.success("문의가 접수되었습니다");
+        postToApp("REQUEST_PUSH"); // 답변 알림(FN-083)
+        router.push(`/mypage/inquiry/${res.id}`);
+      }
+      router.refresh();
+    } catch (err) {
+      setSubmitting(false);
+      if (err instanceof ApiError) {
+        if (err.status === 401) return goLogin();
+        if (err.field) setErrors({ [err.field === "agreePrivacy" ? "agree" : err.field]: err.message });
+        else toast.error(err.message);
+      } else toast.error("잠시 후 다시 시도해 주세요");
+    }
   }
 
   const errorText = (key: keyof Errors) =>
@@ -98,7 +145,7 @@ export function InquiryForm({ defaults, mode = "create" }: { defaults?: InquiryD
           분류 <span className="text-destructive">*</span>
         </legend>
         <div className="flex flex-wrap gap-2">
-          {inquiryCategories.map((c, i) => (
+          {inquiryCategoryKeys.map((c, i) => (
             <label
               key={c}
               className={cn(
@@ -116,7 +163,7 @@ export function InquiryForm({ defaults, mode = "create" }: { defaults?: InquiryD
                 data-field={i === 0 ? "category" : undefined}
                 aria-describedby={errors.category ? "category-error" : undefined}
               />
-              {c}
+              {inquiryCategoryLabel[c]}
             </label>
           ))}
         </div>
@@ -165,6 +212,7 @@ export function InquiryForm({ defaults, mode = "create" }: { defaults?: InquiryD
         {errorText("content")}
       </div>
 
+      {mode === "create" && (
       <div>
         <p className="mb-2 font-semibold">첨부파일</p>
         <label className="flex h-12 cursor-pointer items-center justify-center gap-2 rounded-2xl border border-dashed hover:border-brand hover:text-brand has-focus-visible:ring-3 has-focus-visible:ring-ring/50">
@@ -185,14 +233,14 @@ export function InquiryForm({ defaults, mode = "create" }: { defaults?: InquiryD
         {errorText("files")}
         {files.length > 0 && (
           <ul className="mt-3 space-y-2">
-            {files.map((f, i) => (
-              <li key={`${f.name}-${i}`} className="flex items-center gap-2 rounded-xl bg-muted px-4 py-2 text-sm">
-                <FileText className="size-4 shrink-0" aria-hidden />
+            {files.map((f) => (
+              <li key={f.localId} className="flex items-center gap-2 rounded-xl bg-muted px-4 py-2 text-sm">
+                {f.uploading ? <Loader2 className="size-4 shrink-0 animate-spin" aria-label="올리는 중" /> : <FileText className="size-4 shrink-0" aria-hidden />}
                 <span className="flex-1 truncate">{f.name}</span>
                 <span className="text-muted-foreground">{(f.size / 1024).toFixed(0)}KB</span>
                 <button
                   type="button"
-                  onClick={() => setFiles((list) => list.filter((_, j) => j !== i))}
+                  onClick={() => removeFile(f)}
                   aria-label={`${f.name} 삭제`}
                   className="inline-flex size-9 items-center justify-center rounded-full hover:bg-background"
                 >
@@ -203,6 +251,8 @@ export function InquiryForm({ defaults, mode = "create" }: { defaults?: InquiryD
           </ul>
         )}
       </div>
+
+      )}
 
       {mode === "create" && (
         <div className="rounded-2xl bg-muted p-5">
@@ -227,8 +277,8 @@ export function InquiryForm({ defaults, mode = "create" }: { defaults?: InquiryD
         </div>
       )}
 
-      <Button type="submit" disabled={submitting} className="h-14 w-full rounded-full text-base">
-        {submitting ? "보내는 중…" : mode === "edit" ? "수정하기" : "문의 등록"}
+      <Button type="submit" disabled={submitting || uploading} className="h-14 w-full rounded-full text-base">
+        {uploading ? "파일 올리는 중…" : submitting ? "보내는 중…" : mode === "edit" ? "수정하기" : "문의 등록"}
       </Button>
     </form>
   );

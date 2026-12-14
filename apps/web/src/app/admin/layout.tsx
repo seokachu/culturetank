@@ -4,10 +4,25 @@ import { ExternalLink } from "lucide-react";
 import { AdminNav } from "@/components/admin/admin-nav";
 import { AdminMobileNav } from "@/components/admin/admin-mobile-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { Suspense } from "react";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Forbidden } from "@/components/common/forbidden";
+import { pageAdmin } from "@/server/page-auth";
 
 export const metadata: Metadata = { title: { default: "관리자", template: "%s | 관리자" }, robots: { index: false } };
 
-// SCR-080~084 관리자 레이아웃 (FN-090: Auth.js 연결 후 role=ADMIN 확인, 회원은 403)
+async function AdminGate({ children }: { children: React.ReactNode }) {
+  const admin = await pageAdmin();
+  if (!admin) return <Forbidden />;
+  return children;
+}
+
+async function AdminName() {
+  const admin = await pageAdmin();
+  return <span className="text-sm text-muted-foreground">{admin?.name ?? ""} (관리자)</span>;
+}
+
+// SCR-080~084 관리자 레이아웃 (FN-090: 화면과 API 둘 다 role=ADMIN 확인, 회원은 403)
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
     <div className="flex min-h-screen">
@@ -26,10 +41,16 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
           <span className="font-heading text-lg text-brand lg:hidden">관리자</span>
           <div className="ml-auto flex items-center gap-2">
             <ThemeToggle />
-            <span className="text-sm text-muted-foreground">박서영 (관리자)</span>
+            <Suspense>
+              <AdminName />
+            </Suspense>
           </div>
         </header>
-        <main className="flex-1 p-4 md:p-8">{children}</main>
+        <main className="flex-1 p-4 md:p-8">
+          <Suspense fallback={<Skeleton className="h-64 w-full rounded-2xl" />}>
+            <AdminGate>{children}</AdminGate>
+          </Suspense>
+        </main>
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PARK } from "@/lib/sample-data";
+import { PARK } from "@/lib/content";
 
 export function SiteFooter() {
   return (

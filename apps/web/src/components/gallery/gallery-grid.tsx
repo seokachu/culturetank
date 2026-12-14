@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { gallery } from "@/lib/sample-data";
+import { gallery } from "@/lib/content";
 
 export function GalleryGrid() {
   const [open, setOpen] = useState<number | null>(null);

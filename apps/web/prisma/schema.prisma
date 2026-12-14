@@ -1,0 +1,225 @@
+// docs/07-erd.md 와 같은 내용. 바꿀 때는 문서도 함께 고친다.
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+enum InquiryCategory {
+  RENTAL
+  FILMING
+  FACILITY
+  EVENT
+  ETC
+}
+enum InquiryStatus {
+  RECEIVED
+  ANSWERED
+}
+enum FaqCategory {
+  USAGE
+  RENTAL
+  FACILITY
+  ETC
+}
+enum PushType {
+  EVENT_REMINDER
+  INQUIRY_ANSWERED
+}
+
+model User {
+  id             String    @id @default(cuid())
+  name           String?
+  email          String?   @unique
+  emailVerified  DateTime?
+  image          String?
+  role           Role      @default(USER)
+  notifyEvent    Boolean   @default(true)
+  notifyInquiry  Boolean   @default(true)
+  agreedTermsAt  DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  accounts       Account[]
+  sessions       Session[]
+  inquiries      Inquiry[]
+  favorites      EventFavorite[]
+  devices        DeviceToken[]
+  pushLogs       PushLog[]
+  notices        Notice[]
+  answers        InquiryAnswer[]
+  attachments    Attachment[]
+}
+
+
+// ---- Auth.js Prisma 어댑터 기본 모델 ----
+model Account {
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([provider, providerAccountId])
+}
+
+model Session {
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@id([identifier, token])
+}
+
+model Notice {
+  id          Int          @id @default(autoincrement())
+  title       String       @db.VarChar(100)
+  content     String
+  isPinned    Boolean      @default(false)
+  viewCount   Int          @default(0)
+  authorId    String?
+  author      User?        @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  attachments Attachment[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  deletedAt   DateTime?
+
+  @@index([isPinned, createdAt])
+}
+
+model Event {
+  id         Int             @id @default(autoincrement())
+  title      String          @db.VarChar(100)
+  startDate  DateTime        @db.Date
+  endDate    DateTime        @db.Date
+  time       String?
+  place      String          @db.VarChar(50)
+  target     String?
+  fee        String?
+  contact    String?
+  imageUrl   String?
+  content    String
+  favorites  EventFavorite[]
+  pushLogs   PushLog[]
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+  deletedAt  DateTime?
+
+  @@index([startDate])
+  @@index([endDate])
+}
+
+model EventFavorite {
+  userId    String
+  eventId   Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event     Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, eventId])
+}
+
+model Faq {
+  id        Int         @id @default(autoincrement())
+  category  FaqCategory
+  question  String      @db.VarChar(200)
+  answer    String
+  sortOrder Int         @default(0)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@index([category, sortOrder])
+}
+
+model Inquiry {
+  id          Int             @id @default(autoincrement())
+  userId      String
+  user        User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category    InquiryCategory
+  title       String          @db.VarChar(50)
+  content     String
+  status      InquiryStatus   @default(RECEIVED)
+  answer      InquiryAnswer?
+  attachments Attachment[]
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+}
+
+model InquiryAnswer {
+  id        Int      @id @default(autoincrement())
+  inquiryId Int      @unique
+  inquiry   Inquiry  @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
+  adminId   String?
+  admin     User?    @relation(fields: [adminId], references: [id], onDelete: SetNull)
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Attachment {
+  id         String   @id @default(cuid())
+  uploaderId String?
+  uploader   User?    @relation(fields: [uploaderId], references: [id], onDelete: SetNull)
+  noticeId   Int?
+  notice     Notice?  @relation(fields: [noticeId], references: [id], onDelete: Cascade)
+  inquiryId  Int?
+  inquiry    Inquiry? @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
+  storageKey String
+  fileName   String
+  mimeType   String
+  size       Int
+  createdAt  DateTime @default(now())
+}
+
+model DeviceToken {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token      String   @unique
+  platform   String   @default("ios")
+  createdAt  DateTime @default(now())
+  lastSeenAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model PushLog {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      PushType
+  eventId   Int?
+  event     Event?   @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  inquiryId Int?
+  sentAt    DateTime @default(now())
+
+  @@unique([userId, type, eventId])
+}

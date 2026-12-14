@@ -2,51 +2,48 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronDown, ChevronUp, Download, List } from "lucide-react";
-import { getNotice, listNotices, notices } from "@/lib/sample-data";
+import { NoticeViewCounter } from "@/components/notice/view-counter";
+import { dotDate } from "@/lib/dates";
+import { getNotice, noticeIds } from "@/server/services/notices";
 
-export function generateStaticParams() {
-  return notices.map((n) => ({ id: String(n.id) }));
+export async function generateStaticParams() {
+  const ids = await noticeIds();
+  return (ids.length ? ids : [0]).map((id) => ({ id: String(id) }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/notice/[id]">): Promise<Metadata> {
-  const n = getNotice(Number((await params).id));
-  return n ? { title: n.title, description: n.content[0] } : {};
+  const n = await getNotice(Number((await params).id));
+  return n ? { title: n.title, description: n.content.slice(0, 120), openGraph: { title: n.title } } : {};
 }
+
+const formatSize = (b: number) => (b > 1024 * 1024 ? `${(b / 1024 / 1024).toFixed(1)}MB` : `${Math.ceil(b / 1024)}KB`);
 
 // SCR-031 공지 상세 (FN-031)
 export default async function NoticeDetailPage({ params }: PageProps<"/notice/[id]">) {
-  const notice = getNotice(Number((await params).id));
+  const notice = await getNotice(Number((await params).id));
   if (!notice) notFound();
-
-  const ordered = listNotices();
-  const i = ordered.findIndex((n) => n.id === notice.id);
-  const prev = ordered[i - 1];
-  const next = ordered[i + 1];
 
   return (
     <article className="mx-auto max-w-[800px] px-4 py-8 md:px-6 md:py-12">
+      <NoticeViewCounter id={notice.id} />
       <p className="font-heading text-brand">공지사항</p>
-      <h1 className="mt-2 font-sans text-2xl font-bold leading-snug md:text-3xl">{notice.title}</h1>
+      <h1 className="mt-2 font-sans text-2xl leading-snug font-bold md:text-3xl">{notice.title}</h1>
       <p className="mt-3 flex gap-3 border-b pb-5 text-sm text-muted-foreground">
-        <time dateTime={notice.date}>{notice.date.replaceAll("-", ".")}</time>
-        <span>조회 {notice.views.toLocaleString()}</span>
+        <time dateTime={notice.date}>{dotDate(notice.date)}</time>
+        <span>조회 {notice.viewCount.toLocaleString()}</span>
       </p>
 
-      <div className="space-y-4 py-8 text-[17px] leading-relaxed">
-        {notice.content.map((p) => (
-          <p key={p}>{p}</p>
-        ))}
-      </div>
+      <div className="space-y-4 py-8 text-[17px] leading-relaxed whitespace-pre-line">{notice.content}</div>
 
-      {notice.files && (
+      {notice.files.length > 0 && (
         <section aria-label="첨부파일" className="rounded-2xl bg-muted p-4">
           <ul className="space-y-1">
             {notice.files.map((f) => (
-              <li key={f.name}>
-                <a href="#" className="flex min-h-11 items-center gap-2 hover:text-brand">
+              <li key={f.id}>
+                <a href={`/api/files/${f.id}`} className="flex min-h-11 items-center gap-2 hover:text-brand">
                   <Download className="size-4" aria-hidden />
-                  {f.name}
-                  <span className="text-sm text-muted-foreground">{f.size}</span>
+                  {f.fileName}
+                  <span className="text-sm text-muted-foreground">{formatSize(f.size)}</span>
                 </a>
               </li>
             ))}
@@ -56,8 +53,8 @@ export default async function NoticeDetailPage({ params }: PageProps<"/notice/[i
 
       <nav aria-label="이전·다음 글" className="mt-10 divide-y border-y text-[15px]">
         {[
-          { label: "이전 글", item: prev, icon: ChevronUp },
-          { label: "다음 글", item: next, icon: ChevronDown },
+          { label: "이전 글", item: notice.prev, icon: ChevronUp },
+          { label: "다음 글", item: notice.next, icon: ChevronDown },
         ].map(({ label, item, icon: Icon }) => (
           <div key={label} className="flex items-center gap-4 py-4">
             <span className="flex w-20 shrink-0 items-center gap-1 text-muted-foreground">

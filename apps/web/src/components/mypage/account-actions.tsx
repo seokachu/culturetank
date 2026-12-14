@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import {
   AlertDialog,
@@ -14,13 +14,28 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
+import { ApiError, api } from "@/lib/api-client";
 
 // FN-071 로그아웃, FN-072 회원 탈퇴 (App Store 5.1.1(v))
-export function AccountActions() {
-  const router = useRouter();
+export function AccountActions({ logout }: { logout: () => Promise<void> }) {
+  const [pending, start] = useTransition();
+  const [deleting, setDeleting] = useState(false);
+
+  async function withdraw() {
+    setDeleting(true);
+    try {
+      await api("/api/me", { method: "DELETE" });
+      sessionStorage.setItem("flash", "탈퇴가 완료되었습니다");
+      start(() => logout());
+    } catch (e) {
+      toast.error(e instanceof ApiError ? e.message : "잠시 후 다시 시도해 주세요");
+      setDeleting(false);
+    }
+  }
+
   return (
     <div className="flex items-center justify-between border-t pt-6">
-      <Button variant="outline" className="h-11 rounded-full px-5" onClick={() => toast("로그아웃했어요")}>
+      <Button variant="outline" className="h-11 rounded-full px-5" disabled={pending} onClick={() => start(() => logout())}>
         로그아웃
       </Button>
       <AlertDialog>
@@ -45,13 +60,7 @@ export function AccountActions() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>취소</AlertDialogCancel>
-            <AlertDialogAction
-              variant="destructive"
-              onClick={() => {
-                toast("탈퇴가 완료되었습니다");
-                router.push("/");
-              }}
-            >
+            <AlertDialogAction variant="destructive" disabled={deleting} onClick={withdraw}>
               탈퇴하기
             </AlertDialogAction>
           </AlertDialogFooter>

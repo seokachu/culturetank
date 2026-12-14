@@ -8,6 +8,9 @@
 - 와이어프레임(모바일·데스크톱·관리자)과 HTML 디자인 시안, Figma 디자인 시스템 1차
 - 웹 개발 시작: `apps/web` (Next.js 16 + Tailwind v4 + shadcn/ui), 색상 토큰·다크 모드·폰트(Pretendard, Jua), 공통 헤더·푸터·하단 탭, 메인 화면(샘플 데이터), 옛 주소 308 이동 ([ADR-0010](adr/0010-repo-structure-apps.md))
 - 전체 화면 퍼블리싱(샘플 데이터): 공개 18개, 회원 6개, 관리자 5개 화면 (SCR-001~093). 로그인·저장은 화면 흐름만 동작, API 연결 전
+- 백엔드 연결(외부 계정 없이): Prisma 스키마·첫 마이그레이션·시드, Auth.js(개발용 로그인), API 명세의 Route Handler 전부, 모든 화면을 DB로 전환 ([ADR-0011](adr/0011-local-dev-without-accounts.md))
+- 파일 올리기(로컬 저장소, 형식 검사), 푸시 발송·예약 작업(Vercel Cron) 코드, 카카오맵(키 있을 때만), sitemap·robots·manifest
+- 단위 테스트(Vitest 14개), GitHub Actions CI, iOS 앱 뼈대 `apps/mobile` (Expo: 탭 바·웹뷰·오프라인·푸시·지도 앱 연결)
 
 ## 2026-12-13
 

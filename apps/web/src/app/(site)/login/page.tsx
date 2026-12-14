@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { Suspense } from "react";
+import { devLoginEnabled, enabledProviders, signIn } from "@/auth";
+import { getCurrentUser } from "@/server/session";
 
 export const metadata: Metadata = { title: "로그인" };
 
@@ -28,14 +32,75 @@ function AppleIcon() {
   );
 }
 
-const providers = [
-  { id: "kakao", label: "카카오로 계속하기", icon: KakaoIcon, className: "bg-[#FEE500] text-black/85 hover:bg-[#F5DC00]" },
-  { id: "google", label: "Google로 계속하기", icon: GoogleIcon, className: "border bg-white text-[#1f1f1f] hover:bg-neutral-50" },
-  { id: "apple", label: "Apple로 계속하기", icon: AppleIcon, className: "bg-black text-white hover:bg-neutral-800 dark:bg-white dark:text-black" },
-];
+const providerStyles = {
+  kakao: { label: "카카오로 계속하기", icon: KakaoIcon, className: "bg-[#FEE500] text-black/85 hover:bg-[#F5DC00]" },
+  google: { label: "Google로 계속하기", icon: GoogleIcon, className: "border bg-white text-[#1f1f1f] hover:bg-neutral-50" },
+  apple: { label: "Apple로 계속하기", icon: AppleIcon, className: "bg-black text-white hover:bg-neutral-800 dark:bg-white dark:text-black" },
+} as const;
 
-// SCR-060 로그인 (FN-070). 버튼은 Auth.js 연결 후 signIn(provider)로 바뀐다.
-export default function LoginPage() {
+/** next 는 우리 사이트 안의 주소만 허용 (FN-070 처리 흐름 3) */
+function safeNext(v: unknown) {
+  return typeof v === "string" && v.startsWith("/") && !v.startsWith("//") ? v : "/mypage";
+}
+
+async function LoginButtons({ searchParams }: { searchParams: PageProps<"/login">["searchParams"] }) {
+  const sp = await searchParams;
+  const next = safeNext(sp.next);
+  // 이미 로그인한 사용자는 원래 가려던 곳(기본 마이페이지)으로 (IA 5장)
+  if (await getCurrentUser()) redirect(next);
+
+  const social = (["kakao", "google", "apple"] as const).filter((p) => enabledProviders.includes(p));
+  return (
+    <>
+      <ul className="mt-10 w-full space-y-3">
+        {social.map((id) => {
+          const { label, icon: Icon, className } = providerStyles[id];
+          return (
+            <li key={id}>
+              <form
+                action={async () => {
+                  "use server";
+                  await signIn(id, { redirectTo: next });
+                }}
+              >
+                <button type="submit" className={`flex h-14 w-full items-center justify-center gap-3 rounded-full text-base font-medium ${className}`}>
+                  <Icon />
+                  {label}
+                </button>
+              </form>
+            </li>
+          );
+        })}
+      </ul>
+      {social.length === 0 && (
+        <p className="mt-6 w-full rounded-2xl bg-muted p-4 text-center text-sm text-muted-foreground">소셜 로그인 키가 아직 설정되지 않았어요. (.env 의 AUTH_KAKAO_ID 등)</p>
+      )}
+      {devLoginEnabled && (
+        <div className="mt-6 w-full rounded-2xl border border-dashed p-4">
+          <p className="mb-3 text-center text-sm text-muted-foreground">로컬 개발용 테스트 로그인</p>
+          <div className="grid grid-cols-2 gap-2">
+            {(["USER", "ADMIN"] as const).map((role) => (
+              <form
+                key={role}
+                action={async () => {
+                  "use server";
+                  await signIn("dev-login", { role, redirectTo: role === "ADMIN" && next === "/mypage" ? "/admin" : next });
+                }}
+              >
+                <button type="submit" className="h-11 w-full rounded-full border text-sm hover:border-brand hover:text-brand">
+                  {role === "ADMIN" ? "관리자로" : "회원으로"} 로그인
+                </button>
+              </form>
+            ))}
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+// SCR-060 로그인 (FN-070)
+export default function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
     <div className="mx-auto flex max-w-sm flex-col items-center px-4 py-16 md:py-24">
       <p className="font-heading text-4xl text-brand">문화비축기지</p>
@@ -44,16 +109,9 @@ export default function LoginPage() {
         <br />
         문의 답변을 받아 보세요
       </h1>
-      <ul className="mt-10 w-full space-y-3">
-        {providers.map(({ id, label, icon: Icon, className }) => (
-          <li key={id}>
-            <button type="button" className={`flex h-14 w-full items-center justify-center gap-3 rounded-full text-base font-medium ${className}`}>
-              <Icon />
-              {label}
-            </button>
-          </li>
-        ))}
-      </ul>
+      <Suspense fallback={<div className="mt-10 h-48" />}>
+        <LoginButtons searchParams={searchParams} />
+      </Suspense>
       <p className="mt-8 text-center text-sm leading-relaxed text-muted-foreground">
         처음 로그인하면 회원으로 가입되며,{" "}
         <Link href="/terms" className="underline underline-offset-4">

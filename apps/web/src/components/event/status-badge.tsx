@@ -1,6 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-import { statusLabel, type EventStatus } from "@/lib/sample-data";
+import type { EventStatus } from "@/lib/dates";
+import { eventStatusLabel } from "@/lib/labels";
 
 const style: Record<EventStatus, string> = {
   ongoing: "bg-primary text-primary-foreground",
@@ -9,5 +10,5 @@ const style: Record<EventStatus, string> = {
 };
 
 export function StatusBadge({ status, className }: { status: EventStatus; className?: string }) {
-  return <Badge className={cn("rounded-full border-0", style[status], className)}>{statusLabel[status]}</Badge>;
+  return <Badge className={cn("rounded-full border-0", style[status], className)}>{eventStatusLabel[status]}</Badge>;
 }

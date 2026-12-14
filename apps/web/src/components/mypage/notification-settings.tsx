@@ -6,23 +6,35 @@ import { toast } from "sonner";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { useIsApp } from "@/hooks/use-is-app";
+import { api } from "@/lib/api-client";
 
 const items = [
-  { id: "favorite", label: "관심 행사 알림", desc: "관심 행사가 시작하기 전날 알려 드려요." },
-  { id: "answer", label: "문의 답변 알림", desc: "문의에 답변이 달리면 알려 드려요." },
+  { id: "notifyEvent", label: "관심 행사 알림", desc: "관심 행사가 시작하기 전날 알려 드려요." },
+  { id: "notifyInquiry", label: "문의 답변 알림", desc: "문의에 답변이 달리면 알려 드려요." },
 ] as const;
 
-export function NotificationSettings() {
+type Settings = { notifyEvent: boolean; notifyInquiry: boolean };
+
+// FN-081 (API-062). 앱의 iOS 알림 권한은 웹뷰 브리지로 받아 permission 에 넣는다.
+export function NotificationSettings({ initial }: { initial: Settings }) {
   const isApp = useIsApp();
-  // 앱에서 iOS 알림 권한이 꺼져 있으면 false (웹뷰 브리지로 받을 예정)
   const [permission] = useState(true);
-  const [values, setValues] = useState({ favorite: true, answer: true });
+  const [values, setValues] = useState(initial);
+
+  async function change(key: keyof Settings, v: boolean) {
+    setValues((s) => ({ ...s, [key]: v }));
+    try {
+      await api("/api/me/notification-settings", { method: "PATCH", body: { [key]: v } });
+      toast(`${items.find((i) => i.id === key)!.label}을 ${v ? "켰어요" : "껐어요"}`);
+    } catch {
+      setValues((s) => ({ ...s, [key]: !v }));
+      toast.error("설정을 저장하지 못했어요");
+    }
+  }
 
   return (
     <div className="space-y-4">
-      {!isApp && (
-        <p className="rounded-2xl bg-bg-subtle p-4 text-sm leading-relaxed">푸시 알림은 iOS 앱에서 받을 수 있어요. 여기서 바꾼 설정은 앱에도 그대로 적용돼요.</p>
-      )}
+      {!isApp && <p className="rounded-2xl bg-bg-subtle p-4 text-sm leading-relaxed">푸시 알림은 iOS 앱에서 받을 수 있어요. 여기서 바꾼 설정은 앱에도 그대로 적용돼요.</p>}
       {isApp && !permission && (
         <div className="flex items-start gap-3 rounded-2xl bg-muted p-4">
           <BellOff className="mt-0.5 size-5 shrink-0" aria-hidden />
@@ -40,16 +52,7 @@ export function NotificationSettings() {
                 {item.desc}
               </p>
             </div>
-            <Switch
-              id={item.id}
-              aria-describedby={`${item.id}-desc`}
-              disabled={!permission}
-              checked={values[item.id]}
-              onCheckedChange={(v) => {
-                setValues((s) => ({ ...s, [item.id]: v }));
-                toast(`${item.label}을 ${v ? "켰어요" : "껐어요"}`);
-              }}
-            />
+            <Switch id={item.id} aria-describedby={`${item.id}-desc`} disabled={!permission} checked={values[item.id]} onCheckedChange={(v) => change(item.id, v)} />
           </li>
         ))}
       </ul>

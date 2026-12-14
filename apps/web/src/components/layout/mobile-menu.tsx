@@ -7,6 +7,7 @@ import { Menu, History } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { siteNav } from "@/lib/nav";
+import { MobileUserLink } from "@/components/layout/user-nav";
 import { cn } from "@/lib/utils";
 
 // FN-001 모바일: 햄버거 → 전체 메뉴 (Sheet가 포커스 가두기·스크롤 잠금 처리)
@@ -49,11 +50,7 @@ export function MobileMenu() {
             </section>
           ))}
           <div className="flex gap-2 py-4">
-            <Button className="h-11 flex-1 rounded-full" asChild>
-              <Link href="/login" onClick={() => setOpen(false)}>
-                로그인
-              </Link>
-            </Button>
+            <MobileUserLink onNavigate={() => setOpen(false)} />
             <Button variant="outline" className="h-11 rounded-full" asChild>
               <Link href="/v1/index.html">
                 <History /> v1 보기

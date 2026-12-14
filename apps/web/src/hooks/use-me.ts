@@ -1,0 +1,54 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
+import { api } from "@/lib/api-client";
+
+// 로그인 정보·관심 행사 id를 한 번만 불러와 여러 컴포넌트가 나눠 쓴다.
+// 공개 화면을 캐시된 정적 HTML로 두고, 회원별 정보만 브라우저에서 채우기 위한 구조.
+
+export type Me = { id: string; name: string | null; email: string | null; role: "USER" | "ADMIN"; agreedTerms: boolean };
+type State = { loaded: boolean; user: Me | null; favoriteIds: Set<number> };
+
+let state: State = { loaded: false, user: null, favoriteIds: new Set() };
+let started = false;
+const listeners = new Set<() => void>();
+const emit = () => listeners.forEach((l) => l());
+const set = (patch: Partial<State>) => {
+  state = { ...state, ...patch };
+  emit();
+};
+
+async function load() {
+  try {
+    const [{ user }, fav] = await Promise.all([api<{ user: Me | null }>("/api/me"), api<{ ids: number[] }>("/api/me/favorites?ids=1")]);
+    set({ loaded: true, user, favoriteIds: new Set(fav.ids) });
+  } catch {
+    set({ loaded: true });
+  }
+}
+
+function subscribe(cb: () => void) {
+  listeners.add(cb);
+  if (!started) {
+    started = true;
+    void load();
+  }
+  return () => listeners.delete(cb);
+}
+
+const serverState: State = { loaded: false, user: null, favoriteIds: new Set() };
+
+export function useMe() {
+  return useSyncExternalStore(subscribe, () => state, () => serverState);
+}
+
+export function setFavoriteLocal(id: number, on: boolean) {
+  const next = new Set(state.favoriteIds);
+  if (on) next.add(id);
+  else next.delete(id);
+  set({ favoriteIds: next });
+}
+
+export function refreshMe() {
+  return load();
+}

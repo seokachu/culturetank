@@ -8,19 +8,23 @@ import { Pagination } from "@/components/common/pagination";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { isNew, listNotices } from "@/lib/sample-data";
+import { dotDate } from "@/lib/dates";
+import { listNotices, NOTICE_PAGE_SIZE } from "@/server/services/notices";
 
 export const metadata: Metadata = { title: "공지사항" };
 
-const PAGE_SIZE = 5;
 
 async function NoticeList({ searchParams }: { searchParams: PageProps<"/notice">["searchParams"] }) {
   const sp = await searchParams;
-  const keyword = typeof sp.keyword === "string" ? sp.keyword.trim() : "";
-  const all = listNotices(keyword);
-  const totalPages = Math.max(1, Math.ceil(all.length / PAGE_SIZE));
-  const page = Math.min(Math.max(1, Number(sp.page) || 1), totalPages);
-  const list = all.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const rawKeyword = typeof sp.keyword === "string" ? sp.keyword.trim() : "";
+  const keyword = rawKeyword.length >= 2 ? rawKeyword.slice(0, 50) : "";
+  const requested = Math.max(1, Number(sp.page) || 1);
+  let result = await listNotices({ keyword: keyword || undefined, page: requested });
+  const totalPages = Math.max(1, Math.ceil(result.total / NOTICE_PAGE_SIZE));
+  // FN-030: 없는 페이지 번호면 마지막 페이지
+  if (requested > totalPages) result = await listNotices({ keyword: keyword || undefined, page: totalPages });
+  const page = result.page;
+  const list = result.items;
   const hrefFor = (p: number) => `/notice?${new URLSearchParams({ ...(keyword && { keyword }), page: String(p) })}`;
 
   return (
@@ -28,7 +32,7 @@ async function NoticeList({ searchParams }: { searchParams: PageProps<"/notice">
       <div className="mb-6 flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-muted-foreground">
           {keyword ? `'${keyword}' 검색 결과 ` : "전체 "}
-          <strong className="text-foreground">{all.length}</strong>건
+          <strong className="text-foreground">{result.total}</strong>건
         </p>
         <form action="/notice" role="search" className="flex gap-2">
           <label htmlFor="notice-keyword" className="sr-only">
@@ -64,19 +68,19 @@ async function NoticeList({ searchParams }: { searchParams: PageProps<"/notice">
             </thead>
             <tbody>
               {list.map((n) => (
-                <tr key={n.id} className={`border-b ${n.pinned ? "bg-brand-subtle/50" : ""}`}>
+                <tr key={n.id} className={`border-b ${n.isPinned ? "bg-brand-subtle/50" : ""}`}>
                   <td className="py-4 text-center text-sm text-muted-foreground">
-                    {n.pinned ? <Pin className="mx-auto size-4 text-brand" aria-label="고정" /> : n.id}
+                    {n.isPinned ? <Pin className="mx-auto size-4 text-brand" aria-label="고정" /> : n.id}
                   </td>
                   <td className="py-4">
                     <Link href={`/notice/${n.id}`} className="inline-flex items-center gap-2 hover:text-brand">
                       {n.title}
-                      {n.files && <Paperclip className="size-4 text-muted-foreground" aria-label="첨부파일 있음" />}
-                      {isNew(n.date) && <span className="text-xs font-semibold text-rose-text">N</span>}
+                      {n.hasFiles && <Paperclip className="size-4 text-muted-foreground" aria-label="첨부파일 있음" />}
+                      {n.isNew && <span className="text-xs font-semibold text-rose-text">N</span>}
                     </Link>
                   </td>
-                  <td className="py-4 text-center text-sm text-muted-foreground tabular-nums">{n.date.replaceAll("-", ".")}</td>
-                  <td className="py-4 text-center text-sm text-muted-foreground tabular-nums">{n.views.toLocaleString()}</td>
+                  <td className="py-4 text-center text-sm text-muted-foreground tabular-nums">{dotDate(n.date)}</td>
+                  <td className="py-4 text-center text-sm text-muted-foreground tabular-nums">{n.viewCount.toLocaleString()}</td>
                 </tr>
               ))}
             </tbody>
@@ -88,14 +92,14 @@ async function NoticeList({ searchParams }: { searchParams: PageProps<"/notice">
               <li key={n.id}>
                 <Link href={`/notice/${n.id}`} className="block py-4">
                   <p className="flex items-center gap-1.5 font-medium">
-                    {n.pinned && <Pin className="size-4 shrink-0 text-brand" aria-label="고정" />}
+                    {n.isPinned && <Pin className="size-4 shrink-0 text-brand" aria-label="고정" />}
                     <span className="line-clamp-2">{n.title}</span>
-                    {isNew(n.date) && <span className="text-xs font-semibold text-rose-text">N</span>}
+                    {n.isNew && <span className="text-xs font-semibold text-rose-text">N</span>}
                   </p>
                   <p className="mt-1 flex gap-2 text-sm text-muted-foreground">
-                    <span>{n.date.replaceAll("-", ".")}</span>
-                    <span>조회 {n.views.toLocaleString()}</span>
-                    {n.files && <Paperclip className="size-3.5 self-center" aria-label="첨부파일 있음" />}
+                    <span>{dotDate(n.date)}</span>
+                    <span>조회 {n.viewCount.toLocaleString()}</span>
+                    {n.hasFiles && <Paperclip className="size-3.5 self-center" aria-label="첨부파일 있음" />}
                   </p>
                 </Link>
               </li>

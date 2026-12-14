@@ -1,0 +1,83 @@
+import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
+import { db } from "@/server/db";
+import { eventStatus, fromDateString, todayKST, toDateString, type EventStatus } from "@/lib/dates";
+import type { Event } from "@/generated/prisma/client";
+
+export const DEFAULT_EVENT_IMAGE = "/images/terrace_6_big.jpg";
+
+export type EventDTO = ReturnType<typeof toDTO>;
+
+function toDTO(e: Event & { _count?: { favorites: number } }, today = todayKST()) {
+  const startDate = toDateString(e.startDate);
+  const endDate = toDateString(e.endDate);
+  const paragraphs = e.content.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+  return {
+    id: e.id,
+    title: e.title,
+    startDate,
+    endDate,
+    time: e.time,
+    place: e.place,
+    target: e.target,
+    fee: e.fee,
+    contact: e.contact,
+    image: e.imageUrl || DEFAULT_EVENT_IMAGE,
+    imageUrl: e.imageUrl,
+    summary: paragraphs[0] ?? "",
+    paragraphs,
+    content: e.content,
+    status: eventStatus(startDate, endDate, today),
+    favoriteCount: e._count?.favorites ?? 0,
+  };
+}
+
+/** API-010 / FN-040: 진행 중·예정은 시작일 가까운 순, 종료는 종료일 최근 순 */
+export async function listEvents(status: EventStatus | "all" | "active" = "all", limit?: number) {
+  "use cache";
+  cacheTag("events");
+  cacheLife("hours");
+
+  const today = fromDateString(todayKST());
+  const where =
+    status === "ongoing"
+      ? { startDate: { lte: today }, endDate: { gte: today } }
+      : status === "upcoming"
+        ? { startDate: { gt: today } }
+        : status === "ended"
+          ? { endDate: { lt: today } }
+          : status === "active"
+            ? { endDate: { gte: today } }
+            : {};
+
+  const rows = await db.event.findMany({
+    where: { deletedAt: null, ...where },
+    orderBy: status === "ended" ? { endDate: "desc" } : { startDate: "asc" },
+    take: limit,
+    include: { _count: { select: { favorites: true } } },
+  });
+  const list = rows.map((r) => toDTO(r));
+  if (status === "all") {
+    // 전체: 진행 중·예정 먼저, 종료는 뒤에 최근 순
+    return [...list.filter((e) => e.status !== "ended"), ...list.filter((e) => e.status === "ended").reverse()];
+  }
+  return list;
+}
+
+/** API-011 */
+export async function getEvent(id: number) {
+  "use cache";
+  cacheTag("events", `event-${id}`);
+  cacheLife("hours");
+  const e = await db.event.findFirst({ where: { id, deletedAt: null }, include: { _count: { select: { favorites: true } } } });
+  return e ? toDTO(e) : null;
+}
+
+export async function eventIds() {
+  "use cache";
+  cacheTag("events");
+  const rows = await db.event.findMany({ where: { deletedAt: null }, select: { id: true } });
+  return rows.map((r) => r.id);
+}
+
+export { toDTO as toEventDTO };

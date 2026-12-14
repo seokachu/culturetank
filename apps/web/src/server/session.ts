@@ -1,0 +1,30 @@
+import "server-only";
+import { auth } from "@/auth";
+import { db } from "@/server/db";
+import { AppError } from "@/server/errors";
+
+/** 로그인한 회원 (없으면 null). 탈퇴·권한 변경을 바로 반영하려고 DB에서 다시 읽는다. */
+export async function getCurrentUser() {
+  const session = await auth();
+  const id = session?.user?.id;
+  if (!id) return null;
+  return db.user.findUnique({
+    where: { id },
+    select: { id: true, name: true, email: true, image: true, role: true, notifyEvent: true, notifyInquiry: true, agreedTermsAt: true },
+  });
+}
+
+export type CurrentUser = NonNullable<Awaited<ReturnType<typeof getCurrentUser>>>;
+
+export async function requireUser() {
+  const user = await getCurrentUser();
+  if (!user) throw new AppError("UNAUTHORIZED", "로그인이 필요해요");
+  return user;
+}
+
+/** FN-090: 화면과 API 둘 다에서 role=ADMIN 확인 */
+export async function requireAdmin() {
+  const user = await requireUser();
+  if (user.role !== "ADMIN") throw new AppError("FORBIDDEN", "관리자만 할 수 있어요");
+  return user;
+}

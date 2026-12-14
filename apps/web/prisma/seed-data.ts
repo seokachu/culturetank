@@ -1,5 +1,4 @@
-// 백엔드(API-0xx) 연결 전까지 쓰는 화면 확인용 데이터.
-// 실제 데이터로 바꿀 때 이 파일의 함수 이름을 그대로 API 호출로 교체한다.
+// 시드 데이터 원본 (퍼블리싱 단계의 샘플 데이터). prisma/seed.ts 가 DB에 넣는다.
 
 /** 샘플 기준 날짜. 실제로는 서버에서 오늘 날짜(KST)로 계산한다 (FN-040). */
 export const SAMPLE_TODAY = "2026-12-15";
@@ -199,41 +198,6 @@ export const faqs: { id: number; category: FaqCategory; question: string; answer
   { id: 8, category: "기타", question: "분실물은 어디서 찾나요?", answer: "T6 운영사무실에서 2주 동안 보관합니다. 02-376-8410으로 먼저 확인해 주세요." },
 ];
 
-export const facilities = [
-  { code: "T0", name: "문화마당", lead: "문화비축기지에서 가장 먼저 만나는 공간으로, 큰 축제와 시장, 공연이 열립니다.", body: "옛 가압펌프장은 아트 스페이스 용궁이 되어 스티븐 퓨지의 벽화 '용의 노래'를 볼 수 있고, 모래고래 놀이터와 에코 쉘터가 있습니다.", image: "/images/info_1.jpg" },
-  { code: "T1", name: "파빌리온", lead: "휘발유를 보관하던 탱크에 유리로 벽과 지붕을 씌웠습니다.", body: "40여 년간 땅속에 묻혀 있던 탱크의 시선으로 매봉산 암반을 볼 수 있습니다. 날씨와 시간에 따라 분위기가 바뀌는 복합문화공간입니다.", image: "/images/info_2.jpg" },
-  { code: "T2", name: "공연장", lead: "경유를 보관하던 큰 탱크가 야외무대와 실내공연장이 되었습니다.", body: "하늘로 열린 야외무대와 옹벽이 매봉산 암벽과 만나 울림을 만듭니다. 계단을 내려가면 작은 공연을 여는 실내공연장이 있습니다.", image: "/images/info_3.jpg" },
-  { code: "T3", name: "탱크원형", lead: "경유를 비축하던 탱크를 원래 모습 그대로 남겼습니다.", body: "탱크를 오르내리던 가파른 계단과 유량 계측기를 볼 수 있고, 기지 전체를 내려다보기 좋습니다.", image: "/images/info_4.jpg" },
-  { code: "T4", name: "복합문화공간", lead: "등유를 비축하던 탱크의 원형을 유지했습니다.", body: "내부의 어둠과 외부 옹벽, 소화액관을 체험할 수 있습니다. 공간의 울림과 빛을 살린 복합 예술 공간입니다.", image: "/images/info_5.jpg" },
-  { code: "T5", name: "이야기관", lead: "1층 미디어관과 2층 전시관으로 이루어져 있습니다.", body: "석유가 우리 사회와 문화에 남긴 이야기를 디지털 콘텐츠로 보여 줍니다. 탱크 안팎과 옹벽, 매봉산 절개지를 모두 볼 수 있습니다.", image: "/images/info_6.jpg" },
-  { code: "T6", name: "커뮤니티센터", lead: "T1과 T2를 해체한 철판을 외장재로 써서 새로 지었습니다.", body: "운영사무실, 창의랩, 강의실, 원형회의실, 에코라운지, 옥상마루, 카페가 있으며 공원의 체험 프로그램이 열립니다.", image: "/images/info_7.jpg" },
-];
-
-export const gallery = [1, 2, 3, 4, 5, 6].map((n) => ({
-  src: `/images/terrace_${n}_big.jpg`,
-  alt: ["탱크 옹벽 앞 문화마당", "T6 커뮤니티센터 외관", "T2 야외무대", "매봉산 둘레길", "T5 이야기관 입구", "공원 전경"][n - 1],
-}));
-
-export type BusType = "간선" | "지선" | "광역";
-export const buses: { no: string; type: BusType; route: string }[] = [
-  { no: "710", type: "간선", route: "상암차고지 ↔ 수유역·강북구청" },
-  { no: "571", type: "간선", route: "가산동 ↔ 진관공영차고지" },
-  { no: "6715", type: "지선", route: "신월동 ↔ 상암동" },
-  { no: "7019", type: "지선", route: "은평차고지 ↔ 서소문" },
-  { no: "7715", type: "지선", route: "은평차고지 ↔ 연신내역" },
-  { no: "9711", type: "광역", route: "킨텍스제2전시장 ↔ 양재동" },
-];
-
-export const PARK = {
-  name: "문화비축기지",
-  address: "서울 마포구 증산로 87",
-  phone: "02-376-8410",
-  lat: 37.5718,
-  lng: 126.8936,
-};
-
-// 회원 영역 샘플
-export const sampleUser = { name: "박서영", email: "user@example.com", provider: "kakao" as const, role: "ADMIN" as const };
 
 export const inquiryCategories = ["대관", "촬영", "시설 이용", "행사", "기타"] as const;
 export type InquiryStatus = "received" | "answered";
@@ -245,25 +209,3 @@ export const inquiries = [
 ];
 
 export const inquiryStatusLabel: Record<InquiryStatus, string> = { received: "접수", answered: "답변 완료" };
-
-export const getInquiry = (id: number) => inquiries.find((q) => q.id === id);
-
-export const favoriteEventIds = [1, 3, 6];
-
-// 관리자 대시보드 (API-130)
-export const adminStats = {
-  unansweredInquiries: inquiries.filter((q) => q.status === "received").length,
-  ongoingEvents: events.filter((e) => getEventStatus(e) === "ongoing").length,
-  upcomingEvents: events.filter((e) => getEventStatus(e) === "upcoming").length,
-  members: 1284,
-};
-
-// 통합 검색 (FN-002)
-export function searchAll(q: string) {
-  const k = q.trim();
-  return {
-    notices: notices.filter((n) => n.title.includes(k) || n.content.join(" ").includes(k)),
-    events: events.filter((e) => e.title.includes(k) || e.summary.includes(k) || e.place.includes(k)),
-    faqs: faqs.filter((f) => f.question.includes(k) || f.answer.includes(k)),
-  };
-}

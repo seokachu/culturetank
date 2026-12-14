@@ -1,16 +1,19 @@
-import Image from "next/image";
 import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { StatusBadge } from "@/components/event/status-badge";
 import { FavoriteButton } from "@/components/event/favorite-button";
-import { formatPeriod, type EventStatus, type ParkEvent } from "@/lib/sample-data";
+import { EventImage } from "@/components/event/event-image";
+import { formatPeriod } from "@/lib/dates";
+import type { EventDTO } from "@/server/services/events";
 
-export function EventCard({ event, favorite = false }: { event: ParkEvent & { status: EventStatus }; favorite?: boolean }) {
+type CardEvent = Pick<EventDTO, "id" | "title" | "startDate" | "endDate" | "place" | "image" | "status">;
+
+export function EventCard({ event }: { event: CardEvent }) {
   return (
     <article className="group relative">
       <Link href={`/event/${event.id}`} className="block">
         <div className="overflow-hidden rounded-[24px_0_24px_24px] bg-muted">
-          <Image
+          <EventImage
             src={event.image}
             alt=""
             width={600}
@@ -28,9 +31,10 @@ export function EventCard({ event, favorite = false }: { event: ParkEvent & { st
           {event.place}
         </p>
       </Link>
+      {/* FN-042: 종료된 행사는 관심 버튼을 숨긴다 */}
       {event.status !== "ended" && (
         <div className="absolute top-3 right-3">
-          <FavoriteButton initial={favorite} title={event.title} />
+          <FavoriteButton eventId={event.id} title={event.title} />
         </div>
       )}
     </article>

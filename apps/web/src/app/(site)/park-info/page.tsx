@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { PageBody, PageHeader } from "@/components/common/page-header";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { facilities } from "@/lib/sample-data";
+import { facilities } from "@/lib/content";
 
 export const metadata: Metadata = { title: "공원안내" };
 

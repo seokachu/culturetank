@@ -6,7 +6,8 @@ import { PageBody, PageHeader } from "@/components/common/page-header";
 import { EmptyState } from "@/components/common/empty-state";
 import { EventCard } from "@/components/event/event-card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { favoriteEventIds, listEvents, type EventStatus } from "@/lib/sample-data";
+import { listEvents } from "@/server/services/events";
+import type { EventStatus } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "행사소식" };
@@ -21,7 +22,7 @@ const filters: { value: EventStatus | "all"; label: string }[] = [
 async function EventList({ searchParams }: { searchParams: PageProps<"/event">["searchParams"] }) {
   const { status: raw } = await searchParams;
   const status = filters.some((f) => f.value === raw) ? (raw as EventStatus | "all") : "ongoing";
-  const list = listEvents(status);
+  const list = await listEvents(status);
 
   return (
     <>
@@ -52,7 +53,7 @@ async function EventList({ searchParams }: { searchParams: PageProps<"/event">["
           <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {list.map((e) => (
               <li key={e.id}>
-                <EventCard event={e} favorite={favoriteEventIds.includes(e.id)} />
+                <EventCard event={e} />
               </li>
             ))}
           </ul>

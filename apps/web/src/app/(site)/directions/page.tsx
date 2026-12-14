@@ -4,7 +4,7 @@ import { PageBody, PageHeader } from "@/components/common/page-header";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DirectionsSheet } from "@/components/directions/directions-sheet";
 import { ParkMap } from "@/components/directions/park-map";
-import { buses, PARK, type BusType } from "@/lib/sample-data";
+import { buses, PARK, type BusType } from "@/lib/content";
 
 export const metadata: Metadata = { title: "오시는길" };
 

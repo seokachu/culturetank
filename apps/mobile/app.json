@@ -1,0 +1,49 @@
+{
+  "expo": {
+    "name": "문화비축기지",
+    "slug": "culturetank",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.culturetank.app",
+      "infoPlist": {
+        "LSApplicationQueriesSchemes": [
+          "kakaomap",
+          "nmap"
+        ],
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-web-browser",
+      [
+        "expo-notifications",
+        {
+          "color": "#ac0b3d"
+        }
+      ]
+    ],
+    "scheme": "culturetank",
+    "extra": {
+      "webUrl": "http://localhost:3000",
+      "eas": {
+        "projectId": ""
+      }
+    }
+  }
+}

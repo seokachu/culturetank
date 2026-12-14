@@ -3,19 +3,27 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronLeft, Download, Pencil } from "lucide-react";
 import { InquiryStatusBadge } from "@/components/mypage/inquiry-status-badge";
-import { DeleteInquiryButton } from "@/components/mypage/delete-inquiry-button";
-import { getInquiry, inquiries, sampleUser } from "@/lib/sample-data";
+import { DeleteButton } from "@/components/common/delete-button";
+import { dotDate } from "@/lib/dates";
+import { inquiryCategoryLabel } from "@/lib/labels";
+import { AppError } from "@/server/errors";
+import { pageUser } from "@/server/page-auth";
+import { getMyInquiry } from "@/server/services/inquiries";
 
 export const metadata: Metadata = { title: "내 문의" };
 
 export function generateStaticParams() {
-  return inquiries.map((q) => ({ id: String(q.id) }));
+  return [{ id: "0" }];
 }
 
 // SCR-072 내 문의 상세 (FN-062). 남의 문의는 존재 여부도 알리지 않고 404.
 export default async function MyInquiryDetailPage({ params }: PageProps<"/mypage/inquiry/[id]">) {
-  const q = getInquiry(Number((await params).id));
-  if (!q || q.author !== sampleUser.name) notFound();
+  const { id } = await params;
+  const user = await pageUser(`/mypage/inquiry/${id}`);
+  const q = await getMyInquiry(user, Number(id)).catch((e) => {
+    if (e instanceof AppError) notFound();
+    throw e;
+  });
 
   return (
     <article>
@@ -24,31 +32,33 @@ export default async function MyInquiryDetailPage({ params }: PageProps<"/mypage
       </Link>
       <div className="flex items-center gap-2">
         <InquiryStatusBadge status={q.status} />
-        <span className="text-sm text-muted-foreground">{q.category}</span>
+        <span className="text-sm text-muted-foreground">{inquiryCategoryLabel[q.category]}</span>
       </div>
       <h1 className="mt-2 font-sans text-2xl font-bold">{q.title}</h1>
-      <p className="mt-1 text-sm text-muted-foreground">{q.date.replaceAll("-", ".")} 작성</p>
+      <p className="mt-1 text-sm text-muted-foreground">{dotDate(q.date)} 작성</p>
       <p className="mt-6 leading-relaxed whitespace-pre-line">{q.content}</p>
 
-      {q.files && (
+      {q.files.length > 0 && (
         <ul className="mt-6 space-y-1 rounded-2xl bg-muted p-4">
           {q.files.map((f) => (
-            <li key={f.name}>
-              <a href="#" className="flex min-h-11 items-center gap-2 hover:text-brand">
-                <Download className="size-4" aria-hidden /> {f.name} <span className="text-sm text-muted-foreground">{f.size}</span>
+            <li key={f.id}>
+              <a href={`/api/files/${f.id}`} className="flex min-h-11 items-center gap-2 hover:text-brand">
+                <Download className="size-4" aria-hidden /> {f.fileName}
               </a>
             </li>
           ))}
         </ul>
       )}
 
-      {q.status === "answered" ? (
+      {q.answer ? (
         <section aria-labelledby="answer" className="mt-8 rounded-[24px_0_24px_24px] bg-brand-subtle p-6">
           <h2 id="answer" className="text-xl text-brand">
             답변
           </h2>
-          <p className="mt-3 leading-relaxed">{q.answer}</p>
-          <p className="mt-3 text-sm text-muted-foreground">{q.answerDate?.replaceAll("-", ".")} 답변</p>
+          <p className="mt-3 leading-relaxed whitespace-pre-line">{q.answer.content}</p>
+          <p className="mt-3 text-sm text-muted-foreground">
+            {dotDate(q.answer.date)} 답변{q.answer.updated && " (수정됨)"}
+          </p>
         </section>
       ) : (
         <>
@@ -57,7 +67,7 @@ export default async function MyInquiryDetailPage({ params }: PageProps<"/mypage
             <Link href={`/mypage/inquiry/${q.id}/edit`} className="inline-flex h-11 items-center gap-1 rounded-full border px-5 hover:border-brand hover:text-brand">
               <Pencil className="size-4" /> 수정
             </Link>
-            <DeleteInquiryButton />
+            <DeleteButton endpoint={`/api/inquiries/${q.id}`} redirectTo="/mypage/inquiry" label="문의" />
           </div>
         </>
       )}

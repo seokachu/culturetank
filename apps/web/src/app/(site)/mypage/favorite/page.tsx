@@ -3,13 +3,17 @@ import Link from "next/link";
 import { Heart } from "lucide-react";
 import { EmptyState } from "@/components/common/empty-state";
 import { EventCard } from "@/components/event/event-card";
-import { favoriteEventIds, listEvents, statusLabel, type EventStatus } from "@/lib/sample-data";
+import type { EventStatus } from "@/lib/dates";
+import { eventStatusLabel } from "@/lib/labels";
+import { pageUser } from "@/server/page-auth";
+import { listMyFavorites } from "@/server/services/me";
 
 export const metadata: Metadata = { title: "관심 행사" };
 
 // SCR-073 관심 행사 (FN-073)
-export default function FavoritePage() {
-  const list = listEvents("all").filter((e) => favoriteEventIds.includes(e.id));
+export default async function FavoritePage() {
+  const user = await pageUser("/mypage/favorite");
+  const list = await listMyFavorites(user);
   const groups: EventStatus[] = ["ongoing", "upcoming", "ended"];
 
   return (
@@ -29,12 +33,12 @@ export default function FavoritePage() {
             return (
               <section key={g}>
                 <h2 className="mb-4 font-sans text-lg font-semibold">
-                  {statusLabel[g]} <span className="text-brand">{items.length}</span>
+                  {eventStatusLabel[g]} <span className="text-brand">{items.length}</span>
                 </h2>
                 <ul className="grid gap-6 sm:grid-cols-2">
                   {items.map((e) => (
                     <li key={e.id}>
-                      <EventCard event={e} favorite />
+                      <EventCard event={e} />
                     </li>
                   ))}
                 </ul>
