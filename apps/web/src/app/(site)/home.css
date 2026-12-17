@@ -306,7 +306,8 @@
   font-weight: 800;
 }
 .pop .news i.pin {
-  background: var(--pop-yellow);
+  background: #ac0b3d;
+  color: #fff;
 }
 .pop .news time {
   flex: none;
