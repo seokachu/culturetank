@@ -47,7 +47,7 @@ export const PARK = {
   name: "문화비축기지",
   address: "서울 마포구 증산로 87",
   phone: "02-376-8420",
-  lat: 37.5718,
-  lng: 126.8936,
+  lat: 37.5712,
+  lng: 126.8941,
 };
 
