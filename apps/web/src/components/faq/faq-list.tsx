@@ -4,12 +4,21 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { MessageCircleQuestion, Search } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { EmptyState } from "@/components/common/empty-state";
 import { faqCategoryKeys, faqCategoryLabel, type FaqCategoryKey } from "@/lib/labels";
+import { cn } from "@/lib/utils";
+
+// 분류마다 다른 색 (글자도 함께 있어 색만으로 구분하지 않는다)
+const categoryColor: Record<FaqCategoryKey, string> = {
+  USAGE: "bg-pop-blue",
+  RENTAL: "bg-pop-orange",
+  FACILITY: "bg-pop-mint",
+  ETC: "bg-pop-pink",
+};
 
 type Faq = { id: number; category: FaqCategoryKey; question: string; answer: string };
-import { cn } from "@/lib/utils";
 
 // FN-050: 분류 탭 + 검색 + 여러 개 열리는 아코디언, #faq-12 로 들어오면 해당 질문을 연다
 export function FaqList({ faqs }: { faqs: Faq[] }) {
@@ -52,7 +61,7 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
             type="button"
             aria-pressed={category === c}
             onClick={() => setCategory(c)}
-            className={cn("chip", category === c && "chip-on")}
+            className={cn("chip", category === c && "chip-on", category === c && c !== "ALL" && cn(categoryColor[c], "text-[#111]"))}
           >
             {c === "ALL" ? "전체" : faqCategoryLabel[c]}
           </button>
@@ -75,9 +84,9 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
                     <span className="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-[#111] bg-pop-yellow font-heading font-normal text-[#111]" aria-hidden>
                       Q
                     </span>
-                    <span>
-                      <span className="mr-2 text-sm">[{faqCategoryLabel[f.category]}]</span>
-                      {f.question}
+                    <span className="flex flex-col items-start gap-1.5 sm:flex-row sm:items-center sm:gap-3">
+                      <Badge className={cn("border-[#111] text-[#111]", categoryColor[f.category])}>{faqCategoryLabel[f.category]}</Badge>
+                      <span>{f.question}</span>
                     </span>
                   </span>
                 </AccordionTrigger>
