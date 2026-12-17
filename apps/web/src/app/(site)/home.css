@@ -107,6 +107,36 @@
 .pop .today-week {
   margin-bottom: auto;
 }
+.pop .today-spin {
+  width: 52px;
+  height: 52px;
+  margin-block: auto 14px;
+  border: 8px solid #111;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: today-spin 0.9s linear infinite;
+}
+.pop .today .today-bar {
+  width: 62%;
+  margin-block: 3px;
+  border-radius: 6px;
+  background: #e4dfd3;
+  line-height: 1.1;
+  animation: today-pulse 1.2s ease-in-out infinite alternate;
+}
+.pop .today small.today-bar {
+  width: 84%;
+}
+@keyframes today-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes today-pulse {
+  to {
+    opacity: 0.45;
+  }
+}
 .pop .today ul {
   display: grid;
   min-width: 0;

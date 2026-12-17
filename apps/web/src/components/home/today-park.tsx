@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
 import { todayKST } from "@/lib/dates";
@@ -11,7 +12,7 @@ export async function TodayPark() {
   const day = todayKST(now);
   const cal = calendarOf(day);
   const tour = tourToday(day, timeKST(now));
-  const [events, weather] = await Promise.all([getDayEvents(day), getWeather(day)]);
+  const events = await getDayEvents(day);
   const [event, ...others] = events.today;
 
   return (
@@ -50,39 +51,57 @@ export async function TodayPark() {
             <small>{tour.left.length ? "안내동 앞 출발, 무료 예약" : `다음 투어는 ${tour.next}`}</small>
           </Link>
         </li>
-        {weather && (
-          <li>
-            <span className="today-key">날씨</span>
-            {/* 눌러서 볼 것이 없는 줄이라 링크가 아니다. 출처는 푸터에 표시 */}
-            <div>
-              <b>
-                {weather.temperature}°, {weather.name}
-              </b>
-              <small>해넘이 {weather.sunset}</small>
-            </div>
-          </li>
-        )}
+        {/* 날씨는 밖에서 받아 와서 느릴 수 있으니, 나머지를 먼저 보여 준다 */}
+        <Suspense fallback={<LoadingRow label="날씨" />}>
+          <Weather day={day} />
+        </Suspense>
       </ul>
     </section>
   );
 }
 
-/** 같은 크기의 빈 일력. 내용이 들어와도 아래가 밀리지 않는다 */
+async function Weather({ day }: { day: string }) {
+  const weather = await getWeather(day);
+  if (!weather) return null;
+  return (
+    <li>
+      <span className="today-key">날씨</span>
+      {/* 눌러서 볼 것이 없는 줄이라 링크가 아니다. 출처는 푸터에 표시 */}
+      <div>
+        <b>
+          {weather.temperature}°, {weather.name}
+        </b>
+        <small>해넘이 {weather.sunset}</small>
+      </div>
+    </li>
+  );
+}
+
+function LoadingRow({ label }: { label: string }) {
+  return (
+    <li aria-hidden>
+      <span className="today-key">{label}</span>
+      <span>
+        <b className="today-bar">&nbsp;</b>
+        <small className="today-bar">&nbsp;</small>
+      </span>
+    </li>
+  );
+}
+
+/** 불러오는 동안의 일력. 크기가 같아서 내용이 들어와도 아래가 밀리지 않는다 */
 export function TodayParkSkeleton() {
   return (
-    <div className="today" aria-hidden>
-      <span className="today-day">
-        <span className="today-month">&nbsp;</span>
+    <div className="today" role="status">
+      <span className="sr-only">오늘의 공원 소식을 불러오는 중</span>
+      <span className="today-day" aria-hidden>
+        <span className="today-month">오늘</span>
+        <span className="today-spin" />
+        <span className="today-week">불러오는 중</span>
       </span>
       <ul>
         {["행사", "투어", "날씨"].map((k) => (
-          <li key={k}>
-            <span className="today-key">{k}</span>
-            <span>
-              <b>&nbsp;</b>
-              <small>&nbsp;</small>
-            </span>
-          </li>
+          <LoadingRow key={k} label={k} />
         ))}
       </ul>
     </div>
