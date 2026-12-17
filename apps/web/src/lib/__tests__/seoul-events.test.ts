@@ -32,6 +32,7 @@ describe("서울시 행사 변환", () => {
       sourceUrl: "https://blog.naver.com/culturetank/1",
     });
     expect(toParkEvent({ ...row, PLACE: "문화비축기지" })?.place).toBe("문화비축기지");
+    expect(toParkEvent({ ...row, PLACE: "문화비축기지 곳곳" })?.place).toBe("문화비축기지 곳곳");
   });
 
   it("고유 번호나 날짜가 잘못되면 건너뛴다", () => {

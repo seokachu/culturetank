@@ -62,7 +62,7 @@ export function toParkEvent(r: SeoulEventRow) {
   if (!sourceId || title.length < 2 || !startDate || !endDate || endDate < startDate) return null;
 
   const place = clean(r.PLACE)
-    .replace(/^문화비축기지\s+(?=\S)/, "")
+    .replace(/^문화비축기지\s+(?=T\d|문화마당)/, "")
     .replace(/_/g, " ")
     .replace(/\s*\|\s*/g, ", ");
   // 공개 데이터에는 소개 글이 거의 없어서, 비어 있으면 종류만 적고 원래 안내로 연결한다
