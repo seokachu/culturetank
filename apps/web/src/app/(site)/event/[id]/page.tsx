@@ -21,6 +21,12 @@ export async function generateMetadata({ params }: PageProps<"/event/[id]">): Pr
   return { title: event.title, description: event.summary, openGraph: { images: [event.image] } };
 }
 
+// 공공데이터 이용 조건에 따라 표시하는 출처
+const SOURCE_CREDIT = {
+  seoul: "출처: 서울특별시 문화행사 정보 (공공누리 제1유형)",
+  kopis: "출처: (재)예술경영지원센터 공연예술통합전산망(www.kopis.or.kr)",
+};
+
 // SCR-022 행사 상세 (FN-041)
 export default async function EventDetailPage({ params }: PageProps<"/event/[id]">) {
   const event = await getEvent(Number((await params).id));
@@ -87,7 +93,7 @@ export default async function EventDetailPage({ params }: PageProps<"/event/[id]
         </div>
         {event.sourceUrl && (
           <p className="mt-5 text-sm text-muted-foreground md:col-start-2">
-            {[event.isImported && "출처: 서울특별시 문화행사 정보 (공공누리 제1유형)", event.image.startsWith("/images/terrace_") && "사진은 공원 전경이에요"].filter(Boolean).join(", ")}
+            {[event.source && SOURCE_CREDIT[event.source], event.image.startsWith("/images/terrace_") && "사진은 공원 전경이에요"].filter(Boolean).join(", ")}
           </p>
         )}
       </section>

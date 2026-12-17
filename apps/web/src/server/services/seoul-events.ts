@@ -1,9 +1,7 @@
 import "server-only";
-import { revalidateTag } from "next/cache";
-import { db } from "@/server/db";
 import { AppError } from "@/server/errors";
-import { fromDateString } from "@/lib/dates";
-import { isParkEvent, parkPhoto, toParkEvent, type SeoulEventRow } from "@/lib/seoul-events";
+import { findExisting, saveImported, type SyncResult } from "@/server/services/imported-events";
+import { isParkEvent, toParkEvent, type SeoulEventRow } from "@/lib/seoul-events";
 
 const HOST = "http://openapi.seoul.go.kr:8088"; // https 를 지원하지 않는다
 const SERVICE = "culturalEventInfo";
@@ -52,36 +50,14 @@ async function fetchParkRows(key: string) {
   return rows;
 }
 
-/**
- * API-902, API-113 / FN-096: 서울시 문화행사에서 우리 공원 행사를 가져온다.
- * 관리자가 고친 행사(isEdited)와 지운 행사는 건드리지 않고, 서울시 쪽에서 사라진 행사도 지우지 않는다.
- */
-export async function syncSeoulEvents() {
+/** FN-096: 서울시 문화행사에서 우리 공원 행사를 가져온다 */
+export async function syncSeoulEvents(): Promise<SyncResult> {
   const key = process.env.SEOUL_OPEN_API_KEY?.trim() || SAMPLE_KEY;
   const rows = (await fetchParkRows(key)).filter(isParkEvent);
-  const incoming = new Map(rows.map(toParkEvent).flatMap((e) => (e ? [[e.sourceId, e] as const] : [])));
-  const existing = new Map(
-    (await db.event.findMany({ where: { sourceId: { in: [...incoming.keys()] } } })).map((e) => [e.sourceId, e]),
-  );
+  const incoming = [...new Map(rows.map(toParkEvent).flatMap((e) => (e ? [[e.sourceId, e] as const] : []))).values()];
+  const find = await findExisting(incoming);
 
-  const result = { found: incoming.size, created: 0, updated: 0, kept: 0, limited: key === SAMPLE_KEY };
-  for (const e of incoming.values()) {
-    const data = { ...e, startDate: fromDateString(e.startDate), endDate: fromDateString(e.endDate) };
-    const old = existing.get(e.sourceId);
-    if (!old) {
-      // 동시에 두 번 실행돼도 한 번만 들어간다 (sourceId unique)
-      const r = await db.event.createMany({ data: [{ ...data, imageUrl: parkPhoto(e.sourceId) }], skipDuplicates: true });
-      result.created += r.count;
-      continue;
-    }
-    const changed = (Object.keys(data) as (keyof typeof data)[]).some((k) => String(old[k] ?? "") !== String(data[k] ?? ""));
-    if (!changed || old.isEdited || old.deletedAt) {
-      result.kept++;
-      continue;
-    }
-    const r = await db.event.updateMany({ where: { id: old.id, isEdited: false, deletedAt: null }, data });
-    result.updated += r.count;
-  }
-  if (result.created || result.updated) revalidateTag("events", { expire: 0 });
+  const result = { found: incoming.length, created: 0, updated: 0, kept: 0, limited: key === SAMPLE_KEY };
+  for (const e of incoming) result[await saveImported(e, find(e))]++;
   return result;
 }

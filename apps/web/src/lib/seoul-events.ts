@@ -18,10 +18,10 @@ export type SeoulEventRow = {
   END_DATE?: string;
 };
 
-const PARK_NAME = "문화비축기지";
+export const PARK_NAME = "문화비축기지";
 const PHOTO_COUNT = 6;
 
-const clean = (s = "") =>
+export const cleanText = (s = "") =>
   s
     .replace(/<[^>]*>/g, " ")
     .replace(/&lt;/g, "<")
@@ -32,8 +32,8 @@ const clean = (s = "") =>
     .replace(/\s+/g, " ")
     .trim();
 
-const cut = (s: string, max: number) => (s.length > max ? `${s.slice(0, max - 1).trimEnd()}…` : s);
-const optional = (s?: string) => cut(clean(s), 100) || null;
+export const cut = (s: string, max: number) => (s.length > max ? `${s.slice(0, max - 1).trimEnd()}…` : s);
+export const optionalText = (s?: string) => cut(cleanText(s), 100) || null;
 
 /** 주소창에 넣어도 되는 http(s) 주소만 통과 */
 function safeUrl(s?: string) {
@@ -56,18 +56,18 @@ export const isParkEvent = (r: SeoulEventRow) => !!r.PLACE?.includes(PARK_NAME) 
 /** 필요한 값이 없으면 null (건너뛴다) */
 export function toParkEvent(r: SeoulEventRow) {
   const sourceId = r.HMPG_ADDR?.match(/[?&]cultcode=(\d+)/)?.[1];
-  const title = cut(clean(r.TITLE).replace(/^\[문화비축기지\]\s*/, ""), 100);
+  const title = cut(cleanText(r.TITLE).replace(/^\[문화비축기지\]\s*/, ""), 100);
   const startDate = dateOf(r.STRTDATE) ?? dateOf(r.DATE);
   const endDate = dateOf(r.END_DATE) ?? dateOf(r.DATE?.split("~")[1]?.trim()) ?? startDate;
   if (!sourceId || title.length < 2 || !startDate || !endDate || endDate < startDate) return null;
 
-  const place = clean(r.PLACE)
+  const place = cleanText(r.PLACE)
     .replace(/^문화비축기지\s+(?=T\d|문화마당)/, "")
     .replace(/_/g, " ")
     .replace(/\s*\|\s*/g, ", ");
   // 공개 데이터에는 소개 글이 거의 없어서, 비어 있으면 종류만 적고 원래 안내로 연결한다
-  const kind = clean(r.CODENAME).split(/[-/]/)[0].trim();
-  const intro = [clean(r.PROGRAM), clean(r.ETC_DESC)].filter(Boolean);
+  const kind = cleanText(r.CODENAME).split(/[-/]/)[0].trim();
+  const intro = [cleanText(r.PROGRAM), cleanText(r.ETC_DESC)].filter(Boolean);
   const content = intro.length ? intro.join("\n\n") : `${PARK_NAME} ${kind ? `${kind} ` : ""}행사입니다. 자세한 내용은 원래 안내에서 볼 수 있어요.`;
 
   return {
@@ -76,14 +76,22 @@ export function toParkEvent(r: SeoulEventRow) {
     title,
     startDate,
     endDate,
-    time: optional(r.PRO_TIME),
+    time: optionalText(r.PRO_TIME),
     place: cut(place || PARK_NAME, 50),
-    target: optional(r.USE_TRGT),
-    fee: optional(r.USE_FEE) ?? optional(r.IS_FREE),
-    contact: optional(r.INQUIRY),
+    target: optionalText(r.USE_TRGT),
+    fee: optionalText(r.USE_FEE) ?? optionalText(r.IS_FREE),
+    contact: optionalText(r.INQUIRY),
     content: content.slice(0, 20000),
   };
 }
 
 /** 포스터는 사용 조건을 확인하지 못해 가져오지 않고, 공원 사진을 돌려 쓴다 */
-export const parkPhoto = (sourceId: string) => `/images/terrace_${(Number(sourceId) % PHOTO_COUNT) + 1}_big.jpg`;
+export const parkPhoto = (sourceId: string) => `/images/terrace_${(Number(sourceId.replace(/\D/g, "")) % PHOTO_COUNT) + 1}_big.jpg`;
+
+const plain = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+type Named = { title: string; startDate: string; endDate: string };
+/** 다른 곳에서 온 같은 행사인지: 기간이 같고 한쪽 제목이 다른 쪽에 들어 있다 */
+export function isSameEvent(a: Named, b: Named) {
+  const [x, y] = [plain(a.title), plain(b.title)];
+  return a.startDate === b.startDate && a.endDate === b.endDate && !!x && !!y && (x.includes(y) || y.includes(x));
+}

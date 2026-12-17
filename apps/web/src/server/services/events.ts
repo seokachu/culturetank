@@ -29,7 +29,7 @@ function toDTO(e: Event & { _count?: { favorites: number } }, today = todayKST()
     paragraphs,
     content: e.content,
     sourceUrl: e.sourceUrl,
-    isImported: e.sourceId !== null,
+    source: e.sourceId === null ? null : e.sourceId.startsWith("PF") ? ("kopis" as const) : ("seoul" as const),
     status: eventStatus(startDate, endDate, today),
     favoriteCount: e._count?.favorites ?? 0,
   };

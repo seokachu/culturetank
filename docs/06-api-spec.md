@@ -101,7 +101,7 @@ flowchart LR
 | API-110 | POST | `/api/admin/events` | 행사 등록 | 관리자 | FN-092 |
 | API-111 | PATCH | `/api/admin/events/{id}` | 행사 수정 | 관리자 | FN-092 |
 | API-112 | DELETE | `/api/admin/events/{id}` | 행사 삭제 (소프트 삭제) | 관리자 | FN-092 |
-| API-113 | POST | `/api/admin/events/sync` | 서울시 행사 바로 가져오기 | 관리자 | FN-096 |
+| API-113 | POST | `/api/admin/events/sync` | 공개 데이터 행사 바로 가져오기 | 관리자 | FN-096, 097 |
 | API-120 | POST | `/api/admin/faqs` | FAQ 등록 | 관리자 | FN-093 |
 | API-121 | PATCH | `/api/admin/faqs/{id}` | FAQ 수정 | 관리자 | FN-093 |
 | API-122 | DELETE | `/api/admin/faqs/{id}` | FAQ 삭제 | 관리자 | FN-093 |
@@ -113,7 +113,7 @@ flowchart LR
 | **예약 작업** | | | | | |
 | API-900 | POST | `/api/cron/event-reminders` | 내일 시작 행사 알림 발송 (매일 10:00 KST) | 시스템 | FN-082 |
 | API-901 | POST | `/api/cron/cleanup-uploads` | 24시간 지난 미연결 파일 삭제 (매일) | 시스템 | FN-060 |
-| API-902 | POST | `/api/cron/sync-events` | 서울시 행사 가져오기 (매일 05:00 KST) | 시스템 | FN-096 |
+| API-902 | POST | `/api/cron/sync-events` | 공개 데이터 행사 가져오기 (매일 05:00 KST) | 시스템 | FN-096, 097 |
 
 `/api/admin/*`은 모든 요청에서 `role = ADMIN`을 확인한다(FN-090). `/api/cron/*`은 `Authorization: Bearer {CRON_SECRET}` 헤더가 맞을 때만 실행한다.
 
@@ -484,7 +484,7 @@ PATCH는 보낸 필드만 바꾼다. **Response 200**: 바뀐 전체 설정.
 
 ### API-902 `POST /api/cron/sync-events` · API-113 `POST /api/admin/events/sync`
 
-**Response 200**: `{ "found": 6, "created": 1, "updated": 0, "kept": 5, "limited": false }` (`limited`: 인증키가 없어 5개까지만 확인함)
+**Response 200**: `{ "found": 6, "created": 1, "updated": 0, "kept": 5, "limited": false, "failed": [] }` (`limited`: 서울시 인증키가 없어 5개까지만 확인함, `failed`: 받지 못한 곳의 이름. 모두 실패하면 500)
 
 ---
 

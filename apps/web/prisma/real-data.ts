@@ -1,8 +1,8 @@
-// 실제 공원 데이터. 서울의 공원 누리집(parks.seoul.go.kr) 공지와 기사·예매 페이지에서 2026-12-18에 확인했다.
+// 실제 공원 데이터. 서울의 공원 누리집(parks.seoul.go.kr) 공지, 공연예술통합전산망, 기사·예매 페이지에서 2026-12-18에 확인했다.
 // 원문을 옮기지 않고 사실만 새로 썼다. 여러 번 실행해도 같은 내용은 한 번만 들어간다.
 import type { FaqCategory, PrismaClient } from "../src/generated/prisma/client";
 
-type RealEvent = { title: string; start: string; end: string; time?: string; place: string; target?: string; fee?: string; sourceUrl: string; photo: number; content: string };
+type RealEvent = { title: string; start: string; end: string; time?: string; place: string; target?: string; fee?: string; kopisId?: string; sourceUrl: string; photo: number; content: string };
 
 export const realEvents: RealEvent[] = [
   {
@@ -19,7 +19,10 @@ export const realEvents: RealEvent[] = [
     title: "포르쉐 바이브 서울",
     start: "2026-10-03",
     end: "2026-10-04",
-    place: "문화비축기지",
+    place: "문화마당",
+    target: "전체 관람가",
+    fee: "1일권 25,000원",
+    kopisId: "PF298746",
     sourceUrl: "https://parks.seoul.go.kr/story/news/detailView.do?bIdx=3841",
     photo: 4,
     content: "10월 첫 주말 이틀 동안 문화비축기지에서 열린 행사입니다.",
@@ -28,7 +31,11 @@ export const realEvents: RealEvent[] = [
     title: "매들리 메들리 2026",
     start: "2026-09-05",
     end: "2026-09-06",
-    place: "문화비축기지",
+    place: "문화마당",
+    time: "토~일 11:00",
+    target: "전체 관람가",
+    fee: "1일권 119,000원부터",
+    kopisId: "PF299785",
     sourceUrl: "https://parks.seoul.go.kr/story/news/detailView.do?bIdx=3823",
     photo: 1,
     content: "9월 첫 주말 이틀 동안 이어진 음악 페스티벌입니다.",
@@ -46,7 +53,11 @@ export const realEvents: RealEvent[] = [
     title: "랩비트 2026",
     start: "2026-06-20",
     end: "2026-06-21",
-    place: "문화비축기지",
+    place: "문화마당",
+    time: "토~일 11:00",
+    target: "전체 관람가",
+    fee: "99,000원부터",
+    kopisId: "PF290772",
     sourceUrl: "https://parks.seoul.go.kr/story/news/detailView.do?bIdx=3709",
     photo: 4,
     content: "초여름 주말 이틀 동안 열린 힙합 페스티벌입니다.",
@@ -55,7 +66,11 @@ export const realEvents: RealEvent[] = [
     title: "SRFF 2026",
     start: "2026-06-13",
     end: "2026-06-13",
-    place: "문화비축기지",
+    place: "문화마당",
+    time: "10:00부터",
+    target: "만 18세 이상",
+    fee: "49,000원",
+    kopisId: "PF291102",
     sourceUrl: "https://parks.seoul.go.kr/story/news/detailView.do?bIdx=3709",
     photo: 6,
     content: "6월 토요일 하루 동안 문화비축기지에서 열린 행사입니다.",
@@ -73,7 +88,11 @@ export const realEvents: RealEvent[] = [
     title: "뷰티풀 민트 라이프 2026",
     start: "2026-05-30",
     end: "2026-05-31",
-    place: "문화비축기지",
+    place: "문화마당",
+    time: "토~일 12:00",
+    target: "전체 관람가",
+    fee: "1일권 130,000원",
+    kopisId: "PF285568",
     sourceUrl: "https://parks.seoul.go.kr/story/news/detailView.do?bIdx=3709",
     photo: 5,
     content: "늦봄 주말 이틀 동안 열린 음악 페스티벌입니다.",
@@ -109,7 +128,11 @@ export const realEvents: RealEvent[] = [
     title: "서울 히어로 락 페스티벌",
     start: "2026-04-25",
     end: "2026-04-26",
-    place: "문화비축기지",
+    place: "문화마당",
+    time: "토~일 10:00",
+    target: "전체 관람가",
+    fee: "1일권 88,000원, 2일권 129,000원",
+    kopisId: "PF285771",
     sourceUrl: "https://parks.seoul.go.kr/story/news/detailView.do?bIdx=3709",
     photo: 4,
     content: "4월 주말 이틀 동안 열린 록 음악 페스티벌입니다.",
@@ -134,6 +157,7 @@ export const realEvents: RealEvent[] = [
     place: "T2 실내공연장",
     target: "만 15세 이상",
     fee: "얼리버드 39,000원부터 (스탠딩)",
+    kopisId: "PF307620",
     sourceUrl: "https://www.luck-d.com/ticket/5063",
     photo: 4,
     content: "힙합 공연을 보며 새해를 함께 맞는 카운트다운 파티입니다.\n\n루피, NO:EL, ZENE THE ZILLA, Nosun이 출연합니다. 예매는 인터파크 티켓과 멜론티켓에서 할 수 있습니다.",
@@ -143,9 +167,10 @@ export const realEvents: RealEvent[] = [
     start: "2026-12-04",
     end: "2026-12-06",
     time: "금 19:30, 토 17:00, 일 16:00",
-    place: "문화비축기지",
+    place: "T2 실내공연장",
     target: "만 7세 이상",
     fee: "99,000원 (스탠딩)",
+    kopisId: "PF304905",
     sourceUrl: "https://oazis.app/en/event/bonfire-2026-12-04",
     photo: 2,
     content: "오월오일이 사흘 동안 연 겨울 단독 콘서트입니다.",
@@ -178,6 +203,8 @@ export const realEvents: RealEvent[] = [
     time: "12:00~22:00",
     place: "문화마당",
     fee: "야외 비어가든 무료, 빅텐트 유료",
+    target: "전체 관람가",
+    kopisId: "PF296441",
     sourceUrl: "https://view.asiae.co.kr/article/2026091114332149379",
     photo: 5,
     content: "독일 뮌헨의 맥주 축제를 서울에서 즐기는 행사입니다.\n\n문화마당에 큰 텐트와 야외 비어가든을 차리고 독일 맥주와 음식, 밴드 공연을 선보였습니다.",
@@ -254,11 +281,21 @@ export async function applyRealData(db: PrismaClient) {
   const added = { events: 0, notices: 0, faqs: 0 };
 
   await db.event.updateMany({ where: { title: { in: oldSamples.events }, sourceId: null, deletedAt: null }, data: { deletedAt: now } });
-  for (const { start, end, photo, ...e } of realEvents) {
+  for (const { start, end, photo, kopisId, ...e } of realEvents) {
     const startDate = new Date(`${start}T00:00:00Z`);
+    // 공연예술통합전산망과 겹치는 행사는 번호로 이어 두 번 들어가지 않게 하고, 직접 쓴 소개를 지킨다 (FN-097)
+    const link = kopisId ? { sourceId: kopisId, isEdited: true } : {};
+    if (kopisId && (await db.event.findUnique({ where: { sourceId: kopisId }, select: { id: true } }))) continue;
     // 관리자가 지운 행사도 다시 넣지 않는다 (deletedAt 포함해서 찾음)
-    if (await db.event.findFirst({ where: { title: e.title, startDate }, select: { id: true } })) continue;
-    await db.event.create({ data: { ...e, startDate, endDate: new Date(`${end}T00:00:00Z`), imageUrl: `/images/terrace_${photo}_big.jpg` } });
+    const old = await db.event.findFirst({ where: { title: e.title, startDate } });
+    if (old) {
+      if (kopisId && !old.sourceId) {
+        const { time, place, target, fee } = e;
+        await db.event.update({ where: { id: old.id }, data: old.isEdited ? link : { ...link, time, place, target, fee } });
+      }
+      continue;
+    }
+    await db.event.create({ data: { ...e, ...link, startDate, endDate: new Date(`${end}T00:00:00Z`), imageUrl: `/images/terrace_${photo}_big.jpg` } });
     added.events++;
   }
 
