@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { WebOnly } from "@/components/common/web-only";
 import { PARK } from "@/lib/content";
 
 const link = "inline-flex min-h-11 items-center decoration-[3px] underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-[#111]";
@@ -36,11 +37,13 @@ export function SiteFooter() {
               이용약관
             </Link>
           </li>
-          <li>
-            <a href="/v1/index.html" className={link}>
-              2021년 버전(v1) 보기
-            </a>
-          </li>
+          <WebOnly>
+            <li>
+              <a href="/v1/index.html" className={link}>
+                2021년 버전(v1) 보기
+              </a>
+            </li>
+          </WebOnly>
         </ul>
       </div>
     </footer>

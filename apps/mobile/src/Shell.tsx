@@ -8,11 +8,12 @@ export type ShellProps = {
   tab: TabKey;
   /** 탭을 눌렀을 때. 이미 열려 있는 탭이면 repeated 가 true */
   onSelect: (key: TabKey, repeated: boolean) => void;
+  barHidden: boolean;
   render: (key: TabKey) => ReactNode;
 };
 
 // 안드로이드: 굵은 선을 얹은 팝 테마 탭 바. iOS 는 Shell.ios.tsx
-export function Shell({ tab, onSelect, render }: ShellProps) {
+export function Shell({ tab, barHidden, onSelect, render }: ShellProps) {
   return (
     <View style={styles.fill}>
       <View style={styles.fill}>
@@ -22,7 +23,7 @@ export function Shell({ tab, onSelect, render }: ShellProps) {
           </View>
         ))}
       </View>
-      <SafeAreaView edges={["bottom"]} style={styles.bar}>
+      <SafeAreaView edges={["bottom"]} style={[styles.bar, barHidden && { display: "none" }]}>
         {TABS.map((t) => {
           const active = t.key === tab;
           const color = active ? BRAND : colors.muted;

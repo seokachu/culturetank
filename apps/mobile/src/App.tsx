@@ -1,17 +1,17 @@
 import { type ComponentRef, useCallback, useEffect, useRef, useState } from "react";
-import { ActivityIndicator, AppState, Linking, Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, AppState, Image, Linking, Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import NetInfo from "@react-native-community/netinfo";
 import { StatusBar } from "expo-status-bar";
 import * as SplashScreen from "expo-splash-screen";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { WebView, type WebViewNavigation } from "react-native-webview";
-import { appStateScript, pageScript, parseMessage, registerDeviceScript } from "./bridge";
+import { appStateScript, pageScript, pageShownScript, parseMessage, registerDeviceScript } from "./bridge";
 import { APP_UA, BRAND, TABS, WEB_URL, colors, opensInApp, tabForPath, type TabKey } from "./config";
 import { openMap } from "./maps";
 import { Shell } from "./Shell";
 import { getPushToken, onNotificationOpen, pushPermission, type PushPermission } from "./push";
 
-// 첫 화면을 다 불러올 때까지 시작 화면을 보여 준다
+// 앱의 시작 화면이 그려질 때까지 시스템 시작 화면을 남겨 둔다
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
 export default function App() {
@@ -33,11 +33,23 @@ function Main() {
 
   const [tops, setTops] = useState<Partial<Record<TabKey, string>>>({});
 
+  // 전체 메뉴 같은 창이 열려 있는 탭. 탭 바가 창의 아래쪽을 가리지 않게 숨긴다
+  const [overlays, setOverlays] = useState<Partial<Record<TabKey, boolean>>>({});
+
+  // 시작 화면은 첫 화면이 보이기 시작하면 걷는다. 시스템 시작 화면은 그보다 먼저 사라져서, 같은 모양을 앱이 이어서 보여 준다
+  const [started, setStarted] = useState(false);
+  // 내용이 한 번이라도 보인 탭
+  const [shown, setShown] = useState<Partial<Record<TabKey, boolean>>>({});
+  const onShown = (key: TabKey) => {
+    setShown((s) => (s[key] ? s : { ...s, [key]: true }));
+    setStarted(true);
+  };
+
   useEffect(() => NetInfo.addEventListener((s) => setOnline(s.isConnected !== false)), []);
 
   // 인터넷이 아주 느려도 시작 화면에 갇히지 않게 한다
   useEffect(() => {
-    const t = setTimeout(() => SplashScreen.hideAsync().catch(() => {}), 6000);
+    const t = setTimeout(() => setStarted(true), 6000);
     return () => clearTimeout(t);
   }, []);
 
@@ -76,6 +88,8 @@ function Main() {
     const msg = parseMessage(e.nativeEvent.data);
     if (!msg) return;
     if (msg.type === "TOP_COLOR") setTops((c) => ({ ...c, [key]: msg.payload.color }));
+    if (msg.type === "PAGE_SHOWN") onShown(key);
+    if (msg.type === "OVERLAY") setOverlays((o) => ({ ...o, [key]: msg.payload.open }));
     if (msg.type === "SWITCH_TAB") go(tabForPath(msg.payload.path), msg.payload.path);
     if (msg.type === "OPEN_MAP") await openMap(msg.payload);
     if (msg.type === "OPEN_SETTINGS") await Linking.openSettings();
@@ -104,27 +118,21 @@ function Main() {
           }}
           source={{ uri: WEB_URL + (paths[key] ?? TABS.find((t) => t.key === key)!.path) }}
           applicationNameForUserAgent={APP_UA}
-          injectedJavaScriptBeforeContentLoaded={appStateScript(permission)}
+          injectedJavaScriptBeforeContentLoaded={appStateScript(permission) + pageShownScript}
           injectedJavaScript={pageScript(TABS.find((t) => t.key === key)!.path, TABS.map((t) => t.path))}
           sharedCookiesEnabled
-          startInLoadingState
-          renderLoading={() => (
-            <View style={[StyleSheet.absoluteFill, styles.offline, { backgroundColor: colors.bg }]} accessibilityRole="progressbar">
-              <ActivityIndicator size="large" color={colors.fg} />
-              <Text style={{ color: colors.fg, fontWeight: "700" }}>불러오는 중</Text>
-            </View>
-          )}
           allowsBackForwardNavigationGestures
           pullToRefreshEnabled
           // 글라스 탭 바 뒤로 내용이 지나가되, 끝까지 내리면 가려지지 않게 한다
           contentInsetAdjustmentBehavior="automatic"
           // 시스템이 메모리를 비우면 흰 화면이 되므로 다시 불러온다
           onContentProcessDidTerminate={() => views.current[key]?.reload()}
-          onLoadEnd={() => SplashScreen.hideAsync().catch(() => {})}
+          onLoadEnd={() => onShown(key)}
           onMessage={onMessage(key)}
           onShouldStartLoadWithRequest={onShouldStart}
           style={{ backgroundColor: colors.bg }}
         />
+        {!shown[key] && <Waiting />}
         {!online && (
           <View style={[StyleSheet.absoluteFill, styles.offline, { backgroundColor: colors.bg }]}>
             <Text style={[styles.offlineTitle, { color: colors.fg }]}>인터넷에 연결되어 있지 않아요</Text>
@@ -141,14 +149,35 @@ function Main() {
   return (
     <>
       <StatusBar style="dark" />
-      <Shell tab={tab} onSelect={onSelect} render={render} />
+      <Shell tab={tab} barHidden={online && !!overlays[tab]} onSelect={onSelect} render={render} />
+      {!started && online && (
+        <View style={[StyleSheet.absoluteFill, styles.offline, { backgroundColor: colors.bg }]}>
+          <Image source={require("../assets/splash-icon.png")} style={styles.splash} fadeDuration={0} onLoadEnd={() => SplashScreen.hideAsync().catch(() => {})} />
+        </View>
+      )}
     </>
+  );
+}
+
+/** 새 탭의 응답이 늦을 때만 보이는 표시. 페이지가 보이기 시작하면 웹의 스켈레톤에 맡긴다 */
+function Waiting() {
+  const [late, setLate] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setLate(true), 800);
+    return () => clearTimeout(t);
+  }, []);
+  if (!late) return null;
+  return (
+    <View style={[StyleSheet.absoluteFill, styles.offline]} pointerEvents="none" accessibilityRole="progressbar" accessibilityLabel="불러오는 중">
+      <ActivityIndicator size="large" color={colors.fg} />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   offline: { alignItems: "center", justifyContent: "center", gap: 8, padding: 24 },
+  splash: { width: 160, height: 160, resizeMode: "contain" },
   offlineTitle: { fontSize: 18, fontWeight: "700" },
   retry: { marginTop: 12, backgroundColor: BRAND, borderRadius: 999, paddingHorizontal: 20, paddingVertical: 10 },
   retryText: { color: "#fff", fontWeight: "700" },
