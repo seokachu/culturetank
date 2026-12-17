@@ -73,9 +73,10 @@ export function TankGuide() {
       ))}
       <TankList />
       {facilities.map((f) => (
-        <Tabs.Content key={f.code} value={f.code} className="box flex flex-col overflow-hidden outline-offset-4 focus-visible:outline-3 focus-visible:outline-ring data-[state=inactive]:hidden">
+        // 누르자마자 보이도록 고르지 않은 곳의 사진도 처음에 미리 받아 둔다 (forceMount + eager)
+        <Tabs.Content key={f.code} value={f.code} forceMount className="box flex flex-col overflow-hidden outline-offset-4 focus-visible:outline-3 focus-visible:outline-ring data-[state=inactive]:hidden">
           <div className="relative min-h-56 flex-1 border-b max-lg:aspect-[4/3]">
-            <Image src={f.image} alt="" fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover" />
+            <Image src={f.image} alt="" fill sizes="(min-width: 1024px) 480px, 100vw" loading="eager" fetchPriority={f.code === value ? "high" : "low"} decoding="sync" className="object-cover" />
           </div>
           <div className="p-5 md:p-7">
             <h2 className="text-4xl md:text-5xl">
