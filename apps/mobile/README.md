@@ -25,15 +25,15 @@ Apple 계정 로그인은 명령을 실행한 사람이 직접 한다. 인증서
 
 | 파일 | 역할 |
 | --- | --- |
-| `src/App.tsx` | 탭마다 웹뷰 유지, 불러오는 중·오프라인 화면(FN-102), 외부 링크는 브라우저로, 카카오 로그인은 앱 안에서 |
+| `src/App.tsx` | 탭마다 웹뷰 유지, 시작 화면·스켈레톤·오프라인 화면(FN-102), 외부 링크는 브라우저로, 카카오 로그인은 앱 안에서 |
 | `src/Shell.ios.tsx` | iOS 탭 바. 시스템 탭 바를 써서 iOS 26부터 리퀴드 글라스로 보인다 |
 | `src/Shell.tsx` | 안드로이드 탭 바. 굵은 선의 팝 테마 |
-| `src/bridge.ts` | 웹 ↔ 앱 메시지 `{ type, payload }` (REQUEST_PUSH, OPEN_MAP, OPEN_EXTERNAL, OPEN_SETTINGS), 앱 → 웹 알림 권한 상태 |
+| `src/bridge.ts` | 웹 ↔ 앱 메시지 `{ type, payload }` (REQUEST_PUSH, OPEN_MAP, OPEN_EXTERNAL, OPEN_SETTINGS), 페이지에 넣는 스크립트(탭 전환, 상태 표시줄 색, 창이 열리면 탭 바 숨기기), 앱 → 웹 알림 권한 상태 |
 | `src/push.ts` | 알림 권한·Expo 푸시 토큰(FN-080), 알림을 누르면 `data.url` 열기 |
-| `src/maps.ts` | 애플 지도·카카오맵·네이버 지도 길찾기(FN-022) |
+| `src/maps.ts` | 카카오맵·네이버 지도·티맵 길찾기(FN-022) |
 | `src/config.ts` | 웹 주소, User-Agent 표식 `CultureTankApp/1.0`, 탭 정의 |
 
-웹은 User-Agent의 `CultureTankApp`으로 앱을 알아보고(`apps/web/src/lib/app-bridge.ts`), 앱에서는 v1 보기 버튼을 숨기고 길찾기·알림 요청을 메시지로 보낸다.
+웹은 User-Agent의 `CultureTankApp`으로 앱을 알아보고(`apps/web/src/lib/app-bridge.ts`), 앱에서는 v1 링크를 모두 숨기고 길찾기·알림 요청을 메시지로 보낸다.
 
 ## 아직 못 한 것
 
