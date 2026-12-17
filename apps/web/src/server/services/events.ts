@@ -4,6 +4,7 @@ import { db } from "@/server/db";
 import { eventStatus, fromDateString, todayKST, toDateString, type EventStatus } from "@/lib/dates";
 import type { Event } from "@/generated/prisma/client";
 
+export const EVENT_PAGE_SIZE = 9;
 export const DEFAULT_EVENT_IMAGE = "/images/terrace_6_big.jpg";
 
 export type EventDTO = ReturnType<typeof toDTO>;
@@ -62,6 +63,14 @@ export async function listEvents(status: EventStatus | "all" | "active" = "all",
     return [...list.filter((e) => e.status !== "ended"), ...list.filter((e) => e.status === "ended").reverse()];
   }
   return list;
+}
+
+/** FN-040: 한 쪽씩 나눈다. 없는 페이지 번호면 마지막 페이지 */
+export async function pageEvents(status: EventStatus | "all", requested: unknown, size = EVENT_PAGE_SIZE) {
+  const list = await listEvents(status);
+  const totalPages = Math.max(1, Math.ceil(list.length / size));
+  const page = Math.min(Math.max(1, Math.floor(Number(requested)) || 1), totalPages);
+  return { items: list.slice((page - 1) * size, page * size), total: list.length, page, totalPages };
 }
 
 /** API-011 */

@@ -55,9 +55,9 @@ export function FavoriteButton({ eventId, title, variant = "icon" }: { eventId: 
       aria-label={`${title} 관심 행사 ${on ? "해제" : "저장"}`}
       onClick={toggle}
       disabled={busy}
-      className="inline-flex size-11 items-center justify-center rounded-full bg-background/90 shadow-sm backdrop-blur transition-transform active:scale-90"
+      className="inline-flex size-11 items-center justify-center rounded-full bg-white transition active:scale-90"
     >
-      <Heart className={cn("size-5", on ? "fill-brand text-brand" : "text-foreground")} />
+      <Heart strokeWidth={2.75} className={cn("size-5", on ? "fill-[#ac0b3d] text-[#ac0b3d]" : "text-[#111]")} />
     </button>
   );
 }

@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdminPageTitle } from "@/components/admin/admin-page-title";
+import { Pagination } from "@/components/common/pagination";
 import { StatusBadge } from "@/components/event/status-badge";
 import { EventImage } from "@/components/event/event-image";
 import { formatPeriod } from "@/lib/dates";
 import { pageAdmin } from "@/server/page-auth";
-import { listEvents } from "@/server/services/events";
+import { pageEvents } from "@/server/services/events";
 
 export const metadata: Metadata = { title: "행사 관리" };
 
 // SCR-082 행사 관리 목록
-export default async function AdminEventPage() {
+export default async function AdminEventPage({ searchParams }: PageProps<"/admin/event">) {
   if (!(await pageAdmin())) return null;
-  const list = await listEvents("all");
+  const { items: list, page, totalPages } = await pageEvents("all", (await searchParams).page, 20);
   return (
     <>
       <AdminPageTitle title="행사 관리" newHref="/admin/event/new" newLabel="행사 등록" />
@@ -30,7 +31,7 @@ export default async function AdminEventPage() {
                     <span className="truncate font-medium">{e.title}</span>
                   </div>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    {e.startDate.slice(0, 4)}. {formatPeriod(e.startDate, e.endDate)} · {e.place}
+                    {formatPeriod(e.startDate, e.endDate)} · {e.place}
                   </p>
                 </div>
                 <span className="hidden text-sm text-muted-foreground sm:block">관심 {e.favoriteCount}</span>
@@ -39,6 +40,7 @@ export default async function AdminEventPage() {
           ))}
         </ul>
       )}
+      <Pagination page={page} totalPages={totalPages} hrefFor={(p) => `/admin/event?page=${p}`} />
     </>
   );
 }

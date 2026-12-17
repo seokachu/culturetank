@@ -26,11 +26,11 @@ async function NoticeList({ searchParams }: { searchParams: PageProps<"/notice">
   if (requested > totalPages) result = await listNotices({ keyword: keyword || undefined, page: totalPages });
   const page = result.page;
   const list = result.items;
-  const hrefFor = (p: number) => `/notice?${new URLSearchParams({ ...(keyword && { keyword }), page: String(p) })}`;
+  const hrefFor = (p: number) => `/notice?${new URLSearchParams({ ...(keyword && { keyword }), page: String(p) })}#list`;
 
   return (
     <>
-      <div className="mb-6 flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div id="list" className="mb-6 flex scroll-mt-28 flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-lg font-bold">
           {keyword ? `'${keyword}' 검색 결과 ` : "전체 "}
           <strong>{result.total}</strong>건

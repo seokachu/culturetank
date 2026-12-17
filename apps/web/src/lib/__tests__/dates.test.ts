@@ -23,8 +23,9 @@ describe("addDays / formatPeriod / isNew", () => {
     expect(addDays("2026-03-01", -1)).toBe("2026-02-28");
   });
   it("기간 표시", () => {
-    expect(formatPeriod("2026-12-12", "2026-12-27")).toBe("12.12 ~ 12.27");
-    expect(formatPeriod("2026-12-12", "2026-12-12")).toBe("12.12");
+    expect(formatPeriod("2026-12-12", "2026-12-27")).toBe("2026.12.12 ~ 12.27");
+    expect(formatPeriod("2026-12-12", "2026-12-12")).toBe("2026.12.12");
+    expect(formatPeriod("2026-11-01", "2027-03-31")).toBe("2026.11.01 ~ 2027.03.31");
   });
   it("3일 이내만 새 글 (FN-030)", () => {
     expect(isNew("2026-12-12", "2026-12-15")).toBe(true);

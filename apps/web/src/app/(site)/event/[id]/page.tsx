@@ -6,7 +6,7 @@ import { StatusBadge } from "@/components/event/status-badge";
 import { FavoriteButton } from "@/components/event/favorite-button";
 import { EventImage } from "@/components/event/event-image";
 import { ShareButton } from "@/components/common/share-button";
-import { dotDate, formatPeriod } from "@/lib/dates";
+import { formatPeriod } from "@/lib/dates";
 import { eventIds, getEvent } from "@/server/services/events";
 
 export async function generateStaticParams() {
@@ -26,9 +26,8 @@ export default async function EventDetailPage({ params }: PageProps<"/event/[id]
   const event = await getEvent(Number((await params).id));
   if (!event) notFound();
 
-  const period = event.startDate === event.endDate ? dotDate(event.startDate) : `${dotDate(event.startDate)} ~ ${formatPeriod(event.endDate, event.endDate)}`;
   const info = [
-    ["기간", period],
+    ["기간", formatPeriod(event.startDate, event.endDate)],
     ["시간", event.time],
     ["장소", event.place],
     ["대상", event.target],

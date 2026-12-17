@@ -113,6 +113,10 @@ a:hover > .sticker {
   font-size: clamp(30px, 2.8vw, 40px);
   line-height: 1.1;
 }
+.ev-date small {
+  margin-right: 0.2em;
+  font-size: 0.6em;
+}
 .ev h3 {
   margin-top: 8px;
   font-size: 21px;
@@ -130,10 +134,9 @@ a:hover > .sticker {
 .ev-fav button {
   border: 3px solid #111;
   background: #fff;
-  color: #ac0b3d;
 }
-.ev-fav svg {
-  color: #ac0b3d;
+.ev-fav button:hover {
+  background: var(--pop-yellow);
 }
 
 /* 서브 페이지 제목 옆에서 올라오는 탱크 */

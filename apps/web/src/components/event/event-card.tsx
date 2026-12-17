@@ -20,7 +20,12 @@ export function EventCard({ event, index = 0 }: { event: CardEvent; index?: numb
       </div>
       <div className="ev-text">
         <StatusBadge status={event.status} className="mb-3" />
-        <p className="ev-date">{formatPeriod(event.startDate, event.endDate)}</p>
+        <p className="ev-date">
+          {/* 연도는 작게, 날짜는 크게 */}
+          {formatPeriod(event.startDate, event.endDate)
+            .split(/(\d{4}\.)/)
+            .map((part, i) => (i % 2 ? <small key={i}>{part}</small> : part))}
+        </p>
         <h3>
           <Link href={`/event/${event.id}`}>{event.title}</Link>
         </h3>

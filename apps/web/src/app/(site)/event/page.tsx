@@ -3,10 +3,11 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { CalendarX } from "lucide-react";
 import { PageBody, PageHeader } from "@/components/common/page-header";
+import { Pagination } from "@/components/common/pagination";
 import { EmptyState } from "@/components/common/empty-state";
 import { EventCard } from "@/components/event/event-card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { listEvents } from "@/server/services/events";
+import { pageEvents } from "@/server/services/events";
 import type { EventStatus } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 
@@ -20,13 +21,15 @@ const filters: { value: EventStatus | "all"; label: string }[] = [
 ];
 
 async function EventList({ searchParams }: { searchParams: PageProps<"/event">["searchParams"] }) {
-  const { status: raw } = await searchParams;
+  const { status: raw, page: rawPage } = await searchParams;
   const status = filters.some((f) => f.value === raw) ? (raw as EventStatus | "all") : "ongoing";
-  const list = await listEvents(status);
+  const { items: list, total, page, totalPages } = await pageEvents(status, rawPage);
+  // 쪽을 넘기면 화면 맨 위가 아니라 목록이 시작되는 곳으로 간다
+  const hrefFor = (p: number) => `/event?${new URLSearchParams({ ...(status !== "ongoing" && { status }), page: String(p) })}#list`;
 
   return (
     <>
-      <nav aria-label="행사 상태" className="mb-8 flex flex-wrap gap-2">
+      <nav id="list" aria-label="행사 상태" className="scroll-mt-28 mb-8 flex flex-wrap gap-2">
         {filters.map((f) => (
           <Link
             key={f.value}
@@ -49,7 +52,7 @@ async function EventList({ searchParams }: { searchParams: PageProps<"/event">["
         </EmptyState>
       ) : (
         <>
-          <p className="mb-5 text-lg font-bold">총 {list.length}개</p>
+          <p className="mb-5 text-lg font-bold">총 {total}개</p>
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {list.map((e, i) => (
               <li key={e.id}>
@@ -57,6 +60,7 @@ async function EventList({ searchParams }: { searchParams: PageProps<"/event">["
               </li>
             ))}
           </ul>
+          <Pagination page={page} totalPages={totalPages} hrefFor={hrefFor} />
         </>
       )}
     </>

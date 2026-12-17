@@ -37,14 +37,13 @@ export function eventStatus(startDate: string, endDate: string, today = todayKST
   return "ongoing";
 }
 
-/** "12.12 ~ 12.27" */
-export function formatPeriod(start: string, end: string) {
-  const s = start.slice(5).replace("-", ".");
-  const e = end.slice(5).replace("-", ".");
-  return start === end ? s : `${s} ~ ${e}`;
-}
-
 export const dotDate = (s: string) => s.replaceAll("-", ".");
+
+/** "2027.01.10 ~ 01.11", 해를 넘기면 "2026.11.01 ~ 2027.03.31" */
+export function formatPeriod(start: string, end: string) {
+  if (start === end) return dotDate(start);
+  return `${dotDate(start)} ~ ${dotDate(start.slice(0, 4) === end.slice(0, 4) ? end.slice(5) : end)}`;
+}
 
 /** FN-030: 3일 이내 새 글 */
 export function isNew(date: string, today = todayKST()) {
