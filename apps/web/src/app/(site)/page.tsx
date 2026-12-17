@@ -17,7 +17,7 @@ const visit = [
 function SectionTitle({ title, href, more }: { title: string; href: string; more: string }) {
   return (
     <div className="mb-4 flex items-end justify-between gap-4 md:mb-6">
-      <h2 className="text-3xl md:text-5xl">{title}</h2>
+      <h2 className="text-3xl md:text-4xl">{title}</h2>
       <Link href={href} className="flex min-h-11 shrink-0 items-center font-semibold text-brand underline-offset-4 hover:underline">
         {more}
       </Link>
@@ -67,7 +67,7 @@ export default async function HomePage() {
 
         <section className="mt-16 grid gap-x-12 md:mt-24 lg:grid-cols-[1fr_2fr]">
           <div className="flex items-end justify-between lg:block">
-            <h2 className="text-3xl md:text-5xl">공지사항</h2>
+            <h2 className="text-3xl md:text-4xl">공지사항</h2>
             <Link href="/notice" className="flex min-h-11 w-fit items-center font-semibold text-brand underline-offset-4 hover:underline lg:mt-3">
               공지 모두 보기
             </Link>
@@ -93,10 +93,10 @@ export default async function HomePage() {
         <Image src="/images/terrace_4_big.jpg" alt="밤에 불을 밝힌 공원과 월드컵경기장" width={1200} height={800} sizes="100vw" className="h-[420px] w-full object-cover md:h-[560px]" />
         <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/75 to-transparent pt-28 text-white">
           <div className="mx-auto flex max-w-[1200px] flex-wrap items-end justify-between gap-4 px-4 pb-20 md:px-6 md:pb-12">
-            <h2 id="night-title" className="text-3xl leading-tight md:text-5xl">
+            <h2 id="night-title" className="text-white text-3xl leading-tight md:text-5xl">
               해가 지면 탱크에 불이 켜져요
             </h2>
-            <Link href="/gallery" className="inline-flex h-12 items-center rounded-full bg-white px-6 font-semibold text-wine hover:bg-signal">
+            <Link href="/gallery" className="inline-flex h-12 items-center rounded-full bg-white px-6 font-semibold text-[#2a1a20] hover:bg-white/85">
               공원 사진 보기
             </Link>
           </div>

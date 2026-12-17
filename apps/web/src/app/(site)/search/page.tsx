@@ -139,7 +139,7 @@ async function SearchResults({ q }: { q: string }) {
 export default function SearchPage({ searchParams }: PageProps<"/search">) {
   return (
     <PageBody narrow>
-      <h1 className="mb-6 text-[2.5rem] leading-tight text-brand md:text-7xl">검색</h1>
+      <h1 className="mb-6 text-[2.5rem] leading-tight text-title md:text-6xl">검색</h1>
       <Suspense>
         <Results searchParams={searchParams} />
       </Suspense>

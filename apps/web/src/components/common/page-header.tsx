@@ -31,7 +31,7 @@ export function PageHeader({ title, description, crumbs = [] }: { title: string;
           </ul>
         </nav>
       )}
-      <h1 className="mt-4 text-[2.5rem] leading-tight text-brand md:mt-6 md:text-7xl">{title}</h1>
+      <h1 className="mt-4 text-[2.5rem] leading-tight text-title md:mt-6 md:text-6xl">{title}</h1>
       {description && <p className="mt-3 text-[17px] md:mt-5 md:text-xl">{description}</p>}
     </div>
   );

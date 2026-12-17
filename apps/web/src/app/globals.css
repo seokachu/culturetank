@@ -21,8 +21,8 @@
   --color-bus-green: var(--bus-green);
   --color-bus-red: var(--bus-red);
   --color-field: var(--field);
-  --color-wine: var(--wine);
-  --color-signal: var(--signal);
+  --color-tank: var(--tank);
+  --color-title: var(--title);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -70,9 +70,10 @@
   --rose: #bd7070;           /* secondary (장식 전용) */
   --rose-text: #a35a5a;      /* secondary-text */
   --bg-subtle: #eceeed;      /* 콘크리트 */
-  --field: #ac0b3d;          /* 넓은 자홍 면 */
-  --wine: #4b0a20;           /* 빈 탱크·푸터 */
-  --signal: #ffc94d;         /* 선택 표시 전용 */
+  --field: #faf0f2;          /* 넓은 면: 옅은 분홍 */
+  --tank: #b98592;           /* 고르지 않은 탱크 */
+  --heading: #4d3a40;        /* 중간 제목 */
+  --title: #9c4a5e;          /* 큰 제목·날짜: 차분한 분홍 */
   --success: #2e7d32;
   --bus-blue: #344cff;
   --bus-green: #1a7f37;
@@ -121,9 +122,10 @@
   --rose: #d99a9a;
   --rose-text: #d99a9a;
   --bg-subtle: #261d20;
-  --field: #7a0a2d;
-  --wine: #35081a;
-  --signal: #ffc94d;
+  --field: #2a1f23;
+  --tank: #6b4a54;
+  --heading: #ede6e8;
+  --title: #e3a3b1;
   --success: #81c784;
   --bus-blue: #8fa8ff;
   --bus-green: #7bc67e;
@@ -178,6 +180,9 @@
     word-break: keep-all;
   }
   /* Gasoek One은 24px 이상 큰 제목에만. h3과 작은 제목은 Pretendard */
+  h2 {
+    color: var(--heading);
+  }
   h1, h2 {
     font-family: var(--font-heading);
     font-weight: 400;
@@ -194,10 +199,10 @@
   animation: tank-fill 900ms cubic-bezier(0.3, 0, 0.1, 1);
 }
 .tank[data-state="active"] {
-  box-shadow: 0 0 0 4px var(--signal);
+  box-shadow: 0 0 0 4px var(--brand);
 }
 .tank:focus-visible {
-  box-shadow: 0 0 0 4px var(--field), 0 0 0 8px #fff;
+  box-shadow: 0 0 0 4px var(--field), 0 0 0 7px var(--foreground);
 }
 @keyframes tank-fill {
   from {

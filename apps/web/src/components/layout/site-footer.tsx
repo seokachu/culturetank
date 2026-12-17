@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { PARK } from "@/lib/content";
 
-const link = "inline-flex min-h-11 items-center underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-white";
+const link = "inline-flex min-h-11 items-center underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-brand";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto bg-wine text-white">
+    <footer className="mt-auto bg-bg-subtle">
       <div className="mx-auto grid max-w-[1200px] gap-8 px-4 pt-12 pb-24 md:grid-cols-[1fr_auto] md:px-6 md:pt-16">
         <div>
-          <p className="font-heading text-3xl md:text-4xl">문화비축기지</p>
+          <p className="font-heading text-2xl text-title md:text-3xl">문화비축기지</p>
           <address className="mt-4 leading-relaxed not-italic">
             {PARK.address}
             <br />
@@ -34,7 +34,7 @@ export function SiteFooter() {
             </Link>
           </li>
         </ul>
-        <p className="text-sm text-white/80 md:col-span-2">개인 포트폴리오로 만든 비공식 리디자인 사이트이며, 실제 공원 운영과 관계없습니다.</p>
+        <p className="text-sm text-muted-foreground md:col-span-2">개인 포트폴리오로 만든 비공식 리디자인 사이트이며, 실제 공원 운영과 관계없습니다.</p>
       </div>
     </footer>
   );

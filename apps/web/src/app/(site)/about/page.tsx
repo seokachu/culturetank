@@ -20,7 +20,7 @@ export default function AboutPage() {
       <PageBody>
         <Image src="/images/terrace_2_big.jpg" alt="색이 다른 철판을 이어 붙인 T6 커뮤니티센터" width={1200} height={772} priority className="aspect-[4/3] w-full rounded-2xl object-cover md:aspect-[21/9]" />
         <section className="mt-10 grid gap-x-12 gap-y-4 md:mt-16 md:grid-cols-2">
-          <h2 className="text-3xl leading-snug md:text-[2.75rem]">40년 동안 닫혀 있던 석유비축기지가 시민의 공원이 되었습니다</h2>
+          <h2 className="font-sans text-2xl leading-snug font-bold md:text-4xl md:leading-snug">40년 동안 닫혀 있던 석유비축기지가 시민의 공원이 되었습니다</h2>
           <p className="text-[17px] leading-relaxed md:pt-2">
             2017년, 월드컵공원 옆에서 오랫동안 베일에 싸여 있던 마포석유비축기지가 문화비축기지라는 이름으로 시민에게 문을 열었습니다.
           </p>
@@ -33,7 +33,7 @@ export default function AboutPage() {
           <ol className="mt-6 divide-y border-y">
             {history.map((h) => (
               <li key={h.year} className="grid gap-x-10 gap-y-1 py-5 md:grid-cols-[14rem_1fr] md:items-center md:py-6">
-                <p className="font-heading text-4xl text-brand md:text-6xl">{h.year}</p>
+                <p className="font-heading text-4xl text-title md:text-5xl">{h.year}</p>
                 <p className="text-[17px] leading-relaxed">{h.text}</p>
               </li>
             ))}

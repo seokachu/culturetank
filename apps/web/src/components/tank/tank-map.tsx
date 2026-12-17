@@ -34,11 +34,11 @@ function TankList({ className }: { className?: string }) {
             className="tank group absolute rounded-full outline-none"
             style={{ left: `${((p.x - p.d / 2) / W) * 100}%`, top: `${((p.y - p.d / 2) / H) * 100}%`, width: `${(p.d / W) * 100}%`, height: `${(p.d / H) * 100}%` }}
           >
-            <span className="absolute inset-0 overflow-hidden rounded-full bg-wine">
-              <Image src={f.image} alt="" fill sizes="280px" className="object-cover opacity-40 mix-blend-luminosity transition-opacity group-hover:opacity-65" />
+            <span className="absolute inset-0 overflow-hidden rounded-full bg-tank">
+              <Image src={f.image} alt="" fill sizes="280px" className="object-cover opacity-50 mix-blend-luminosity transition-opacity group-hover:opacity-80" />
               <Image src={f.image} alt="" fill sizes="280px" className="tank-fill object-cover" />
             </span>
-            <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full px-2 py-0.5 font-heading text-base text-white group-data-[state=active]:bg-signal group-data-[state=active]:text-wine md:px-3 md:text-2xl">
+            <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-background/90 px-2 py-0.5 text-sm font-bold group-data-[state=active]:bg-primary group-data-[state=active]:text-primary-foreground md:px-3 md:text-lg">
               {f.code}
             </span>
           </Tabs.Trigger>
@@ -51,9 +51,9 @@ function TankList({ className }: { className?: string }) {
 // SCR-001 첫 화면 (FN-010)
 export function TankHero() {
   return (
-    <Tabs.Root defaultValue="T3" className="bg-field text-white">
+    <Tabs.Root defaultValue="T3" className="bg-field">
       <div className="mx-auto grid max-w-[1200px] gap-x-12 px-4 pt-8 pb-10 md:px-6 lg:grid-cols-[minmax(0,9fr)_minmax(0,11fr)] lg:grid-rows-[auto_1fr] lg:pt-12 lg:pb-12">
-        <h1 className="text-[clamp(2.4rem,12vw,5rem)] leading-[1.12] lg:text-[clamp(3.5rem,5.2vw,4.5rem)]">
+        <h1 className="text-title text-[clamp(2.4rem,12vw,5rem)] leading-[1.12] lg:text-[clamp(3.5rem,5.2vw,4.5rem)]">
           <span className="sr-only">문화비축기지, </span>
           석유를 비우고
           <br />
@@ -62,12 +62,12 @@ export function TankHero() {
         <TankList className="mt-8 lg:row-span-2 lg:mt-0 lg:self-center" />
         <div className="mt-8 min-h-40 lg:self-end">
           {facilities.map((f) => (
-            <Tabs.Content key={f.code} value={f.code} className="rounded-sm outline-offset-4 focus-visible:outline-2 focus-visible:outline-signal">
-              <h2 className="text-2xl md:text-3xl">{f.name}</h2>
+            <Tabs.Content key={f.code} value={f.code} className="rounded-sm outline-offset-4 focus-visible:outline-2 focus-visible:outline-brand">
+              <h2 className="font-sans text-2xl font-bold md:text-3xl">{f.name}</h2>
               <p className="mt-3 max-w-[28em] text-[17px] leading-relaxed">{f.lead}</p>
               <Link
                 href={`/park-info#${f.code}`}
-                className="mt-5 inline-flex h-12 items-center rounded-full bg-white px-6 font-semibold text-wine hover:bg-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="mt-5 inline-flex h-12 items-center rounded-full bg-primary px-6 font-semibold text-primary-foreground hover:bg-brand-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               >
                 {f.code} 둘러보기
               </Link>
@@ -106,7 +106,7 @@ export function TankGuide() {
       <div className="lg:min-h-80">
         {facilities.map((f) => (
           <Tabs.Content key={f.code} value={f.code} className="rounded-sm outline-offset-8 focus-visible:outline-2 focus-visible:outline-brand">
-            <h2 className="text-4xl leading-tight md:text-5xl">
+            <h2 className="font-sans text-3xl leading-tight font-bold md:text-4xl">
               {f.code}
               <br />
               {f.name}

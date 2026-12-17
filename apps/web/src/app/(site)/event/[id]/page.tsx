@@ -45,7 +45,7 @@ export default async function EventDetailPage({ params }: PageProps<"/event/[id]
         <EventImage src={event.image} alt="" width={1200} height={800} priority className="mx-auto aspect-square w-full max-w-[520px] rounded-full object-cover" />
         <div>
           <StatusBadge status={event.status} />
-          <h1 className="mt-3 text-4xl leading-[1.15] text-brand md:text-6xl">{event.title}</h1>
+          <h1 className="mt-3 text-4xl leading-[1.15] text-title md:text-5xl">{event.title}</h1>
           <p className="mt-4 text-[17px] leading-relaxed">{event.summary}</p>
           <dl className="mt-6 divide-y border-y text-[15px]">
             {info.map(([k, v]) => (
