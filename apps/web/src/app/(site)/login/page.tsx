@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { devLoginEnabled, enabledProviders, signIn } from "@/auth";
+import { LegalDialog } from "@/components/legal/legal-dialog";
 import { getCurrentUser } from "@/server/session";
 
 export const metadata: Metadata = { title: "로그인" };
@@ -127,13 +127,13 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
       </Suspense>
       <p className="mt-8 text-center text-sm leading-relaxed text-muted-foreground">
         처음 로그인하면 회원으로 가입되며,{" "}
-        <Link href="/terms" className="underline underline-offset-4">
+        <LegalDialog doc="terms" className="underline underline-offset-4">
           이용약관
-        </Link>
+        </LegalDialog>
         과{" "}
-        <Link href="/privacy" className="underline underline-offset-4">
+        <LegalDialog doc="privacy" className="underline underline-offset-4">
           개인정보 처리방침
-        </Link>
+        </LegalDialog>
         에 동의하게 됩니다.
       </p>
       </div>
