@@ -40,6 +40,7 @@ jobs:
       - run: npx prisma migrate deploy
       - run: npx prisma db seed
       - run: npm run lint
+      - run: npx next typegen # PageProps 같은 경로 타입 생성
       - run: npx tsc --noEmit
       - run: npm test
       - run: npm run build
