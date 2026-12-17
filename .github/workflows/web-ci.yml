@@ -1,0 +1,46 @@
+name: web CI
+
+on:
+  push:
+    branches: [main]
+    paths: ["apps/web/**", ".github/workflows/web-ci.yml"]
+  pull_request:
+    paths: ["apps/web/**", ".github/workflows/web-ci.yml"]
+
+defaults:
+  run:
+    working-directory: apps/web
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: culturetank
+          POSTGRES_PASSWORD: culturetank
+          POSTGRES_DB: culturetank
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U culturetank"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://culturetank:culturetank@localhost:5432/culturetank
+      AUTH_SECRET: ci-only-secret-not-used-in-production
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - run: npx prisma migrate deploy
+      - run: npx prisma db seed
+      - run: npm run lint
+      - run: npx next typegen # PageProps 같은 경로 타입 생성
+      - run: npx tsc --noEmit
+      - run: npm test
+      - run: npm run build

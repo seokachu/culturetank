@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>문화비축기지 공원안내 시안 · 팝 지도</title>
+<!-- 느낌 확인용 시안. 실제 사이트(apps/web)와 연결되지 않음. 지형은 리플렛 지도(leaflet_bg.jpg)를 따라 그림 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--bg:#fffaf0;--yellow:#ffd83d;--pink:#ff6f9c;--blue:#5b8cff;--mint:#2fc9ae;--orange:#ff8a3d;--line:3px solid var(--ink);--bounce:cubic-bezier(.3,1.6,.5,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink);word-break:keep-all;line-height:1.6}
+.han{font-family:'Black Han Sans',sans-serif;font-weight:400}
+.band{background:var(--pink);border-bottom:var(--line);padding:56px 0 40px}
+.wrap{max-width:1360px;margin:0 auto;padding:0 24px}
+h1{font-size:clamp(44px,7vw,96px);line-height:1.1}
+.band p{margin-top:12px;font-weight:700;font-size:18px}
+.grid{display:grid;grid-template-columns:minmax(0,17fr) minmax(0,10fr);gap:36px;align-items:stretch;padding-block:56px 80px}
+.map{position:relative;aspect-ratio:478/402;border:var(--line);border-radius:24px;box-shadow:6px 6px 0 var(--ink);background:#c8f2e6;align-self:start}
+.map svg{position:absolute;inset:0;width:100%;height:100%;border-radius:20px}
+.map button{position:absolute;aspect-ratio:1;border:var(--line);border-radius:50%;background:#fff;box-shadow:4px 4px 0 var(--ink);cursor:pointer;transition:transform .3s var(--bounce)}
+.map button img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.map button b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:0 .5em;border:2px solid var(--ink);border-radius:99px;background:#fff;font-size:clamp(13px,1.6vw,22px);line-height:1.35}
+.map button:hover{transform:rotate(-6deg) scale(1.06)}
+.map button[aria-selected=true]{z-index:2;transform:scale(1.14)}
+.map button[aria-selected=true] b{background:var(--yellow)}
+.map button:focus-visible{outline:4px solid #1f4fd8;outline-offset:3px}
+/* 지형 */
+.trail-o{fill:none;stroke:var(--ink);stroke-width:9;stroke-linejoin:round}
+.hill{fill:var(--mint);stroke:var(--bg);stroke-width:5.5;stroke-linejoin:round}
+.lawn{fill:var(--yellow);stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
+.path-o *{fill:none;stroke:var(--ink);stroke-width:15.6;stroke-linecap:round;stroke-linejoin:round}
+.path-i *{fill:none;stroke:var(--bg);stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.road{fill:var(--ink)}
+.dash{fill:none;stroke:var(--yellow);stroke-width:2.4;stroke-dasharray:11 8}
+.cross{fill:none;stroke:var(--bg);stroke-width:13;stroke-dasharray:4 4}
+.step{fill:var(--orange);stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
+.b{fill:#fff;stroke:var(--ink);stroke-width:1.8}
+.park{fill:var(--blue);stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
+.tree circle{fill:#17a189;stroke:var(--ink);stroke-width:1.6}
+.stadium{fill:var(--pink);stroke:var(--ink);stroke-width:1.8}
+svg text{font:900 11px 'Noto Sans KR',sans-serif;text-anchor:middle;fill:var(--ink)}
+.p circle{fill:#fff;stroke:var(--ink);stroke-width:1.8}.p text{font-size:13px}
+.gate rect{fill:#fff;stroke:var(--ink);stroke-width:1.8}.gate>path{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+/* 설명 */
+.card{display:flex;flex-direction:column;border:var(--line);border-radius:24px;box-shadow:6px 6px 0 var(--ink);background:#fff;overflow:hidden}
+.card img{flex:1 1 260px;min-height:220px;width:100%;object-fit:cover;border-bottom:var(--line)}
+.card div{padding:24px 28px 28px}
+.card h2{font-size:clamp(34px,3.4vw,50px);line-height:1.1}
+.card .lead{margin-top:14px;font-size:18px;font-weight:700}
+.card .body{margin-top:8px;color:#5c564c}
+@media(max-width:900px){
+  .wrap{padding:0 18px}.grid{grid-template-columns:1fr;gap:24px;padding-block:32px 56px}
+  .map button{border-width:2px;box-shadow:2px 2px 0 var(--ink)}.map button b{padding:0 .35em;border-width:1.5px}
+  svg text{font-size:15px}.minor{display:none}.gate rect{x:254px;width:84px}.gate text{transform:translate(-8px,1px)}.p text{font-size:13px}
+  .card div{padding:18px 20px 22px}
+}
+@media(prefers-reduced-motion:reduce){.map button{transition:none}}
+</style>
+</head>
+<body>
+<div class="band"><div class="wrap"><h1 class="han">공원안내</h1><p>지도에서 가고 싶은 곳을 골라 보세요.</p></div></div>
+<main class="wrap grid">
+  <div class="map" role="tablist" aria-label="공간 고르기">
+    <svg viewBox="120 62 478 402" aria-hidden="true">
+<defs>
+  <path id="ring" d="M206,188 L252,190 C285,174 308,175 332,179 C362,187 400,186 426,190 C468,197 480,226 467,264 C458,300 425,322 374,332 C340,326 300,302 275,284 C249,262 246,226 252,190"/>
+  <path id="spur" d="M256,160 L252,190 M314,130 L320,176 M380,150 L392,186 M446,165 L436,192"/>
+  <path id="gate" d="M374,326 L374,424 C374,442 384,449 404,450"/>
+  <path id="plaza" d="M296,268 C304,246 322,240 350,240 L440,238 C432,258 448,280 436,304 C420,326 350,326 322,304 Z"/>
+</defs>
+<!-- 산과 산책로 -->
+<path class="trail-o" d="M222,104 C230,90 248,80 270,79 L350,76 C372,77 384,88 398,94 L428,95 C448,98 462,108 470,120 L500,145 L562,199 C592,204 600,244 578,284 L480,340 L336,430 C312,418 306,396 303,372 L299,328 C296,313 286,308 270,300 C252,292 238,294 215,287 C190,280 172,254 150,242 C128,230 126,206 144,194 C166,178 186,152 200,132 Z"/>
+<path class="hill" d="M222,104 C230,90 248,80 270,79 L350,76 C372,77 384,88 398,94 L428,95 C448,98 462,108 470,120 L500,145 L562,199 C592,204 600,244 578,284 L480,340 L336,430 C312,418 306,396 303,372 L299,328 C296,313 286,308 270,300 C252,292 238,294 215,287 C190,280 172,254 150,242 C128,230 126,206 144,194 C166,178 186,152 200,132 Z"/>
+<!-- 잔디 -->
+<path class="lawn" d="M248,190 C276,170 290,160 296,146 C310,134 336,138 348,150 C366,176 420,172 460,192 C492,212 500,240 520,252 L540,266 L400,448 L336,432 C314,420 308,396 305,372 L301,326 C290,304 256,288 247,256 C243,230 243,206 248,190 Z"/>
+<!-- 찻길 -->
+<path class="road" d="M396,466 L532,262 L580,288 L462,466 Z"/>
+<path class="dash" d="M432,462 L556,277"/>
+<path class="cross" d="M424,424 L470,448" />
+<!-- 길과 마당 -->
+<g class="path-o"><use href="#ring"/><use href="#spur"/><use href="#gate"/><use href="#plaza"/></g>
+<g class="path-i"><use href="#ring"/><use href="#spur"/><use href="#gate"/><use href="#plaza" style="fill:var(--bg)"/></g>
+<!-- 계단 -->
+<path class="step" d="M306,244 L340,216 L358,216 L384,230 L440,228 L440,237 L380,237 L354,244 Z"/>
+<!-- 건물 -->
+<rect class="b" x="412" y="203" width="24" height="15" rx="2"/>
+<rect class="b" x="326" y="346" width="30" height="20" rx="2"/>
+<path class="park" d="M404,384 L472,302 L488,314 L420,397 Z"/>
+<!-- 나무 -->
+<g class="tree"><circle cx="172" cy="222" r="9"/><circle cx="190" cy="238" r="7"/><circle cx="212" cy="262" r="9"/><circle cx="270" cy="104" r="8"/><circle cx="285" cy="96" r="6"/><circle cx="410" cy="112" r="8"/><circle cx="512" cy="212" r="8"/><circle cx="530" cy="225" r="6"/><circle cx="558" cy="240" r="9"/><circle cx="322" cy="395" r="7"/><circle cx="336" cy="410" r="8"/></g>
+<!-- 경기장 -->
+<circle class="stadium" cx="585" cy="452" r="62"/>
+<!-- 글자 -->
+<g class="t"><text x="504" y="182">매봉산</text><text x="148" y="262" class="minor" transform="rotate(38 148 262)">산책로</text><text x="341" y="380" class="minor">안내동</text><text x="565" y="434">월드컵</text><text x="565" y="449">경기장</text></g>
+<g class="p"><circle cx="446" cy="350" r="10"/><text x="446" y="355">P</text></g>
+<g class="gate"><rect x="270" y="430" width="68" height="23" rx="11.5"/><path d="M344,441.500 h16 m-5,-5 l5,5 l-5,5"/><text x="304" y="446">주출입구</text></g>
+</svg>
+    <button role="tab" aria-selected="true" aria-label="T0 문화마당" data-i="0" style="left:42.05%;top:44.53%;width:17.99%"><img src="../../../apps/web/public/images/info_1.jpg" alt=""><b class="han">T0</b></button><button role="tab" aria-selected="false" aria-label="T1 파빌리온" data-i="1" style="left:8.79%;top:25.87%;width:12.55%"><img src="../../../apps/web/public/images/info_2.jpg" alt=""><b class="han">T1</b></button><button role="tab" aria-selected="false" aria-label="T2 공연장" data-i="2" style="left:18.41%;top:11.69%;width:13.39%"><img src="../../../apps/web/public/images/info_3.jpg" alt=""><b class="han">T2</b></button><button role="tab" aria-selected="false" aria-label="T3 탱크원형" data-i="3" style="left:33.68%;top:6.47%;width:12.97%"><img src="../../../apps/web/public/images/info_4.jpg" alt=""><b class="han">T3</b></button><button role="tab" aria-selected="false" aria-label="T4 복합문화공간" data-i="4" style="left:48.12%;top:11.44%;width:12.97%"><img src="../../../apps/web/public/images/info_5.jpg" alt=""><b class="han">T4</b></button><button role="tab" aria-selected="false" aria-label="T5 이야기관" data-i="5" style="left:62.34%;top:14.68%;width:12.97%"><img src="../../../apps/web/public/images/info_6.jpg" alt=""><b class="han">T5</b></button><button role="tab" aria-selected="false" aria-label="T6 커뮤니티센터" data-i="6" style="left:27.82%;top:29.10%;width:13.39%"><img src="../../../apps/web/public/images/info_7.jpg" alt=""><b class="han">T6</b></button>
+  </div>
+  <section class="card" aria-live="polite"><img id="i" alt=""><div><h2 class="han" id="n"></h2><p class="lead" id="l"></p><p class="body" id="b"></p></div></section>
+</main>
+<script>
+const F=[{"code": "T0", "name": "문화마당", "lead": "문화비축기지에서 가장 먼저 만나는 공간으로, 큰 축제와 시장, 공연이 열립니다.", "body": "옛 가압펌프장은 아트 스페이스 용궁이 되어 스티븐 퓨지의 벽화 '용의 노래'를 볼 수 있고, 모래고래 놀이터와 에코 쉘터가 있습니다.", "image": "../../../apps/web/public/images/info_1.jpg"}, {"code": "T1", "name": "파빌리온", "lead": "휘발유를 보관하던 탱크에 유리로 벽과 지붕을 씌웠습니다.", "body": "40여 년간 땅속에 묻혀 있던 탱크의 시선으로 매봉산 암반을 볼 수 있습니다. 날씨와 시간에 따라 분위기가 바뀌는 복합문화공간입니다.", "image": "../../../apps/web/public/images/info_2.jpg"}, {"code": "T2", "name": "공연장", "lead": "경유를 보관하던 큰 탱크가 야외무대와 실내공연장이 되었습니다.", "body": "하늘로 열린 야외무대와 옹벽이 매봉산 암벽과 만나 울림을 만듭니다. 계단을 내려가면 작은 공연을 여는 실내공연장이 있습니다.", "image": "../../../apps/web/public/images/info_3.jpg"}, {"code": "T3", "name": "탱크원형", "lead": "경유를 비축하던 탱크를 원래 모습 그대로 남겼습니다.", "body": "탱크를 오르내리던 가파른 계단과 유량 계측기를 볼 수 있고, 기지 전체를 내려다보기 좋습니다.", "image": "../../../apps/web/public/images/info_4.jpg"}, {"code": "T4", "name": "복합문화공간", "lead": "등유를 비축하던 탱크의 원형을 유지했습니다.", "body": "내부의 어둠과 외부 옹벽, 소화액관을 체험할 수 있습니다. 공간의 울림과 빛을 살린 복합 예술 공간입니다.", "image": "../../../apps/web/public/images/info_5.jpg"}, {"code": "T5", "name": "이야기관", "lead": "1층 미디어관과 2층 전시관으로 이루어져 있습니다.", "body": "석유가 우리 사회와 문화에 남긴 이야기를 디지털 콘텐츠로 보여 줍니다. 탱크 안팎과 옹벽, 매봉산 절개지를 모두 볼 수 있습니다.", "image": "../../../apps/web/public/images/info_6.jpg"}, {"code": "T6", "name": "커뮤니티센터", "lead": "T1과 T2를 해체한 철판을 외장재로 써서 새로 지었습니다.", "body": "운영사무실, 창의랩, 강의실, 원형회의실, 에코라운지, 옥상마루, 카페가 있으며 공원의 체험 프로그램이 열립니다.", "image": "../../../apps/web/public/images/info_7.jpg"}],B=[...document.querySelectorAll('.map button')],$=i=>document.getElementById(i);
+function pick(k){const f=F[k];B.forEach((b,j)=>{b.setAttribute('aria-selected',j===k);b.tabIndex=j===k?0:-1});$('i').src=f.image;$('i').alt=f.name;$('n').textContent=f.code+' '+f.name;$('l').textContent=f.lead;$('b').textContent=f.body}
+B.forEach((b,k)=>{b.onclick=()=>pick(k);b.onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();const n=(k+d+7)%7;pick(n);B[n].focus()}}});pick(0);
+</script>
+</body>
+</html>

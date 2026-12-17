@@ -1,0 +1,9 @@
+.env*
+**/.env*
+**/node_modules
+**/.next
+**/.git
+.vercel
+docs
+apps/mobile
+apps/web/public/v1

@@ -1,0 +1,19 @@
+# 로컬 개발용 PostgreSQL (운영은 Neon). `npm run db:up`
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: culturetank-db
+    environment:
+      POSTGRES_USER: culturetank
+      POSTGRES_PASSWORD: culturetank
+      POSTGRES_DB: culturetank
+    ports:
+      - "5433:5432"
+    volumes:
+      - culturetank-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U culturetank"]
+      interval: 2s
+      retries: 15
+volumes:
+  culturetank-db:

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>문화비축기지 메인 시안 · 팝</title>
+<!-- 느낌 확인용 시안. 확정된 디자인이 아니며 실제 사이트(apps/web)와 연결되지 않음 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--bg:#fffaf0;--yellow:#ffd83d;--pink:#ff6f9c;--blue:#5b8cff;--mint:#2fc9ae;--orange:#ff8a3d;--brand:#ac0b3d;--line:3px solid var(--ink);--bounce:cubic-bezier(.3,1.6,.5,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:100px}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip;word-break:keep-all;line-height:1.5}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+img{display:block;width:100%;height:100%;object-fit:cover}
+ul{list-style:none}
+:focus-visible{outline:4px solid var(--blue);outline-offset:4px}
+.han{font-family:'Black Han Sans',sans-serif;font-weight:400;letter-spacing:-.01em}
+.wrap{max-width:1360px;margin:0 auto;padding:0 24px}
+
+/* 헤더 */
+header{position:fixed;inset:16px 16px auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1328px;margin:0 auto;padding:10px 12px 10px 24px;background:#fff;border:var(--line);border-radius:999px;box-shadow:5px 5px 0 var(--ink)}
+.logo{font-size:24px;color:var(--brand)}
+nav{display:flex;gap:4px;font-weight:700;font-size:15px}
+nav a{padding:9px 16px;border-radius:999px;transition:background .2s}
+nav a:hover{background:var(--yellow)}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:var(--line);border-radius:999px;background:var(--yellow);font-weight:900;font-size:15px;transition:transform .25s var(--bounce)}
+.pill:hover{transform:rotate(-3deg) scale(1.05)}
+
+/* 첫 화면 */
+.hero{padding:140px 0 56px}
+h1{font-size:clamp(50px,8.6vw,128px);line-height:1.16;margin-bottom:88px}
+h1 em{font-style:normal;display:inline-block;background:var(--yellow);border:var(--line);border-radius:.18em;padding:0 .14em;margin:0 .08em 0 0;line-height:1.02;transform:rotate(-3deg);box-shadow:6px 6px 0 var(--ink)}
+.panels{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.panel{position:relative;height:430px;border:var(--line);border-radius:32px;box-shadow:6px 6px 0 var(--ink);transition:transform .35s var(--bounce)}
+.panel:hover{transform:translateY(-8px) rotate(-1deg)}
+.panel:nth-child(2):hover{transform:translateY(-8px) rotate(1deg)}
+.panel h2{position:absolute;left:24px;bottom:16px;z-index:4;font-size:40px;line-height:1.1;color:#fff;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill}
+/* 탱크: 뚜껑(타원) + 몸통(사진). 올려놓으면 뚜껑이 열린다 */
+.tank{position:absolute;left:50%;top:-40px;width:min(76%,320px);height:392px;transform:translateX(-50%)}
+.tank .body{position:absolute;inset:38px 0 0;overflow:hidden;border:var(--line);border-radius:0 0 50% 50%/0 0 38px 38px;background:#fff}
+.tank .hole,.tank .lid{position:absolute;left:0;top:0;width:100%;height:76px;border:var(--line);border-radius:50%}
+.tank .hole{background:var(--ink)}
+.tank .lid{z-index:3;background:var(--lid);transition:transform .45s var(--bounce)}
+.tank .lid::after{content:"";position:absolute;left:50%;top:50%;width:22%;height:24%;border:var(--line);border-radius:50%;transform:translate(60%,-90%);background:var(--lid)}
+.tank .out{position:absolute;z-index:4;left:50%;top:6px;padding:4px 18px;background:#fff;border:var(--line);border-radius:999px;font-weight:900;white-space:nowrap;transform:translate(-50%,10px) scale(.4);opacity:0;transition:.35s var(--bounce)}
+.panel:is(:hover,:focus-visible) .lid{transform:translate(30px,-74px) rotate(14deg)}
+.panel:is(:hover,:focus-visible) .out{opacity:1;transform:translate(-50%,10px)}
+.sticker{position:absolute;z-index:5;display:grid;place-items:center;width:96px;height:96px;border:var(--line);border-radius:50%;background:var(--yellow);text-align:center;font-weight:900;font-size:15px;line-height:1.2;transform:rotate(12deg);transition:transform .4s var(--bounce)}
+.panel .sticker{right:-10px;top:150px}
+a:hover>.sticker{transform:rotate(-10deg) scale(1.1)}
+
+/* 흐르는 띠 */
+.marquee{overflow:hidden;background:var(--ink);color:var(--yellow);padding:18px 0;transform:rotate(-1.2deg) scale(1.02)}
+.marquee div{display:flex;width:max-content;animation:slide 26s linear infinite;font-size:34px;white-space:nowrap}
+.marquee:hover div{animation-play-state:paused}
+.marquee span{padding-right:.4em}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+section.block{padding:104px 0 0}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:32px}
+.head h2{font-size:clamp(38px,5.6vw,76px);line-height:1.05}
+
+/* 탱크 고르기 */
+.pick{display:grid;grid-template-columns:repeat(7,1fr);gap:14px}
+.pick button{position:relative;aspect-ratio:1;border:var(--line);border-radius:50%;overflow:hidden;background:#fff;box-shadow:5px 5px 0 var(--ink);transition:transform .35s var(--bounce)}
+.pick button:hover{transform:translateY(-8px) rotate(-5deg)}
+.pick b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:2px 14px;background:#fff;border:var(--line);border-radius:999px;font-size:22px}
+.pick [aria-selected=true]{transform:scale(1.07)}
+.pick [aria-selected=true] b{background:var(--yellow)}
+.show{display:grid;grid-template-columns:1fr 1fr;margin-top:32px;border:var(--line);border-radius:32px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);background:var(--c,var(--mint));transition:background .25s}
+.show .pic{min-height:360px;position:relative;border-right:var(--line)}
+.show .pic img{position:absolute;inset:0}
+.show .txt{padding:44px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px}
+.show h3{font-size:clamp(38px,4.6vw,64px);line-height:1.05}
+.show p{font-size:18px;font-weight:700;max-width:26em}
+.show .pill{background:#fff}
+
+/* 행사 */
+.events{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ev{display:flex;flex-direction:column;border:var(--line);border-radius:28px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);transition:transform .35s var(--bounce)}
+.ev:hover{transform:translateY(-8px) rotate(1deg)}
+.ev .pic{aspect-ratio:4/3;border-bottom:var(--line);overflow:hidden}
+.ev .in{flex:1;padding:22px 24px 26px}
+.ev time{display:block;font-size:40px;line-height:1.1}
+.ev h3{margin-top:8px;font-size:21px;font-weight:900}
+.ev p{font-weight:700}
+.tag{display:inline-block;margin-bottom:12px;padding:3px 14px;background:#fff;border:var(--line);border-radius:999px;font-weight:900;font-size:14px}
+
+/* 방문 */
+.visit{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tile{padding:28px;border:var(--line);border-radius:24px;background:#fff;box-shadow:5px 5px 0 var(--ink);transition:.2s}
+.tile:hover{background:var(--yellow);transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--ink)}
+.tile b{display:block;font-size:46px;line-height:1.1;margin-bottom:8px}
+.tile span{font-weight:700}
+
+/* 공지 */
+.news li a{display:flex;align-items:center;gap:14px;padding:20px 8px;border-bottom:var(--line);font-size:19px;font-weight:700;transition:.25s var(--bounce)}
+.news{border-top:var(--line)}
+.news li a:hover{background:var(--yellow);padding-left:24px}
+.news time{margin-left:auto;flex:none}
+.news i{flex:none;font-style:normal;font-size:14px;font-weight:900;padding:1px 12px;border:var(--line);border-radius:999px;background:var(--pink)}
+
+/* 밤 */
+.night{position:relative;display:block;margin-top:112px;height:540px;border-block:var(--line);overflow:hidden}
+.night h2{position:absolute;left:0;right:0;bottom:56px;font-size:clamp(44px,8vw,120px);line-height:1.02;color:var(--yellow);-webkit-text-stroke:12px var(--ink);paint-order:stroke fill}
+.night .sticker{right:8%;top:60px;width:136px;height:136px;font-size:19px;background:var(--pink)}
+footer{background:var(--yellow);padding:56px 0 64px;font-weight:700}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+footer .han{font-size:clamp(40px,6vw,84px);line-height:1}
+footer small{display:block;margin-top:16px;font-size:14px}
+footer li a{display:inline-flex;min-height:40px;align-items:center}
+footer li a:hover{text-decoration:underline;text-decoration-thickness:3px}
+
+@media(max-width:900px){
+ header nav{display:none}
+ .wrap{padding:0 18px}
+ .hero{padding-top:112px}
+ h1{font-size:clamp(40px,13.4vw,110px);margin-bottom:76px}
+ .panels{grid-template-columns:1fr;gap:68px}
+ .panel .sticker{right:2px}
+ .marquee div{font-size:26px}
+ section.block{padding-top:80px}
+ .pick{display:flex;overflow-x:auto;margin:0 -18px;padding:10px 18px 14px}
+ .pick button{flex:0 0 104px}
+ .show,.events{grid-template-columns:1fr}
+ .show .pic{min-height:240px;border-right:0;border-bottom:var(--line)}
+ .show .txt{padding:28px 24px 32px}
+ .visit{grid-template-columns:1fr 1fr;gap:14px}
+ .tile{padding:20px 18px}
+ .tile b{font-size:34px}
+ .news li a{font-size:17px}
+ .night{height:460px}
+ .head{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo han" href="#">문화비축기지</a>
+  <nav aria-label="주 메뉴"><a href="#tanks">공원소개</a><a href="#events">공원소식</a><a href="#news">알림마당</a><a href="#night">자료실</a></nav>
+  <a class="pill" href="#visit">오시는길</a>
+</header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <h1 class="han">오늘은 <em>탱크</em>에서<br>놀아 볼까?</h1>
+  <div class="panels">
+    <a class="panel" href="#tanks" data-go="0" style="background:var(--pink);--lid:var(--yellow)">
+      <div class="tank"><i class="hole"></i><span class="out">축제 한가득!</span><div class="body"><img src="../../../apps/web/public/images/info_1.jpg" alt=""></div><i class="lid"></i></div>
+      <span class="sticker">장터도<br>열려요</span><h2 class="han">T0 문화마당</h2></a>
+    <a class="panel" href="#tanks" data-go="3" style="background:var(--mint);--lid:var(--orange)">
+      <div class="tank"><i class="hole"></i><span class="out">석유는 이제 없어요</span><div class="body"><img src="../../../apps/web/public/images/info_4.jpg" alt=""></div><i class="lid"></i></div>
+      <span class="sticker">옛날<br>그대로</span><h2 class="han">T3 탱크원형</h2></a>
+    <a class="panel" href="#tanks" data-go="6" style="background:var(--blue);--lid:var(--pink)">
+      <div class="tank"><i class="hole"></i><span class="out">커피 한 잔 어때요</span><div class="body"><img src="../../../apps/web/public/images/terrace_2_big.jpg" alt=""></div><i class="lid"></i></div>
+      <span class="sticker">카페<br>있어요</span><h2 class="han">T6 커뮤니티센터</h2></a>
+  </div>
+</div></section>
+
+<div class="marquee han" aria-hidden="true"><div>
+  <span>석유 나가고 ✦ 문화 들어왔다 ✦ 공연 ✦ 전시 ✦ 장터 ✦ 야외 영화 ✦ 탱크 구경 ✦</span><span>석유 나가고 ✦ 문화 들어왔다 ✦ 공연 ✦ 전시 ✦ 장터 ✦ 야외 영화 ✦ 탱크 구경 ✦</span>
+</div></div>
+
+<section class="block" id="tanks"><div class="wrap">
+  <div class="head"><h2 class="han">어느 탱크부터 갈까?</h2></div>
+  <div class="pick" role="tablist" aria-label="탱크 고르기"></div>
+  <div class="show" role="tabpanel" id="show" aria-live="polite">
+    <div class="pic"><img alt=""></div>
+    <div class="txt"><h3 class="han"></h3><p></p><a class="pill" href="#tanks">자세히 보기</a></div>
+  </div>
+</div></section>
+
+<section class="block" id="events"><div class="wrap">
+  <div class="head"><h2 class="han">요즘 이런 거 해요</h2><a class="pill" href="#events">행사 모두 보기</a></div>
+  <div class="events">
+    <a class="ev" href="#events" style="background:var(--orange)"><div class="pic"><img src="../../../apps/web/public/images/terrace_5_big.jpg" alt=""></div><div class="in"><span class="tag">진행 중</span><time class="han">11.01 ~ 03.31</time><h3>석유에서 문화로 아카이브전</h3><p>T5 이야기관</p></div></a>
+    <a class="ev" href="#events" style="background:var(--blue)"><div class="pic"><img src="../../../apps/web/public/images/terrace_1_big.jpg" alt=""></div><div class="in"><span class="tag">진행 중</span><time class="han">12.12 ~ 12.27</time><h3>겨울 야외 영화제</h3><p>T0 문화마당</p></div></a>
+    <a class="ev" href="#events" style="background:var(--mint)"><div class="pic"><img src="../../../apps/web/public/images/terrace_2_big.jpg" alt=""></div><div class="in"><span class="tag">예정</span><time class="han">12.20 ~ 12.21</time><h3>T6 업사이클 마켓</h3><p>T6 커뮤니티센터</p></div></a>
+  </div>
+</div></section>
+
+<section class="block" id="visit"><div class="wrap">
+  <div class="head"><h2 class="han">가기 전에 요것만!</h2></div>
+  <div class="visit">
+    <a class="tile" href="#visit"><b class="han">24시간</b><span>야외 공원은 언제나 열려 있어요</span></a>
+    <a class="tile" href="#visit"><b class="han">10~18시</b><span>실내 시설. 12~2월은 17시까지</span></a>
+    <a class="tile" href="#visit"><b class="han">월요일</b><span>실내 시설이 쉬는 날이에요</span></a>
+    <a class="tile" href="#visit"><b class="han">걸어서 7분</b><span>6호선 월드컵경기장역 2번 출구</span></a>
+  </div>
+</div></section>
+
+<section class="block" id="news"><div class="wrap">
+  <div class="head"><h2 class="han">알려 드려요</h2><a class="pill" href="#news">공지 모두 보기</a></div>
+  <ul class="news">
+    <li><a href="#news"><i>새 글</i>12월 휴관일 안내<time>12.14</time></a></li>
+    <li><a href="#news">겨울철 운영시간 변경<time>12.01</time></a></li>
+    <li><a href="#news">T2 공연장 시설 점검 안내<time>11.28</time></a></li>
+  </ul>
+</div></section>
+
+<a class="night" id="night" href="#night"><img src="../../../apps/web/public/images/terrace_4_big.jpg" alt="밤에 불을 밝힌 탱크와 월드컵경기장"><span class="sticker">밤 사진<br>보러 가기</span><h2 class="han"><span class="wrap" style="display:block">밤엔 탱크가<br>반짝반짝</span></h2></a>
+</main>
+
+<footer><div class="wrap">
+  <div><p class="han">문화비축기지</p><small>서울 마포구 증산로 87, 02-376-8410<br>개인 포트폴리오로 만든 비공식 리디자인 사이트이며, 실제 공원 운영과 관계없습니다.</small></div>
+  <ul><li><a href="#">개인정보 처리방침</a></li><li><a href="#">이용약관</a></li><li><a href="#">2021년 버전(v1) 보기</a></li></ul>
+</div></footer>
+
+<script>
+const T=[["문화마당","문화비축기지에서 가장 먼저 만나는 공간으로, 큰 축제와 시장, 공연이 열립니다.","pink"],["파빌리온","휘발유를 보관하던 탱크에 유리로 벽과 지붕을 씌웠습니다.","blue"],["공연장","경유를 보관하던 큰 탱크가 야외무대와 실내공연장이 되었습니다.","orange"],["탱크원형","경유를 비축하던 탱크를 원래 모습 그대로 남겼습니다.","mint"],["복합문화공간","등유를 비축하던 탱크의 원형을 유지했습니다.","yellow"],["이야기관","1층 미디어관과 2층 전시관으로 이루어져 있습니다.","pink"],["커뮤니티센터","T1과 T2를 해체한 철판을 외장재로 써서 새로 지었습니다.","blue"]];
+const src=i=>`../../../apps/web/public/images/info_${i+1}.jpg`,pick=document.querySelector('.pick'),show=document.querySelector('.show');
+T.forEach(([n],i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-controls','show');b.setAttribute('aria-label',`T${i} ${n}`);b.innerHTML=`<img src="${src(i)}" alt=""><b class="han">T${i}</b>`;b.onclick=()=>sel(i);pick.append(b)});
+function sel(i){[...pick.children].forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1});const[n,d,c]=T[i];show.style.setProperty('--c',`var(--${c})`);show.querySelector('img').src=src(i);show.querySelector('h3').textContent=`T${i} ${n}`;show.querySelector('p').textContent=d}
+pick.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const i=([...pick.children].indexOf(document.activeElement)+d+7)%7;sel(i);pick.children[i].focus()};
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>sel(+a.dataset.go)));
+sel(2);
+</script>
+</body>
+</html>

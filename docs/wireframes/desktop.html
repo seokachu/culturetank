@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>문화비축기지 v2 데스크톱 와이어프레임</title><style>
+body{margin:0;font-family:var(--font-sans,-apple-system,"Apple SD Gothic Neo",sans-serif);background:var(--background,#fff);color:var(--foreground,#171717)}
+.intro{font-size:13px;color:var(--muted-foreground,#666);margin:0 0 12px;line-height:1.6}
+.scr{margin:0 0 28px}.scr h3{font-size:14px;margin:0 0 6px}.scr h3 small{font-weight:400;color:var(--muted-foreground,#666)}
+.win{border:2px solid #444;border-radius:12px;background:#fff;color:#333;font-size:11px;overflow:hidden;position:relative;min-width:640px}
+.wrap{overflow-x:auto}
+.bar{height:22px;background:#eee;border-bottom:1px solid #ccc;display:flex;align-items:center;gap:5px;padding:0 10px}.bar i{width:8px;height:8px;border-radius:50%;background:#bbb}.bar span{margin-left:10px;background:#fff;border-radius:4px;padding:1px 10px;font-size:9px;color:#888;flex:1;max-width:300px}
+.hd{display:flex;align-items:center;gap:22px;padding:10px 28px;border-bottom:1px solid #ddd;position:relative}
+.logo{width:96px;height:16px;background:#bbb;border-radius:3px}
+.sp{flex:1}.ic{width:16px;height:16px;border:1.5px solid #777;border-radius:4px;flex:none;display:inline-block}.ic.r{border-radius:50%}
+.menu{display:flex;gap:26px;font-weight:700;font-size:12px}.menu .on{text-decoration:underline;text-underline-offset:4px}
+.mega{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:2px solid #444;border-top:1px solid #ddd;display:flex;gap:0;padding:12px 28px 14px 150px;z-index:2;box-shadow:0 8px 16px rgba(0,0,0,.08)}
+.mega div{width:100px;line-height:1.9;color:#555}.mega div b{color:#333}
+.bd{padding:16px 28px 22px}
+.img{background:repeating-linear-gradient(45deg,#eee 0 6px,#e2e2e2 6px 12px);border:1px solid #ccc;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#888;position:relative}
+.ln{height:7px;background:#d5d5d5;border-radius:3px;margin:5px 0}.ln.s{width:45%}.ln.m{width:70%}.ln.dk{background:#999;height:9px}
+.t{font-weight:700;font-size:15px;margin:4px 0}.st{font-weight:700;font-size:13px;margin:16px 0 8px;display:flex;justify-content:space-between;align-items:center}.st span{font-weight:400;color:#888;font-size:10px}
+.row{display:flex;gap:8px;align-items:center}.col{display:flex;flex-direction:column;gap:8px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.chip{border:1px solid #999;border-radius:999px;padding:2px 9px;font-size:10px;white-space:nowrap;display:inline-block}.chip.on{background:#555;color:#fff;border-color:#555}
+.btn{border:1.5px solid #555;border-radius:12px;padding:7px 14px;text-align:center;font-weight:700;display:inline-block}.btn.f{background:#555;color:#fff}.btn.s{padding:3px 8px;border-radius:8px;font-weight:400}
+.card{border:1px solid #ccc;border-radius:16px;padding:10px}
+table{width:100%;border-collapse:collapse}th{background:#f1f1f1;font-weight:700;text-align:left;padding:7px 8px;border-top:2px solid #555}td{padding:7px 8px;border-bottom:1px solid #e3e3e3}
+.inp{border:1px solid #999;border-radius:8px;height:26px;display:flex;align-items:center;padding:0 8px;color:#999;margin:3px 0 10px}.inp.ta{height:110px;align-items:flex-start;padding-top:6px}
+.lbl{font-size:10px;font-weight:700}
+.ft{background:#f3f3f3;border-top:1px solid #ddd;padding:12px 28px;display:flex;gap:16px;color:#777;font-size:10px}
+.n{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:#E0245E;color:#fff;font-size:9px;font-weight:700;font-style:normal;flex:none;vertical-align:middle}
+.img .n{position:absolute;top:6px;left:6px}
+.v1{position:absolute;left:10px;bottom:10px;background:#333;color:#fff;border-radius:999px;padding:3px 9px;font-size:9px}
+.side{width:150px;background:#f4f4f4;border-right:1px solid #ddd;padding:14px 10px;flex:none}.side div{padding:6px 8px;border-radius:8px;margin-bottom:2px}.side .on{background:#555;color:#fff;font-weight:700}
+.stat{border:1px solid #ccc;border-radius:12px;padding:10px}.stat b{font-size:20px;display:block}
+.notes{margin:8px 0 0;padding:0;list-style:none;font-size:12px;line-height:1.55;columns:2;column-gap:24px}
+.notes li{display:flex;gap:6px;margin-bottom:3px;break-inside:avoid}.notes code{font-size:11px;color:var(--muted-foreground,#666)}
+.modal{position:absolute;inset:22px 0 0 0;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}.modal .card{background:#fff;width:280px;padding:16px}
+</style></head><body>
+<p class="intro">데스크톱(1024px 이상, 콘텐츠 최대 폭 1200px) 로우파이 와이어프레임 4화면. 빨간 번호 = 화면 아래 설명, 기능 ID는 <code>docs/05-feature-spec.md</code>.</p>
+
+<div class="scr"><h3>메인 (서브메뉴 열린 상태) <small>SCR-001</small></h3><div class="wrap"><div class="win">
+<div class="bar"><i></i><i></i><i></i><span>culturetank.app/</span></div>
+<div class="hd"><div class="logo"></div><div class="menu"><span class="on">공원소개</span><span>공원소식</span><span>알림마당</span><span>자료실</span></div><i class="n">1</i><div class="sp"></div><div class="ic r"></div><span>검색</span><div class="ic r"></div><span>테마</span><span class="btn s">로그인</span><i class="n">2</i>
+<div class="mega"><div><b>공원소개</b><br>문화비축기지란<br>공원안내<br>오시는길</div><div><b>공원소식</b><br>이용안내<br>행사소식</div><div><b>알림마당</b><br>공지사항<br>자주하는 질문<br>문의하기</div><div><b>자료실</b><br>리플렛<br>공원전경</div></div></div>
+<div class="bd" style="padding-top:64px">
+<div class="img" style="height:200px;border-radius:24px 0 24px 24px">메인 비주얼 (큰 제목 Jua)<i class="n">3</i><div style="position:absolute;right:12px;bottom:10px" class="row"><span class="chip" style="background:#fff">‹</span><span class="chip" style="background:#fff">1 / 4</span><span class="chip" style="background:#fff">❚❚</span><span class="chip" style="background:#fff">›</span></div></div>
+<div class="g4" style="margin-top:14px"><div class="card row"><div class="ic r"></div>운영시간</div><div class="card row"><div class="ic r"></div>오시는길</div><div class="card row"><div class="ic r"></div>공원안내</div><div class="card row"><div class="ic r"></div>문의하기 <i class="n">4</i></div></div>
+<div class="row" style="align-items:flex-start;gap:20px">
+<div style="flex:2"><div class="st">지금 열리는 행사 <i class="n">5</i><span>전체보기 ›</span></div><div class="g3"><div class="card"><div class="img" style="height:80px"></div><div class="ln dk"></div><div class="ln s"></div></div><div class="card"><div class="img" style="height:80px"></div><div class="ln dk"></div><div class="ln s"></div></div><div class="card"><div class="img" style="height:80px"></div><div class="ln dk"></div><div class="ln s"></div></div></div></div>
+<div style="flex:1"><div class="st">공지사항<span>더보기 ›</span></div><div class="card"><div class="row"><span class="chip on">고정</span><div class="ln" style="flex:1"></div></div><div class="ln m"></div><div class="ln"></div><div class="ln m"></div><div class="ln s"></div></div></div></div>
+</div>
+<div class="ft"><span>운영 정보</span><span>개인정보 처리방침</span><span>이용약관</span><span>개인 포트폴리오, 비공식 사이트 <i class="n">6</i></span></div>
+<span class="v1">v1 보기 <i class="n">7</i></span>
+</div></div>
+<ol class="notes"><li><i class="n">1</i><span><b>대메뉴</b>에 마우스·포커스 → 전체 서브메뉴 펼침, Esc로 닫기 <code>FN-001</code></span></li><li><i class="n">2</i><span>검색, 테마(라이트/다크/시스템), 로그인 ↔ 마이·관리자 <code>FN-002</code>, <code>FN-104</code></span></li><li><i class="n">3</i><span>비주얼 슬라이드, 한쪽 모서리만 각진 v1 모양 유지(<code>--radius-leaf</code>) <code>FN-010</code></span></li><li><i class="n">4</i><span>퀵링크 4개</span></li><li><i class="n">5</i><span>행사 3개 + 공지 5개를 2:1로 나란히 <code>FN-011</code></span></li><li><i class="n">6</i><span>푸터에 비공식 안내</span></li><li><i class="n">7</i><span>v1 비교 버튼 <code>FN-003</code></span></li></ol></div>
+
+<div class="scr"><h3>행사소식 목록 <small>SCR-021</small></h3><div class="wrap"><div class="win">
+<div class="bar"><i></i><i></i><i></i><span>culturetank.app/event?status=ongoing</span></div>
+<div class="hd"><div class="logo"></div><div class="menu"><span>공원소개</span><span class="on">공원소식</span><span>알림마당</span><span>자료실</span></div><div class="sp"></div><div class="ic r"></div><span class="btn s">로그인</span></div>
+<div class="bd">
+<div style="color:#888;font-size:10px">홈 › 공원소식 › 행사소식 <i class="n">1</i></div><div class="t" style="font-size:20px">행사소식</div>
+<div class="row" style="margin:8px 0 14px"><span class="chip on">진행 중</span><span class="chip">예정</span><span class="chip">종료</span><span class="chip">전체</span><i class="n">2</i><div class="sp"></div><span style="color:#888">12건</span></div>
+<div class="g3">
+<div class="card"><div class="img" style="height:110px"><span class="chip" style="position:absolute;top:8px;left:8px;background:#fff">진행 중</span><span class="ic r" style="position:absolute;top:8px;right:8px;background:#fff"></span></div><div class="ln dk"></div><div class="ln s"></div><div class="ln s"></div></div>
+<div class="card"><div class="img" style="height:110px"><span class="chip" style="position:absolute;top:8px;left:8px;background:#fff">진행 중</span><span class="ic r" style="position:absolute;top:8px;right:8px;background:#fff"></span><i class="n" style="left:auto;right:30px">3</i></div><div class="ln dk"></div><div class="ln s"></div><div class="ln s"></div></div>
+<div class="card"><div class="img" style="height:110px"><span class="chip" style="position:absolute;top:8px;left:8px;background:#fff">진행 중</span><span class="ic r" style="position:absolute;top:8px;right:8px;background:#fff"></span></div><div class="ln dk"></div><div class="ln s"></div><div class="ln s"></div></div>
+</div>
+<div class="row" style="justify-content:center;margin-top:16px;gap:12px">‹ <b>1</b> 2 ›</div>
+</div></div></div>
+<ol class="notes"><li><i class="n">1</i><span>현재 위치(브레드크럼)</span></li><li><i class="n">2</i><span>상태 필터, 주소에 유지 <code>FN-040</code></span></li><li><i class="n">3</i><span>카드 3열 × 3줄, 이미지 위 상태 태그와 관심 하트 <code>FN-042</code></span></li></ol></div>
+
+<div class="scr"><h3>행사 상세 <small>SCR-022</small></h3><div class="wrap"><div class="win">
+<div class="bar"><i></i><i></i><i></i><span>culturetank.app/event/7</span></div>
+<div class="hd"><div class="logo"></div><div class="menu"><span>공원소개</span><span class="on">공원소식</span><span>알림마당</span><span>자료실</span></div><div class="sp"></div><div class="ic r"></div><span class="btn s">마이</span></div>
+<div class="bd"><div class="row" style="align-items:flex-start;gap:24px">
+<div class="img" style="flex:1;height:240px">대표 이미지</div>
+<div style="flex:1"><span class="chip">예정</span><div class="t" style="font-size:20px">겨울 야외 영화제</div>
+<table><tr><td style="width:60px"><b>기간</b></td><td><div class="ln"></div></td></tr><tr><td><b>시간</b></td><td><div class="ln m"></div></td></tr><tr><td><b>장소</b></td><td class="row"><div class="ln s" style="flex:1"></div><u>오시는길 ›</u> <i class="n">1</i></td></tr><tr><td><b>요금</b></td><td><div class="ln s"></div></td></tr><tr><td><b>문의</b></td><td><div class="ln s"></div></td></tr></table>
+<div class="row" style="margin-top:12px"><span class="btn f" style="flex:1">♡ 관심 행사로 저장 <i class="n">2</i></span><span class="btn">공유</span></div></div></div>
+<div class="st" style="margin-top:20px">행사 소개</div><div class="ln"></div><div class="ln"></div><div class="ln m"></div><div class="ln"></div>
+<div class="row" style="margin-top:16px;border-top:1px solid #ddd;padding-top:10px"><span>‹ 이전 행사</span><div class="sp"></div><span class="btn s">목록</span><div class="sp"></div><span>다음 행사 ›</span> <i class="n">3</i></div>
+</div></div></div>
+<ol class="notes"><li><i class="n">1</i><span>요약 정보 표, 장소에서 오시는길로 이동 <code>FN-041</code></span></li><li><i class="n">2</i><span>관심 저장 + 공유(주소 복사) <code>FN-042</code></span></li><li><i class="n">3</i><span>목록으로 돌아갈 때 필터·페이지 유지</span></li></ol></div>
+
+<div class="scr"><h3>공지사항 목록 <small>SCR-030</small></h3><div class="wrap"><div class="win">
+<div class="bar"><i></i><i></i><i></i><span>culturetank.app/notice?page=1</span></div>
+<div class="hd"><div class="logo"></div><div class="menu"><span>공원소개</span><span>공원소식</span><span class="on">알림마당</span><span>자료실</span></div><div class="sp"></div><div class="ic r"></div><span class="btn s">로그인</span></div>
+<div class="bd">
+<div class="row"><div class="t" style="font-size:20px">공지사항</div><div class="sp"></div><div class="inp" style="width:220px;margin:0;border-radius:999px">⌕ 제목·내용 검색</div><span class="btn s">검색</span><i class="n">1</i></div>
+<div style="color:#888;margin:6px 0">전체 42건</div>
+<table><tr><th style="width:50px">번호</th><th>제목</th><th style="width:80px">작성일</th><th style="width:50px">조회</th></tr>
+<tr><td><span class="chip on">고정</span></td><td><div class="ln dk m"></div></td><td>2026.12.14</td><td>128</td></tr>
+<tr><td><span class="chip on">고정</span></td><td><div class="ln dk s"></div></td><td>2026.12.01</td><td>342</td></tr>
+<tr><td>40</td><td class="row"><div class="ln m" style="flex:0 0 50%"></div><span class="chip">N</span> <i class="n">2</i></td><td>2026.12.13</td><td>21</td></tr>
+<tr><td>39</td><td><div class="ln s"></div></td><td>2026.12.10</td><td>57</td></tr>
+<tr><td>38</td><td><div class="ln m"></div></td><td>2026.12.05</td><td>88</td></tr></table>
+<div class="row" style="justify-content:center;margin-top:14px;gap:12px">« ‹ <b>1</b> 2 3 4 5 › » <i class="n">3</i></div>
+</div></div></div>
+<ol class="notes"><li><i class="n">1</i><span>검색 2자 이상 <code>FN-030</code></span></li><li><i class="n">2</i><span>고정 공지 최대 3개 먼저, 새 글 N 표시. <code>th scope</code>로 표 머리 연결</span></li><li><i class="n">3</i><span>페이지 번호, 주소에 유지</span></li></ol></div>
+</body></html>

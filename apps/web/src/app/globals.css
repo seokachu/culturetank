@@ -1,0 +1,206 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* 다크 모드는 쓰지 않는다 (ADR-0013). shadcn이 새로 넣는 dark: 클래스가 OS 설정에 반응하지 않게 막는다 */
+@custom-variant dark (&:is([data-theme="dark"] *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-pretendard), system-ui, sans-serif;
+  --font-heading: var(--font-black-han), var(--font-pretendard), sans-serif;
+  /* 프로젝트 전용 토큰 (docs/04-design-system.md) */
+  --color-brand: var(--brand);
+  --color-brand-subtle: var(--brand-subtle);
+  --color-pop-yellow: var(--pop-yellow);
+  --color-pop-pink: var(--pop-pink);
+  --color-pop-blue: var(--pop-blue);
+  --color-pop-mint: var(--pop-mint);
+  --color-pop-orange: var(--pop-orange);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-success: var(--success);
+  --color-bus-blue: var(--bus-blue);
+  --color-bus-green: var(--bus-green);
+  --color-bus-red: var(--bus-red);
+  --color-metro-6: var(--metro-6);
+  /* 테두리 굵기: 기본 3px, 관리자 2px */
+  --default-border-width: var(--bw);
+  --shadow-pop: 5px 5px 0 var(--border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  /* sm 8 · md 16 · lg 24 (docs/04 3-4) — shadcn 내부 단계는 그 사이 값 */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-3xl: 28px;
+  --radius-4xl: 32px;
+}
+
+/* docs/04-design-system.md 3-1 */
+:root {
+  color-scheme: only light;
+  --pop-yellow: #ffd83d;
+  --pop-pink: #ff6f9c;
+  --pop-blue: #5b8cff;
+  --pop-mint: #2fc9ae;
+  --pop-orange: #ff8a3d;
+  --bw: 3px;
+  --radius: 16px;
+  --brand: #ac0b3d;
+  --brand-subtle: #ffe3ec;
+  --bg-subtle: #ffefb8;
+  --success: #2e7d32;
+  --bus-blue: #344cff;
+  --bus-green: #1a7f37;
+  --bus-red: #c62828;
+  --metro-6: #cd7c2f;
+  --background: #fffaf0;
+  --foreground: #111111;
+  --card: #ffffff;
+  --card-foreground: #111111;
+  --popover: #ffffff;
+  --popover-foreground: #111111;
+  --primary: #ffd83d;
+  --primary-foreground: #111111;
+  --secondary: #ffe3ec;
+  --secondary-foreground: #111111;
+  --muted: #fff1c9;
+  --muted-foreground: #5c564c;
+  --accent: #ffd83d;
+  --accent-foreground: #111111;
+  --destructive: #c62828;
+  --border: #111111;
+  --input: #111111;
+  --ring: #111111;
+  --chart-1: #ac0b3d;
+  --chart-2: #344cff;
+  --chart-3: #1a7f37;
+  --chart-4: #c62828;
+  --chart-5: #5c564c;
+  --sidebar: #fff1c9;
+  --sidebar-foreground: #111111;
+  --sidebar-primary: #ffd83d;
+  --sidebar-primary-foreground: #111111;
+  --sidebar-accent: #ffe3ec;
+  --sidebar-accent-foreground: #111111;
+  --sidebar-border: #111111;
+  --sidebar-ring: #111111;
+}
+
+/* 원색 면: 보조 글자·강조색을 원색 위에서 읽히는 값으로 바꾼다 */
+.surface {
+  --foreground: #111111;
+  --card: #ffffff;
+  --card-foreground: #111111;
+  --border: #111111;
+  --input: #111111;
+  --brand-subtle: #ffe3ec;
+  --background: #ffffff;
+  --muted-foreground: #2b2b2b;
+  --brand: #8a0931;
+  --muted: #ffffff;
+  color: #111111;
+}
+
+/* 포커스 표시 (docs/04 3-1). 버튼·링크는 키보드로 옮길 때만 나오고, 노랑이 바탕과 구분되도록 얇은 검정 선을 두른다 */
+@utility focus-pop {
+  outline: 1px solid #111;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--pop-yellow);
+}
+/* 모서리를 자르는 목록 안의 줄: 바깥 띠가 잘리므로 안쪽에 그린다 */
+@utility focus-inset {
+  outline: 1px solid #111;
+  outline-offset: -4px;
+  box-shadow: inset 0 0 0 3px var(--pop-yellow);
+}
+/* 입력칸은 누를 때마다 나오므로 은은하게: 원래 있는 검정 테두리 바깥에 옅은 노란 띠만 */
+@utility focus-field {
+  outline: none;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--pop-yellow) 65%, transparent);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  /* tabindex="-1" 은 모달·메뉴처럼 코드가 초점을 옮기는 자리라 뺀다 */
+  :focus-visible:not([tabindex="-1"]) {
+    @apply focus-pop;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    @apply font-sans;
+    word-break: keep-all;
+  }
+  /* docs/04 3-3: h1·h2는 Black Han Sans, h3은 Pretendard 굵게 */
+  h1, h2 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  h3 {
+    font-weight: 800;
+  }
+}
+
+@layer components {
+  /* 버튼 모양 링크 */
+  .btn {
+    @apply inline-flex h-12 w-fit shrink-0 items-center justify-center gap-2 rounded-full border border-[#111] bg-pop-yellow px-6 font-extrabold text-[#111] transition hover:-translate-0.5 hover:shadow-[4px_4px_0_#111];
+  }
+  .btn-white {
+    @apply bg-white;
+  }
+  /* 테두리 + 블록 그림자 상자 */
+  .box {
+    @apply rounded-2xl border bg-card text-card-foreground shadow-pop;
+  }
+  .box-link {
+    @apply transition hover:-translate-0.5 hover:bg-accent hover:text-accent-foreground hover:shadow-[8px_8px_0_var(--border)];
+  }
+  .chip {
+    @apply inline-flex h-11 shrink-0 cursor-pointer items-center rounded-full border bg-card px-5 font-bold transition hover:bg-accent hover:text-accent-foreground;
+  }
+  .chip-on {
+    @apply bg-primary text-primary-foreground;
+  }
+  .title-lg {
+    @apply text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.12];
+  }
+}

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>문화비축기지 v2 모바일 와이어프레임</title>
+<style>
+body{margin:0;font-family:var(--font-sans,-apple-system,"Apple SD Gothic Neo",sans-serif);background:var(--background,#fff);color:var(--foreground,#171717)}
+.intro{font-size:13px;color:var(--muted-foreground,#666);margin:0 0 12px;line-height:1.6}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.scr h3{font-size:14px;margin:0 0 6px}.scr h3 small{font-weight:400;color:var(--muted-foreground,#666)}
+/* phone (fixed wireframe palette) */
+.ph{width:280px;border:2px solid #444;border-radius:28px;padding:10px 0 0;background:#fff;color:#333;font-size:11px;overflow:hidden;position:relative}
+.sb{height:14px;margin:0 16px 4px;display:flex;justify-content:space-between;font-size:9px;color:#777}
+.hd{display:flex;align-items:center;gap:6px;padding:6px 12px;border-bottom:1px solid #ddd}
+.logo{width:70px;height:14px;background:#bbb;border-radius:3px}
+.sp{flex:1}.ic{width:16px;height:16px;border:1.5px solid #777;border-radius:4px;flex:none}.ic.r{border-radius:50%}
+.bd{padding:10px 12px;min-height:420px}
+.img{background:repeating-linear-gradient(45deg,#eee 0 6px,#e2e2e2 6px 12px);border:1px solid #ccc;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#888;position:relative}
+.ln{height:7px;background:#d5d5d5;border-radius:3px;margin:5px 0}.ln.s{width:55%}.ln.m{width:75%}.ln.dk{background:#999;height:9px}
+.t{font-weight:700;font-size:13px;margin:4px 0}.st{font-weight:700;font-size:12px;margin:12px 0 6px;display:flex;justify-content:space-between}
+.st span{font-weight:400;color:#888;font-size:10px}
+.row{display:flex;gap:6px;align-items:center}.col{display:flex;flex-direction:column;gap:6px}
+.chip{border:1px solid #999;border-radius:999px;padding:2px 8px;font-size:10px;white-space:nowrap}.chip.on{background:#555;color:#fff;border-color:#555}
+.btn{border:1.5px solid #555;border-radius:12px;padding:8px;text-align:center;font-weight:700}.btn.f{background:#555;color:#fff}
+.card{border:1px solid #ccc;border-radius:12px;padding:8px}
+.li{border-bottom:1px solid #e3e3e3;padding:7px 0}
+.inp{border:1px solid #999;border-radius:8px;height:26px;margin:3px 0 8px;display:flex;align-items:center;padding:0 8px;color:#999}
+.inp.ta{height:70px;align-items:flex-start;padding-top:6px}
+.lbl{font-size:10px;font-weight:700}
+.tab{display:flex;border-top:1px solid #ccc;background:#fafafa}.tab div{flex:1;text-align:center;padding:6px 0 10px;font-size:9px;color:#888}
+.tab div i{display:block;width:16px;height:16px;border:1.5px solid #999;border-radius:5px;margin:0 auto 2px}
+.tab div.on{color:#333;font-weight:700}.tab div.on i{background:#777;border-color:#777}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #444;border-radius:18px 18px 0 0;padding:10px 12px 14px;box-shadow:0 -6px 20px rgba(0,0,0,.15)}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.grab{width:36px;height:4px;background:#bbb;border-radius:2px;margin:0 auto 8px}
+.n{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:#E0245E;color:#fff;font-size:9px;font-weight:700;font-style:normal;flex:none;vertical-align:middle}
+.img .n,.pos{position:absolute;top:4px;left:4px}
+.acc{border:1px solid #ccc;border-radius:10px;padding:7px 8px;margin-bottom:5px;display:flex;justify-content:space-between}
+.acc.open{display:block}.acc.open .ln{margin-top:6px}
+.tog{width:28px;height:16px;border-radius:999px;background:#777;position:relative;flex:none}.tog:after{content:"";position:absolute;right:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff}
+.tog.off{background:#ccc}.tog.off:after{left:2px;right:auto}
+.notes{margin:8px 0 0;padding:0;list-style:none;font-size:12px;line-height:1.55;max-width:300px}
+.notes li{display:flex;gap:6px;margin-bottom:3px}.notes b{font-weight:600}
+.notes code{font-size:11px;color:var(--muted-foreground,#666)}
+</style></head><body>
+<p class="intro">모바일(iOS 앱 기준, 하단 탭 바 포함) 로우파이 와이어프레임 10화면. 웹 모바일은 하단 탭 바 대신 헤더 햄버거 메뉴. 빨간 번호 = 화면 아래 설명, 기능 ID는 <code>docs/05-feature-spec.md</code>.</p>
+<div class="board">
+
+<!-- 1 메인 -->
+<div class="scr"><h3>메인 <small>SCR-001</small></h3>
+<div class="ph"><div class="sb"><span>9:41</span><span>●●●</span></div>
+<div class="hd"><div class="logo"></div><div class="sp"></div><i class="n">1</i><div class="ic r"></div></div>
+<div class="bd">
+<div class="img" style="height:150px">메인 비주얼<i class="n">2</i><div style="position:absolute;bottom:6px;right:8px" class="row"><span class="chip" style="background:#fff">1 / 4</span><span class="chip" style="background:#fff">❚❚</span></div></div>
+<div class="row" style="margin-top:10px;justify-content:space-between"><i class="n">3</i>
+<div class="col" style="align-items:center"><div class="ic r" style="width:30px;height:30px"></div>운영시간</div>
+<div class="col" style="align-items:center"><div class="ic r" style="width:30px;height:30px"></div>오시는길</div>
+<div class="col" style="align-items:center"><div class="ic r" style="width:30px;height:30px"></div>공원안내</div>
+<div class="col" style="align-items:center"><div class="ic r" style="width:30px;height:30px"></div>문의하기</div></div>
+<div class="st"><span style="color:#333;font-size:12px;font-weight:700">지금 열리는 행사 <i class="n">4</i></span><span>전체보기 ›</span></div>
+<div class="row" style="overflow:hidden"><div class="card" style="min-width:120px"><div class="img" style="height:60px"></div><div class="ln dk"></div><div class="ln s"></div></div><div class="card" style="min-width:120px"><div class="img" style="height:60px"></div><div class="ln dk"></div><div class="ln s"></div></div></div>
+<div class="st"><span style="color:#333;font-size:12px;font-weight:700">공지사항 <i class="n">5</i></span><span>더보기 ›</span></div>
+<div class="li row"><span class="chip">고정</span><div class="ln m" style="flex:1"></div></div><div class="li"><div class="ln m"></div></div><div class="li"><div class="ln"></div></div>
+</div>
+<div class="tab"><div class="on"><i></i>홈</div><div><i></i>행사</div><div><i></i>오시는길</div><div><i></i>마이</div></div></div>
+<ol class="notes"><li><i class="n">1</i><span><b>검색</b> → 통합 검색 <code>FN-002</code></span></li><li><i class="n">2</i><span><b>비주얼 슬라이드</b>: 위치 표시, 정지·재생 버튼, 스와이프 <code>FN-010</code></span></li><li><i class="n">3</i><span><b>퀵링크</b> 4개 (방문 전 많이 찾는 정보)</span></li><li><i class="n">4</i><span><b>진행 중·예정 행사</b> 3개, 가로 스크롤 <code>FN-011</code></span></li><li><i class="n">5</i><span><b>공지</b> 고정 우선 5개 <code>FN-011</code></span></li></ol></div>
+
+<!-- 2 행사 목록 -->
+<div class="scr"><h3>행사소식 목록 <small>SCR-021</small></h3>
+<div class="ph"><div class="sb"><span>9:41</span><span>●●●</span></div>
+<div class="hd"><div class="t" style="margin:0">행사소식</div><div class="sp"></div><div class="ic r"></div></div>
+<div class="bd">
+<div class="row"><i class="n">1</i><span class="chip on">진행 중</span><span class="chip">예정</span><span class="chip">종료</span><span class="chip">전체</span></div>
+<div class="col" style="margin-top:10px">
+<div class="card row" style="align-items:flex-start"><div class="img" style="width:80px;height:80px;flex:none"></div><div style="flex:1"><span class="chip">진행 중</span> <i class="n">2</i><div class="ln dk" style="margin-top:6px"></div><div class="ln s"></div><div class="ln s"></div></div><div class="ic" style="border-radius:50%"></div><i class="n">3</i></div>
+<div class="card row" style="align-items:flex-start"><div class="img" style="width:80px;height:80px;flex:none"></div><div style="flex:1"><span class="chip">진행 중</span><div class="ln dk" style="margin-top:6px"></div><div class="ln s"></div><div class="ln s"></div></div><div class="ic" style="border-radius:50%"></div></div>
+<div class="card row" style="align-items:flex-start"><div class="img" style="width:80px;height:80px;flex:none"></div><div style="flex:1"><span class="chip">진행 중</span><div class="ln dk" style="margin-top:6px"></div><div class="ln s"></div><div class="ln s"></div></div><div class="ic" style="border-radius:50%"></div></div>
+</div>
+<div class="row" style="justify-content:center;margin-top:12px;gap:10px"><i class="n">4</i>‹ <b>1</b> 2 3 ›</div>
+</div>
+<div class="tab"><div><i></i>홈</div><div class="on"><i></i>행사</div><div><i></i>오시는길</div><div><i></i>마이</div></div></div>
+<ol class="notes"><li><i class="n">1</i><span><b>상태 필터 탭</b>, 기본 "진행 중", 주소에 유지 <code>FN-040</code></span></li><li><i class="n">2</i><span>카드: 이미지, 상태 태그(색+글자), 제목, 기간, 장소</span></li><li><i class="n">3</i><span><b>관심 하트</b>, 비회원은 로그인 안내 <code>FN-042</code></span></li><li><i class="n">4</i><span>페이지 번호 (9개씩)</span></li></ol></div>
+
+<!-- 3 행사 상세 -->
+<div class="scr"><h3>행사 상세 <small>SCR-022</small></h3>
+<div class="ph"><div class="sb"><span>9:41</span><span>●●●</span></div>
+<div class="hd"><span>‹</span><div class="sp"></div><div class="ic"></div></div>
+<div class="bd" style="padding-top:0;padding-left:0;padding-right:0">
+<div class="img" style="height:160px;border-radius:0;border-left:0;border-right:0">대표 이미지</div>
+<div style="padding:10px 12px"><span class="chip">예정</span><div class="t">겨울 야외 영화제</div>
+<div class="card col" style="gap:3px"><i class="n">1</i><div class="row"><b style="width:36px">기간</b><div class="ln" style="flex:1"></div></div><div class="row"><b style="width:36px">시간</b><div class="ln" style="flex:1"></div></div><div class="row"><b style="width:36px">장소</b><div class="ln s"></div><span style="margin-left:auto;text-decoration:underline">길찾기 <i class="n">2</i></span></div><div class="row"><b style="width:36px">요금</b><div class="ln s"></div></div></div>
+<div class="ln" style="margin-top:10px"></div><div class="ln"></div><div class="ln m"></div><div class="ln"></div><div class="ln s"></div>
+</div></div>
+<div class="row" style="padding:8px 12px 14px;border-top:1px solid #ddd"><div class="btn" style="width:40px">♡</div><div class="btn f" style="flex:1">관심 행사로 저장 <i class="n">3</i></div></div></div>
+<ol class="notes"><li><i class="n">1</i><span>기간·시간·장소·대상·요금·문의처 요약 <code>FN-041</code></span></li><li><i class="n">2</i><span>장소 옆 <b>길찾기</b> → 지도 앱 선택 시트 <code>FN-022</code></span></li><li><i class="n">3</i><span>하단 고정 <b>관심 저장</b> 버튼, 시작 전날 푸시 안내 <code>FN-042</code>, <code>FN-082</code></span></li><li><span>탭 바는 상세 화면에서 숨김</span></li></ol></div>
+
+<!-- 4 공지 -->
+<div class="scr"><h3>공지사항 목록 <small>SCR-030</small></h3>
+<div class="ph"><div class="sb"><span>9:41</span><span>●●●</span></div>
+<div class="hd"><span>‹</span><div class="t" style="margin:0 0 0 4px">공지사항</div><div class="sp"></div></div>
+<div class="bd">
+<div class="inp" style="border-radius:999px">⌕ 공지 검색 <i class="n pos" style="position:static;margin-left:auto">1</i></div>
+<div style="font-size:10px;color:#888">전체 42건</div>
+<div class="li row"><span class="chip on">고정</span><div style="flex:1"><div class="ln dk m"></div><div class="ln s" style="width:30%"></div></div><i class="n">2</i></div>
+<div class="li row"><span class="chip on">고정</span><div style="flex:1"><div class="ln dk"></div><div class="ln s" style="width:30%"></div></div></div>
+<div class="li"><div class="row"><div class="ln dk m"></div><span class="chip">N</span><i class="n">3</i></div><div class="ln s" style="width:30%"></div></div>
+<div class="li"><div class="ln dk"></div><div class="ln s" style="width:30%"></div></div>
+<div class="li"><div class="ln dk m"></div><div class="ln s" style="width:30%"></div></div>
+<div class="li"><div class="ln dk"></div><div class="ln s" style="width:30%"></div></div>
+<div class="row" style="justify-content:center;margin-top:12px;gap:10px">‹ <b>1</b> 2 3 4 5 ›</div>
+</div>
+<div class="tab"><div class="on"><i></i>홈</div><div><i></i>행사</div><div><i></i>오시는길</div><div><i></i>마이</div></div></div>
+<ol class="notes"><li><i class="n">1</i><span><b>검색</b> 2자 이상, 검색어·페이지 주소 유지 <code>FN-030</code></span></li><li><i class="n">2</i><span><b>고정 공지</b> 최대 3개 먼저</span></li><li><i class="n">3</i><span>3일 이내 <b>새 글</b> 표시. 모바일은 표 대신 목록형</span></li></ol></div>
+
+<!-- 5 FAQ -->
+<div class="scr"><h3>자주하는 질문 <small>SCR-032</small></h3>
+<div class="ph"><div class="sb"><span>9:41</span><span>●●●</span></div>
+<div class="hd"><span>‹</span><div class="t" style="margin:0 0 0 4px">자주하는 질문</div><div class="sp"></div></div>
+<div class="bd">
+<div class="inp" style="border-radius:999px">⌕ 궁금한 내용을 검색하세요</div>
+<div class="row" style="margin-bottom:10px"><i class="n">1</i><span class="chip on">전체</span><span class="chip">이용</span><span class="chip">대관</span><span class="chip">시설</span><span class="chip">기타</span></div>
+<div class="acc open"><div class="row"><b>Q</b><div class="ln dk" style="flex:1"></div><span>⌃</span><i class="n">2</i></div><div class="ln"></div><div class="ln m"></div><div class="ln s"></div></div>
+<div class="acc"><b>Q</b><div class="ln dk" style="flex:1;margin:3px 6px"></div><span>⌄</span></div>
+<div class="acc"><b>Q</b><div class="ln dk" style="flex:1;margin:3px 6px"></div><span>⌄</span></div>
+<div class="acc"><b>Q</b><div class="ln dk" style="flex:1;margin:3px 6px"></div><span>⌄</span></div>
+<div class="card" style="margin-top:10px;text-align:center"><div style="margin-bottom:6px">찾는 답이 없나요?</div><div class="btn">1:1 문의하기 <i class="n">3</i></div></div>
+</div>
+<div class="tab"><div class="on"><i></i>홈</div><div><i></i>행사</div><div><i></i>오시는길</div><div><i></i>마이</div></div></div>
+<ol class="notes"><li><i class="n">1</i><span><b>분류 탭</b> + 검색 <code>FN-050</code></span></li><li><i class="n">2</i><span><b>아코디언</b>, 여러 개 동시에 열림, <code>#faq-12</code>로 바로 열기</span></li><li><i class="n">3</i><span>문의하기로 연결 (결과 0건일 때 강조)</span></li></ol></div>
+
+<!-- 6 오시는길 + 시트 -->
+<div class="scr"><h3>오시는길 + 길찾기 시트 <small>SCR-012</small></h3>
+<div class="ph"><div class="sb"><span>9:41</span><span>●●●</span></div>
+<div class="hd"><div class="t" style="margin:0">오시는길</div><div class="sp"></div></div>
+<div class="bd">
+<div class="img" style="height:140px">카카오맵<i class="n">1</i></div>
+<div class="row" style="margin:8px 0"><div class="ln m" style="flex:1"></div><span class="chip">주소 복사</span></div>
+<div class="btn f">길찾기 <i class="n">2</i></div>
+<div class="row" style="margin:10px 0 6px"><i class="n">3</i><span class="chip on">지하철</span><span class="chip">버스</span><span class="chip">자가용</span></div>
+<div class="ln"></div><div class="ln m"></div><div class="ln s"></div>
+</div>
+<div class="tab"><div><i></i>홈</div><div><i></i>행사</div><div class="on"><i></i>오시는길</div><div><i></i>마이</div></div>
+<div class="dim"></div>
+<div class="sheet"><div class="grab"></div><div class="t">어떤 지도 앱으로 열까요? <i class="n">4</i></div>
+<div class="li row"><div class="ic r"></div>애플 지도</div><div class="li row"><div class="ic r"></div>카카오맵</div><div class="li row" style="border:0"><div class="ic r"></div>네이버 지도</div><div class="btn" style="margin-top:6px">취소</div></div></div>
+<ol class="notes"><li><i class="n">1</i><span><b>지도</b>, 로딩 실패 시 주소만 표시 <code>FN-021</code></span></li><li><i class="n">2</i><span><b>길찾기</b> 버튼 → 시트 <code>FN-022</code></span></li><li><i class="n">3</i><span>교통수단 탭, 버스 노선은 색+글자</span></li><li><i class="n">4</i><span>지도 앱 3개, 목적지 자동 입력. 위치 권한은 요청하지 않음</span></li></ol></div>
+
+<!-- 7 문의하기 -->
+<div class="scr"><h3>문의하기 <small>SCR-033 · 회원</small></h3>
+<div class="ph"><div class="sb"><span>9:41</span><span>●●●</span></div>
+<div class="hd"><span>‹</span><div class="t" style="margin:0 0 0 4px">1:1 문의</div><div class="sp"></div></div>
+<div class="bd">
+<div class="lbl">문의 분류 *</div><div class="inp">선택하세요 ⌄ <i class="n" style="margin-left:auto">1</i></div>
+<div class="lbl">제목 *</div><div class="inp">2~50자</div>
+<div class="lbl">내용 *</div><div class="inp ta">10~2000자</div><div style="text-align:right;font-size:9px;color:#888;margin-top:-6px">0 / 2000 <i class="n">2</i></div>
+<div class="lbl">첨부파일 (최대 3개) <i class="n">3</i></div>
+<div class="row" style="margin:4px 0"><div class="card" style="flex:1;padding:5px 8px">대관문의.pdf · 2.0MB</div><span>✕</span></div>
+<div class="btn" style="padding:5px;margin-bottom:8px">+ 파일 추가</div>
+<div class="row"><div class="ic"></div>개인정보 수집·이용 동의 (필수) <i class="n">4</i></div>
+<div class="btn f" style="margin-top:10px">문의 등록 <i class="n">5</i></div>
+</div></div>
+<ol class="notes"><li><i class="n">1</i><span>분류: 대관·촬영·시설 이용·행사·기타 <code>FN-060</code></span></li><li><i class="n">2</i><span>남은 글자 수, 에러는 칸 아래 표시</span></li><li><i class="n">3</i><span>파일 고르면 바로 R2 업로드, jpg·png·pdf 10MB</span></li><li><i class="n">4</i><span>필수 동의 체크</span></li><li><i class="n">5</i><span>업로드 중 비활성, 중복 등록 방지 → 완료 후 내 문의 상세</span></li></ol></div>
+
+<!-- 8 로그인 -->
+<div class="scr"><h3>로그인 <small>SCR-060</small></h3>
+<div class="ph"><div class="sb"><span>9:41</span><span>●●●</span></div>
+<div class="hd"><span>✕</span><div class="sp"></div></div>
+<div class="bd" style="display:flex;flex-direction:column;justify-content:center">
+<div class="logo" style="width:110px;height:22px;margin:0 auto 10px"></div>
+<div style="text-align:center;margin-bottom:24px;line-height:1.5">로그인하고 관심 행사 알림과<br>1:1 문의를 이용하세요 <i class="n">1</i></div>
+<div class="col"><div class="btn" style="background:#e8e8e8">카카오로 시작하기</div><div class="btn">Google로 시작하기</div><div class="btn f">Apple로 계속하기 <i class="n">2</i></div></div>
+<div style="text-align:center;font-size:9px;color:#888;margin-top:14px">로그인하면 이용약관과 개인정보 처리방침에 동의하게 됩니다 <i class="n">3</i></div>
+</div></div>
+<ol class="notes"><li><i class="n">1</i><span>로그인하면 할 수 있는 일을 먼저 안내 <code>FN-070</code></span></li><li><i class="n">2</i><span>카카오·구글·Apple. 앱에서는 인앱 인증 세션/네이티브 Apple 로그인</span></li><li><i class="n">3</i><span>첫 로그인 시 약관 동의 화면 한 번 (API-052), 로그인 후 <code>next</code> 주소로 복귀</span></li></ol></div>
+
+<!-- 9 마이페이지 -->
+<div class="scr"><h3>마이페이지 <small>SCR-070 · 회원</small></h3>
+<div class="ph"><div class="sb"><span>9:41</span><span>●●●</span></div>
+<div class="hd"><div class="t" style="margin:0">마이</div><div class="sp"></div></div>
+<div class="bd">
+<div class="row card"><div class="ic r" style="width:36px;height:36px"></div><div style="flex:1"><div class="ln dk s"></div><div style="font-size:9px;color:#888">카카오 로그인</div></div><i class="n">1</i></div>
+<div class="row" style="margin:10px 0;gap:8px"><div class="card" style="flex:1;text-align:center"><b style="font-size:16px">3</b><br>관심 행사</div><div class="card" style="flex:1;text-align:center"><b style="font-size:16px">1</b><br>답변 완료 문의</div><i class="n">2</i></div>
+<div class="li row">관심 행사<div class="sp"></div>›</div>
+<div class="li row">내 문의<div class="sp"></div>›</div>
+<div class="li row">알림 설정 <i class="n">3</i><div class="sp"></div>›</div>
+<div class="li row">화면 테마 <i class="n">4</i><div class="sp"></div><span class="chip">시스템</span></div>
+<div class="li row">이용약관 · 개인정보 처리방침<div class="sp"></div>›</div>
+<div class="li row">로그아웃</div>
+<div style="font-size:10px;color:#888;margin-top:10px;text-decoration:underline">회원 탈퇴 <i class="n">5</i></div>
+</div>
+<div class="tab"><div><i></i>홈</div><div><i></i>행사</div><div><i></i>오시는길</div><div class="on"><i></i>마이</div></div></div>
+<ol class="notes"><li><i class="n">1</i><span>프로필, 로그인한 소셜 계정</span></li><li><i class="n">2</i><span>관심 행사 수, 새 답변 수 바로가기</span></li><li><i class="n">3</i><span>알림 설정 (앱만) <code>FN-081</code></span></li><li><i class="n">4</i><span>라이트·다크·시스템 <code>FN-104</code></span></li><li><i class="n">5</i><span>탈퇴는 눈에 띄지 않게, 확인 모달 <code>FN-072</code></span></li></ol></div>
+
+<!-- 10 알림 설정 -->
+<div class="scr"><h3>알림 설정 <small>SCR-074 · 앱</small></h3>
+<div class="ph"><div class="sb"><span>9:41</span><span>●●●</span></div>
+<div class="hd"><span>‹</span><div class="t" style="margin:0 0 0 4px">알림 설정</div><div class="sp"></div></div>
+<div class="bd">
+<div class="card" style="background:#f3f3f3;margin-bottom:10px"><b>알림이 꺼져 있어요</b> <i class="n">1</i><div style="margin:4px 0 6px;color:#666">iOS 설정에서 알림을 켜야 받을 수 있어요.</div><div class="btn" style="padding:5px">설정 열기</div></div>
+<div class="li row"><div style="flex:1"><b>관심 행사 알림</b><div style="color:#888;font-size:10px">행사 시작 전날 오전 10시</div></div><div class="tog off"></div><i class="n">2</i></div>
+<div class="li row"><div style="flex:1"><b>문의 답변 알림</b><div style="color:#888;font-size:10px">답변이 등록되면 바로</div></div><div class="tog off"></div></div>
+<div style="margin-top:14px;font-size:10px;color:#888">알림 권한을 켜면 스위치를 바꿀 수 있어요. <i class="n">3</i></div>
+</div>
+<div class="tab"><div><i></i>홈</div><div><i></i>행사</div><div><i></i>오시는길</div><div class="on"><i></i>마이</div></div></div>
+<ol class="notes"><li><i class="n">1</i><span>iOS 권한이 꺼진 경우 안내 + 설정 열기 <code>FN-080</code></span></li><li><i class="n">2</i><span>두 가지 알림 스위치, 기본 켜짐 <code>FN-081</code></span></li><li><i class="n">3</i><span>권한이 없으면 스위치 비활성</span></li></ol></div>
+
+</div></body></html>

@@ -1,0 +1,354 @@
+/* 여러 화면에서 같이 쓰는 팝 부품: 탱크, 원형 스티커, 행사 카드 (ADR-0013) */
+.sticker {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border: 3px solid #111;
+  border-radius: 50%;
+  background: var(--pop-yellow);
+  color: #111;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.2;
+  transform: rotate(12deg);
+  transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+a:hover > .sticker {
+  transform: rotate(-10deg) scale(1.1);
+}
+/* 탱크: 뚜껑(타원) + 몸통(사진). 고르면 뚜껑이 열리고 안에서 글자가 나온다 */
+.can {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  width: min(76%, 320px);
+  height: 392px;
+  transform: translateX(-50%);
+}
+.can-body {
+  position: absolute;
+  inset: 38px 0 0;
+  overflow: hidden;
+  border: 3px solid #111;
+  border-radius: 0 0 50% 50% / 0 0 38px 38px;
+  background: #fff;
+}
+.can-hole,
+.can-lid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 76px;
+  border: 3px solid #111;
+  border-radius: 50%;
+}
+.can-hole {
+  background: #111;
+}
+.can-lid {
+  z-index: 3;
+  background: var(--lid);
+  transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.can-lid::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 22%;
+  height: 24%;
+  border: 3px solid #111;
+  border-radius: 50%;
+  transform: translate(60%, -90%);
+}
+.can-out {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  z-index: 4;
+  padding: 4px 18px;
+  border: 3px solid #111;
+  border-radius: 999px;
+  background: #fff;
+  color: #111;
+  font-weight: 800;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 10px) scale(0.4);
+  transition: 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.ev {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border: 3px solid var(--border);
+  border-radius: 28px;
+  box-shadow: 6px 6px 0 var(--border);
+  color: #111;
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.ev:hover {
+  transform: translateY(-8px) rotate(1deg);
+}
+.ev-pic {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 22px;
+  border-bottom: 3px solid var(--border);
+  background: #fffaf0;
+}
+.ev-pic .poster {
+  max-width: 100%;
+  max-height: 100%;
+}
+.ev-pic .poster-drawn {
+  height: 100%;
+}
+/* 행사 포스터: 공식 포스터 사진, 또는 글과 그림으로 만든 포스터 */
+.poster {
+  border: 3px solid #111;
+  box-shadow: 5px 5px 0 #111;
+}
+.poster-drawn {
+  display: flex;
+  flex-direction: column;
+  container-type: size;
+  overflow: hidden;
+  aspect-ratio: 5 / 7;
+  color: #111;
+}
+.poster-title {
+  position: relative;
+  padding: 6cqw 6cqw 0;
+  font-family: var(--font-heading);
+  line-height: 1.08;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.poster-info {
+  position: relative;
+  padding: 3cqw 6cqw 4cqw;
+  font-size: 5cqw;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.poster-drawn svg {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow: visible;
+}
+.ev-text {
+  padding: 22px 24px 26px;
+}
+.ev-text a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.ev-date {
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 2.8vw, 40px);
+  line-height: 1.1;
+}
+.ev-date small {
+  margin-right: 0.2em;
+  font-size: 0.6em;
+}
+.ev h3 {
+  margin-top: 8px;
+  font-size: 21px;
+  font-weight: 800;
+}
+.ev-text p:not(.ev-date) {
+  font-weight: 600;
+}
+.ev-fav {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 1;
+}
+.ev-fav button {
+  border: 3px solid #111;
+  background: #fff;
+}
+.ev-fav button:hover {
+  background: var(--pop-yellow);
+}
+
+/* 관리자 목록의 작은 포스터 */
+.poster-thumb.poster {
+  flex-shrink: 0;
+  width: 50px;
+  height: 70px;
+  border-width: 2px;
+  border-radius: 4px;
+  box-shadow: none;
+  object-fit: cover;
+}
+
+/* 서브 페이지 제목 옆에서 올라오는 탱크 */
+.page-can {
+  position: absolute;
+  right: 56px;
+  bottom: -70px;
+  width: 250px;
+  height: 310px;
+}
+.page-can .can-lid {
+  height: 60px;
+}
+.page-can .can-body {
+  inset: 30px 0 0;
+}
+
+/* 탭: 알약 버튼 모양 */
+[data-slot="tabs-list"][data-variant="line"] {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 100%;
+  height: auto;
+  padding: 0;
+}
+[data-slot="tabs-list"][data-variant="line"] [data-slot="tabs-trigger"] {
+  flex: none;
+  height: 48px;
+  padding-inline: 20px;
+  border: 3px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--foreground);
+  font-size: 16px;
+  font-weight: 700;
+}
+[data-slot="tabs-list"][data-variant="line"] [data-slot="tabs-trigger"]:is(:hover, [data-state="active"]) {
+  background: var(--pop-yellow);
+  color: #111;
+}
+[data-slot="tabs-list"][data-variant="line"] [data-slot="tabs-trigger"]::after {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 공원안내 지도 바탕 (components/tank/park-ground.tsx) */
+.park-ground {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  background: #c8f2e6;
+}
+.park-ground :is(.lawn, .step, .b, .park, .stadium, .tree circle, .p circle, .gate rect) {
+  stroke: #111;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.park-ground .trail-o {
+  fill: none;
+  stroke: #111;
+  stroke-width: 9;
+  stroke-linejoin: round;
+}
+.park-ground .hill {
+  fill: var(--pop-mint);
+  stroke: #fffaf0;
+  stroke-width: 5.5;
+  stroke-linejoin: round;
+}
+.park-ground .lawn {
+  fill: var(--pop-yellow);
+}
+.park-ground :is(.path-o, .path-i) {
+  fill: none;
+  stroke: #111;
+  stroke-width: 15.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.park-ground .path-i {
+  stroke: #fffaf0;
+  stroke-width: 12;
+}
+.park-ground .plaza {
+  fill: #fffaf0;
+}
+.park-ground .road {
+  fill: #111;
+}
+.park-ground .dash {
+  fill: none;
+  stroke: var(--pop-yellow);
+  stroke-width: 2.4;
+  stroke-dasharray: 11 8;
+}
+.park-ground .cross {
+  fill: none;
+  stroke: #fffaf0;
+  stroke-width: 13;
+  stroke-dasharray: 4 4;
+}
+.park-ground .step {
+  fill: var(--pop-orange);
+}
+.park-ground :is(.b, .p circle, .gate rect) {
+  fill: #fff;
+}
+.park-ground .park {
+  fill: var(--pop-blue);
+}
+.park-ground .tree circle {
+  fill: #17a189;
+}
+.park-ground .stadium {
+  fill: var(--pop-pink);
+}
+.park-ground text {
+  fill: #111;
+  font-size: 11px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+.park-ground .p text {
+  font-size: 13px;
+}
+.park-ground .gate > path {
+  fill: none;
+  stroke: #111;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (max-width: 767px) {
+  .park-ground text {
+    font-size: 15px;
+  }
+  .park-ground .minor {
+    display: none;
+  }
+  .park-ground .gate rect {
+    x: 254px;
+    width: 84px;
+  }
+  .park-ground .gate text {
+    transform: translate(-8px, 1px);
+  }
+}
