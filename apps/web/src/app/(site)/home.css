@@ -15,9 +15,9 @@
 }
 /* 두 번 적어 카드마다 있는 그림자보다 우선하게 한다 */
 .pop :focus-visible:focus-visible {
-  outline: 2px solid #111;
-  outline-offset: 4px;
-  box-shadow: 0 0 0 4px var(--pop-yellow);
+  outline: 1px solid #111;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--pop-yellow);
 }
 .pop .pill {
   display: inline-flex;
@@ -415,7 +415,7 @@
   position: absolute;
   inset: 10px;
   z-index: 2;
-  border: 5px solid var(--pop-yellow);
+  border: 3px solid var(--pop-yellow);
   border-radius: 12px;
   pointer-events: none;
 }

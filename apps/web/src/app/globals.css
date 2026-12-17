@@ -132,11 +132,16 @@
   color: #111111;
 }
 
-/* 포커스 표시: 노란 띠 + 바깥 검정 선. 노랑만으로는 크림색 바탕에서 구분되지 않는다 (docs/04 3-1) */
+/* 포커스 표시 (docs/04 3-1). 버튼·링크는 키보드로 옮길 때만 나오고, 노랑이 바탕과 구분되도록 얇은 검정 선을 두른다 */
 @utility focus-pop {
-  outline: 2px solid #111;
-  outline-offset: 4px;
-  box-shadow: 0 0 0 4px var(--pop-yellow);
+  outline: 1px solid #111;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--pop-yellow);
+}
+/* 입력칸은 누를 때마다 나오므로 은은하게: 원래 있는 검정 테두리 바깥에 옅은 노란 띠만 */
+@utility focus-field {
+  outline: none;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--pop-yellow) 65%, transparent);
 }
 
 @layer base {
