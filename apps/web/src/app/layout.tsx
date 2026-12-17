@@ -2,7 +2,6 @@ import { SITE_URL } from "@/lib/site";
 import type { Metadata, Viewport } from "next";
 import { Black_Han_Sans } from "next/font/google";
 import localFont from "next/font/local";
-import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 import "./pop.css";
@@ -29,21 +28,16 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fffaf0" },
-    { media: "(prefers-color-scheme: dark)", color: "#181415" },
-  ],
+  themeColor: "#fffaf0",
   viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" suppressHydrationWarning className={`${pretendard.variable} ${blackHan.variable} h-full antialiased`}>
+    <html lang="ko" className={`${pretendard.variable} ${blackHan.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        <ThemeProvider>
-          {children}
-          <Toaster />
-        </ThemeProvider>
+        {children}
+        <Toaster />
       </body>
     </html>
   );

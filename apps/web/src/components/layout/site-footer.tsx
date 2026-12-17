@@ -3,7 +3,7 @@ import { PARK } from "@/lib/content";
 
 const link = "inline-flex min-h-11 items-center decoration-[3px] underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-[#111]";
 
-// 모든 화면 공통 팝 푸터 (ADR-0013). 다크 모드에서도 노란 바탕에 검정 글자를 유지한다.
+// 모든 화면 공통 팝 푸터 (ADR-0013).
 export function SiteFooter() {
   return (
     <footer className="mt-auto bg-[#ffd83d] pt-14 pb-16 font-bold text-[#111]">

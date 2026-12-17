@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { AdminNav } from "@/components/admin/admin-nav";
 import { AdminMobileNav } from "@/components/admin/admin-mobile-nav";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { Suspense } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Forbidden } from "@/components/common/forbidden";
@@ -40,7 +39,6 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
           <AdminMobileNav />
           <span className="text-lg font-bold text-brand lg:hidden">관리자</span>
           <div className="ml-auto flex items-center gap-2">
-            <ThemeToggle />
             <Suspense>
               <AdminName />
             </Suspense>

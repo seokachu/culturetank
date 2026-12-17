@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "석유 대신 문화를 채운 공원, 문화비축기지의 행사·공지·오시는길 안내",
     start_url: "/",
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#ffffff",
+    background_color: "#fffaf0",
+    theme_color: "#fffaf0",
     lang: "ko",
     icons: [
       { src: "/android-icon-192x192.png", sizes: "192x192", type: "image/png" },

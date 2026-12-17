@@ -21,11 +21,6 @@
   box-shadow: 5px 5px 0 var(--line);
   color: var(--text);
 }
-[data-theme="dark"] [data-site-header] {
-  --line: #fffaf0;
-  --paper: #2a2226;
-  --text: #fffaf0;
-}
 [data-site-header] [data-logo] {
   justify-self: start;
   color: var(--brand);

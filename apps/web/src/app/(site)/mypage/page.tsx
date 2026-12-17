@@ -2,7 +2,6 @@ import { WebOnly } from "@/components/common/web-only";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight, Heart, MessageSquareText, Shield } from "lucide-react";
-import { ThemeSetting } from "@/components/mypage/theme-setting";
 import { AccountActions } from "@/components/mypage/account-actions";
 import { db } from "@/server/db";
 import { pageUser } from "@/server/page-auth";
@@ -54,13 +53,6 @@ export default async function MypagePage() {
           <p className="font-heading text-5xl">{favoriteCount}</p>
         </Link>
       </div>
-
-      <section aria-labelledby="theme-title">
-        <h2 id="theme-title" className="mb-3 text-2xl">
-          화면 모드
-        </h2>
-        <ThemeSetting />
-      </section>
 
       <section aria-labelledby="etc-title">
         <h2 id="etc-title" className="mb-1 text-2xl">

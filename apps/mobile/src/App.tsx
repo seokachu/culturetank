@@ -1,5 +1,5 @@
 import { type ComponentRef, useCallback, useEffect, useRef, useState } from "react";
-import { AppState, Linking, Pressable, StyleSheet, Text, useColorScheme, View } from "react-native";
+import { AppState, Linking, Pressable, StyleSheet, Text, View } from "react-native";
 import NetInfo from "@react-native-community/netinfo";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
@@ -8,6 +8,8 @@ import { appStateScript, parseMessage, registerDeviceScript } from "./bridge";
 import { APP_UA, BRAND, TABS, WEB_ORIGIN, WEB_URL, tabForPath, type TabKey } from "./config";
 import { openMap } from "./maps";
 import { getPushToken, onNotificationOpen, pushPermission, type PushPermission } from "./push";
+
+const colors = { bg: "#fffaf0", fg: "#111111", muted: "#5c564c", border: "#111111" };
 
 export default function App() {
   return (
@@ -18,9 +20,6 @@ export default function App() {
 }
 
 function Main() {
-  const dark = useColorScheme() === "dark";
-  const colors = dark ? { bg: "#181415", fg: "#f4eff0", muted: "#9a8f92", border: "#2e2729" } : { bg: "#ffffff", fg: "#1f1a1b", muted: "#7a6f72", border: "#ece6e7" };
-
   const [tab, setTab] = useState<TabKey>("home");
   // 한 번 연 탭은 웹뷰를 유지해 스크롤·입력 상태를 지킨다
   const [mounted, setMounted] = useState<Set<TabKey>>(() => new Set<TabKey>(["home"]));
@@ -84,7 +83,7 @@ function Main() {
 
   return (
     <SafeAreaView edges={["top"]} style={[styles.fill, { backgroundColor: colors.bg }]}>
-      <StatusBar style={dark ? "light" : "dark"} />
+      <StatusBar style="dark" />
       <View style={styles.fill}>
         {TABS.filter((t) => mounted.has(t.key)).map((t) => (
           <View key={t.key} style={[StyleSheet.absoluteFill, { display: t.key === tab ? "flex" : "none" }]}>

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { DesktopNav } from "@/components/layout/desktop-nav";
 import { MobileMenu } from "@/components/layout/mobile-menu";
 import { UserNav } from "@/components/layout/user-nav";
@@ -21,7 +20,6 @@ export function SiteHeader() {
             <Search className="size-5" />
           </Link>
         </Button>
-        <ThemeToggle />
         <UserNav />
         <Link href="/directions" data-cta>
           오시는길

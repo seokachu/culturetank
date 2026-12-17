@@ -36,7 +36,7 @@ function AppleIcon() {
 const providerStyles = {
   kakao: { label: "카카오로 계속하기", icon: KakaoIcon, className: "bg-[#FEE500] text-black/85 hover:bg-[#F5DC00]" },
   google: { label: "Google로 계속하기", icon: GoogleIcon, className: "bg-white text-[#1f1f1f] hover:bg-neutral-50" },
-  apple: { label: "Apple로 계속하기", icon: AppleIcon, className: "bg-black text-white hover:bg-neutral-800 dark:bg-white dark:text-black" },
+  apple: { label: "Apple로 계속하기", icon: AppleIcon, className: "bg-black text-white hover:bg-neutral-800" },
 } as const;
 
 /** next 는 우리 사이트 안의 주소만 허용 (FN-070 처리 흐름 3) */

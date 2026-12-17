@@ -59,7 +59,7 @@ export default function DirectionsPage() {
             <ul className="divide-y">
               {buses.map((b) => (
                 <li key={b.no} className="flex items-center gap-3 py-4">
-                  <span className={`inline-flex min-w-16 justify-center rounded-full px-3 py-1 font-bold text-white dark:text-[#111] ${busColor[b.type]}`}>{b.no}</span>
+                  <span className={`inline-flex min-w-16 justify-center rounded-full px-3 py-1 font-bold text-white ${busColor[b.type]}`}>{b.no}</span>
                   <span className="w-10 shrink-0 text-sm text-muted-foreground">{b.type}</span>
                   <span className="text-[15px]">{b.route}</span>
                 </li>

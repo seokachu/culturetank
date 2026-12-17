@@ -2,6 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* 다크 모드는 쓰지 않는다 (ADR-0013). shadcn이 새로 넣는 dark: 클래스가 OS 설정에 반응하지 않게 막는다 */
 @custom-variant dark (&:is([data-theme="dark"] *));
 
 @theme inline {
@@ -64,8 +65,9 @@
   --radius-4xl: 32px;
 }
 
-/* 라이트 — docs/04-design-system.md 3-1 */
+/* docs/04-design-system.md 3-1 */
 :root {
+  color-scheme: only light;
   --pop-yellow: #ffd83d;
   --pop-pink: #ff6f9c;
   --pop-blue: #5b8cff;
@@ -113,50 +115,7 @@
   --sidebar-ring: #5b8cff;
 }
 
-/* 다크 — docs/04-design-system.md 3-2 */
-[data-theme="dark"] {
-  --brand: #f27a9b;
-  --brand-subtle: #4a2433;
-  --bg-subtle: #3a3122;
-  --success: #81c784;
-  --bus-blue: #8fa8ff;
-  --bus-green: #7bc67e;
-  --bus-red: #ff8a8a;
-  --background: #181415;
-  --foreground: #fffaf0;
-  --card: #2a2226;
-  --card-foreground: #fffaf0;
-  --popover: #2a2226;
-  --popover-foreground: #fffaf0;
-  --primary: #ffd83d;
-  --primary-foreground: #111111;
-  --secondary: #4a2433;
-  --secondary-foreground: #fffaf0;
-  --muted: #332a2e;
-  --muted-foreground: #c2b8bb;
-  --accent: #ffd83d;
-  --accent-foreground: #111111;
-  --destructive: #ff8a80;
-  --border: #fffaf0;
-  --input: #fffaf0;
-  --ring: #5b8cff;
-  --chart-1: #f27a9b;
-  --chart-2: #8fa8ff;
-  --chart-3: #7bc67e;
-  --chart-4: #ff8a8a;
-  --chart-5: #c2b8bb;
-  --sidebar: #332a2e;
-  --sidebar-foreground: #fffaf0;
-  --sidebar-primary: #ffd83d;
-  --sidebar-primary-foreground: #111111;
-  --sidebar-accent: #4a2433;
-  --sidebar-accent-foreground: #fffaf0;
-  --sidebar-border: #fffaf0;
-  --sidebar-ring: #5b8cff;
-  color-scheme: dark;
-}
-
-/* 원색 면: 다크 모드에서도 검정 글자·검정 테두리를 쓴다 */
+/* 원색 면: 보조 글자·강조색을 원색 위에서 읽히는 값으로 바꾼다 */
 .surface {
   --foreground: #111111;
   --card: #ffffff;
@@ -200,7 +159,7 @@
 @layer components {
   /* 버튼 모양 링크 */
   .btn {
-    @apply inline-flex h-12 w-fit shrink-0 items-center justify-center gap-2 rounded-full border border-[#111] bg-pop-yellow px-6 font-extrabold text-[#111] transition hover:-translate-0.5 hover:shadow-[4px_4px_0_#111] dark:hover:shadow-[4px_4px_0_#fffaf0];
+    @apply inline-flex h-12 w-fit shrink-0 items-center justify-center gap-2 rounded-full border border-[#111] bg-pop-yellow px-6 font-extrabold text-[#111] transition hover:-translate-0.5 hover:shadow-[4px_4px_0_#111];
   }
   .btn-white {
     @apply bg-white;
