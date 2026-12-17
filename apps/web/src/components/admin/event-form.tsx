@@ -81,13 +81,13 @@ export function EventForm({ event }: { event?: EventValue }) {
     <form onSubmit={onSubmit} noValidate className="grid max-w-4xl gap-8 lg:grid-cols-[280px_1fr]">
       <div>
         <p className="mb-2 text-sm font-medium">대표 이미지</p>
-        <label className="relative flex aspect-[4/3] cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-dashed hover:bg-accent hover:text-accent-foreground has-focus-visible:focus-pop">
+        <label className="relative flex aspect-[5/7] cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-dashed hover:bg-accent hover:text-accent-foreground has-focus-visible:focus-pop">
           {imageUrl ? (
             // eslint-disable-next-line @next/next/no-img-element -- 업로드 직후 미리보기
             <img src={imageUrl} alt="대표 이미지 미리보기" className="absolute inset-0 size-full object-cover" />
           ) : (
             <span className="flex flex-col items-center gap-2 text-sm text-muted-foreground">
-              <ImagePlus className="size-6" /> jpg·png·webp, 5MB
+              <ImagePlus className="size-6" /> jpg·png·webp, 5MB. 비우면 포스터를 그려요
             </span>
           )}
           {uploading && (
@@ -99,7 +99,7 @@ export function EventForm({ event }: { event?: EventValue }) {
         </label>
         {imageUrl && (
           <button type="button" className="mt-2 text-sm text-muted-foreground underline" onClick={() => setImageUrl("")}>
-            이미지 빼기 (기본 이미지 사용)
+            이미지 빼기 (자동으로 그린 포스터 사용)
           </button>
         )}
       </div>

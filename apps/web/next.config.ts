@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
   // 왼쪽 아래는 "v1 보기" 버튼 자리 (FN-003)
   devIndicators: { position: "bottom-right" },
   partialPrefetching: true,
+  // 서울시 문화행사 포스터 (FN-096)
+  images: { remotePatterns: [{ protocol: "https", hostname: "culture.seoul.go.kr", pathname: "/cmmn/file/getImage.do" }] },
   turbopack: {
     rules: {
       "*.css": {

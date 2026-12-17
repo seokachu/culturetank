@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ChevronLeft, ExternalLink, MapPin } from "lucide-react";
 import { StatusBadge } from "@/components/event/status-badge";
 import { FavoriteButton } from "@/components/event/favorite-button";
-import { EventImage } from "@/components/event/event-image";
+import { EventPoster } from "@/components/event/event-poster";
 import { ShareButton } from "@/components/common/share-button";
 import { formatPeriod } from "@/lib/dates";
 import { eventIds, getEvent } from "@/server/services/events";
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/event/[id]">): Pr
 
 // 공공데이터 이용 조건에 따라 표시하는 출처
 const SOURCE_CREDIT = {
-  seoul: "출처: 서울특별시 문화행사 정보 (공공누리 제1유형)",
+  seoul: "행사 정보와 포스터 출처: 서울특별시 문화행사 정보 (공공누리 제1유형)",
   kopis: "출처: (재)예술경영지원센터 공연예술통합전산망(www.kopis.or.kr)",
 };
 
@@ -53,7 +53,7 @@ export default async function EventDetailPage({ params }: PageProps<"/event/[id]
         <ChevronLeft className="size-4" /> 행사소식
       </Link>
       <div className="grid gap-8 md:grid-cols-2 md:items-center md:gap-14">
-        <EventImage src={event.image} alt="" width={1200} height={800} priority className="aspect-[4/3] w-full rounded-2xl border object-cover shadow-pop" />
+        <EventPoster event={event} priority className="mx-auto max-h-[640px] w-full max-w-[420px] object-contain" />
         <div>
           <StatusBadge status={event.status} />
           <h1 className="mt-4 text-[clamp(2.4rem,5vw,4.5rem)] leading-[1.06]">{event.title}</h1>
@@ -95,9 +95,9 @@ export default async function EventDetailPage({ params }: PageProps<"/event/[id]
             <MapPin className="size-4" /> 오시는길
           </Link>
         </div>
-        {event.sourceUrl && (
+        {event.source && (
           <p className="mt-5 text-sm text-muted-foreground md:col-start-2">
-            {[event.source && SOURCE_CREDIT[event.source], event.image.startsWith("/images/terrace_") && "사진은 공원 전경이에요"].filter(Boolean).join(", ")}
+            {event.source && SOURCE_CREDIT[event.source]}
           </p>
         )}
       </section>

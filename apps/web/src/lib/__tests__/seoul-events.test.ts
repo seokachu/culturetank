@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isParkEvent, parkPhoto, toParkEvent } from "@/lib/seoul-events";
+import { isParkEvent, seoulPoster, toParkEvent } from "@/lib/seoul-events";
 
 const row = {
   CODENAME: "전시/미술",
@@ -48,7 +48,11 @@ describe("서울시 행사 변환", () => {
     expect(long?.place.length).toBe(50);
   });
 
-  it("공원 사진은 1~6번 안에서 고른다", () => {
-    expect(parkPhoto("148075")).toMatch(/terrace_[1-6]_big/);
+  it("서울시 포스터만 원본 주소로 쓴다", () => {
+    const url = "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=29bf0ff77a48";
+    expect(seoulPoster(`${url}&thumb=Y`)).toBe(url);
+    expect(seoulPoster("https://example.com/a.jpg")).toBeNull();
+    expect(seoulPoster("")).toBeNull();
+    expect(toParkEvent({ ...row, MAIN_IMG: `${url}&thumb=Y` })?.imageUrl).toBe(url);
   });
 });

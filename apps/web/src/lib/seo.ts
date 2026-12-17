@@ -16,7 +16,7 @@ export function summarize(text: string, max = 120) {
   return line.length > max ? `${line.slice(0, max - 1).trimEnd()}…` : line;
 }
 
-type PageSeo = { title?: string; description: string; path: string; image?: string; article?: { publishedTime: string } };
+type PageSeo = { title?: string; description: string; path: string; image?: string | null; article?: { publishedTime: string } };
 
 /** 공개 화면의 메타데이터. openGraph 는 화면마다 통째로 바뀌므로 매번 모두 채운다. */
 export function pageMetadata({ title, description, path, image, article }: PageSeo): Metadata {
@@ -75,7 +75,7 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
   };
 }
 
-type SeoEvent = { id: number; title: string; summary: string; startDate: string; endDate: string; place: string | null; fee: string | null; image: string };
+type SeoEvent = { id: number; title: string; summary: string; startDate: string; endDate: string; place: string | null; fee: string | null; image: string | null };
 
 export function eventJsonLd(e: SeoEvent) {
   return {
@@ -88,7 +88,7 @@ export function eventJsonLd(e: SeoEvent) {
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     location: { ...place, "@type": "Place", name: e.place ? `${PARK.name} ${e.place.replace(PARK.name, "").trim()}`.trim() : PARK.name },
-    image: [abs(e.image)],
+    image: [abs(e.image ?? OG_IMAGE.url)],
     url: abs(`/event/${e.id}`),
     ...(e.fee?.startsWith("무료") && { isAccessibleForFree: true }),
   };

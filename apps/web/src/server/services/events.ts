@@ -5,7 +5,6 @@ import { eventStatus, fromDateString, todayKST, toDateString, type EventStatus }
 import type { Event } from "@/generated/prisma/client";
 
 export const EVENT_PAGE_SIZE = 9;
-export const DEFAULT_EVENT_IMAGE = "/images/terrace_6_big.jpg";
 
 export type EventDTO = ReturnType<typeof toDTO>;
 
@@ -23,7 +22,8 @@ function toDTO(e: Event & { _count?: { favorites: number } }, today = todayKST()
     target: e.target,
     fee: e.fee,
     contact: e.contact,
-    image: e.imageUrl || DEFAULT_EVENT_IMAGE,
+    // 비어 있으면 화면에서 포스터를 그린다
+    image: e.imageUrl || null,
     imageUrl: e.imageUrl,
     summary: paragraphs[0] ?? "",
     paragraphs,

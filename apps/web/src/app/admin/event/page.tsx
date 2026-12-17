@@ -4,7 +4,7 @@ import { AdminPageTitle } from "@/components/admin/admin-page-title";
 import { SyncEventsButton } from "@/components/admin/sync-events-button";
 import { Pagination } from "@/components/common/pagination";
 import { StatusBadge } from "@/components/event/status-badge";
-import { EventImage } from "@/components/event/event-image";
+import { EventPoster } from "@/components/event/event-poster";
 import { formatPeriod } from "@/lib/dates";
 import { pageAdmin } from "@/server/page-auth";
 import { pageEvents } from "@/server/services/events";
@@ -27,7 +27,7 @@ export default async function AdminEventPage({ searchParams }: PageProps<"/admin
           {list.map((e) => (
             <li key={e.id}>
               <Link href={`/admin/event/${e.id}`} className="flex items-center gap-4 p-3 hover:bg-muted/50 focus-visible:focus-inset">
-                <EventImage src={e.image} alt="" width={96} height={64} className="h-16 w-24 shrink-0 rounded-lg object-cover" />
+                <EventPoster event={e} thumbnail />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
                     <StatusBadge status={e.status} />

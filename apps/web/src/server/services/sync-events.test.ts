@@ -46,7 +46,9 @@ describe("행사 한꺼번에 가져오기", () => {
         : [],
     );
     expect(await syncEvents()).toMatchObject({ found: 3, created: 1, kept: 2, failed: [] });
-    expect(event.createMany.mock.calls[0][0].data[0]).toMatchObject({ sourceId: "PF1", imageUrl: "/images/terrace_2_big.jpg" });
+    expect(event.createMany.mock.calls[0][0].data[0]).toMatchObject({ sourceId: "PF1" });
+    // 공연예술통합전산망 포스터는 이용 조건을 확인하지 못해 가져오지 않는다
+    expect(event.createMany.mock.calls[0][0].data[0].imageUrl).toBeUndefined();
     expect(urls.filter((u) => /pblprfr\/PF/.test(u))).toHaveLength(1);
   });
 

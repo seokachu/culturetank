@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { StatusBadge } from "@/components/event/status-badge";
 import { FavoriteButton } from "@/components/event/favorite-button";
-import { EventImage } from "@/components/event/event-image";
+import { EventPoster } from "@/components/event/event-poster";
 import { formatPeriod } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 import type { EventDTO } from "@/server/services/events";
@@ -16,7 +16,7 @@ export function EventCard({ event, index = 0 }: { event: CardEvent; index?: numb
   return (
     <article className={cn("ev", ended ? "bg-[#e4dfd3]" : colors[index % colors.length])}>
       <div className="ev-pic">
-        <EventImage src={event.image} alt="" fill sizes="(min-width: 900px) 430px, 100vw" className={cn("object-cover", ended && "grayscale")} />
+        <EventPoster event={event} />
       </div>
       <div className="ev-text">
         <StatusBadge status={event.status} className="mb-3" />

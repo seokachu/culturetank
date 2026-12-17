@@ -10,6 +10,7 @@ export type SeoulEventRow = {
   IS_FREE?: string;
   INQUIRY?: string;
   PRO_TIME?: string;
+  MAIN_IMG?: string;
   PROGRAM?: string;
   ETC_DESC?: string;
   ORG_LINK?: string;
@@ -19,7 +20,7 @@ export type SeoulEventRow = {
 };
 
 export const PARK_NAME = "문화비축기지";
-const PHOTO_COUNT = 6;
+export const SEOUL_POSTER = "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=";
 
 export const cleanText = (s = "") =>
   s
@@ -82,11 +83,15 @@ export function toParkEvent(r: SeoulEventRow) {
     fee: optionalText(r.USE_FEE) ?? optionalText(r.IS_FREE),
     contact: optionalText(r.INQUIRY),
     content: content.slice(0, 20000),
+    imageUrl: seoulPoster(r.MAIN_IMG),
   };
 }
 
-/** 포스터는 사용 조건을 확인하지 못해 가져오지 않고, 공원 사진을 돌려 쓴다 */
-export const parkPhoto = (sourceId: string) => `/images/terrace_${(Number(sourceId.replace(/\D/g, "")) % PHOTO_COUNT) + 1}_big.jpg`;
+/** 서울시가 제3저작권자 없음, 공공누리 제1유형(출처표시)으로 공개한 포스터만 쓴다. 작은 그림(thumb) 대신 원본 주소로 */
+export function seoulPoster(s?: string) {
+  const id = s?.startsWith(SEOUL_POSTER) && s.slice(SEOUL_POSTER.length).match(/^\w+/)?.[0];
+  return id ? SEOUL_POSTER + id : null;
+}
 
 const plain = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 type Named = { title: string; startDate: string; endDate: string };

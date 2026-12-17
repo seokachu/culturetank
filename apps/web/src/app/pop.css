@@ -96,9 +96,55 @@ a:hover > .sticker {
   transform: translateY(-8px) rotate(1deg);
 }
 .ev-pic {
-  position: relative;
-  aspect-ratio: 4 / 3;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 22px;
   border-bottom: 3px solid var(--border);
+  background: #fffaf0;
+}
+.ev-pic .poster {
+  max-width: 100%;
+  max-height: 100%;
+}
+.ev-pic .poster-drawn {
+  height: 100%;
+}
+/* 행사 포스터: 공식 포스터 사진, 또는 글과 그림으로 만든 포스터 */
+.poster {
+  border: 3px solid #111;
+  box-shadow: 5px 5px 0 #111;
+}
+.poster-drawn {
+  display: flex;
+  flex-direction: column;
+  container-type: size;
+  overflow: hidden;
+  aspect-ratio: 5 / 7;
+  color: #111;
+}
+.poster-title {
+  position: relative;
+  padding: 6cqw 6cqw 0;
+  font-family: var(--font-heading);
+  line-height: 1.08;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.poster-info {
+  position: relative;
+  padding: 3cqw 6cqw 4cqw;
+  font-size: 5cqw;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.poster-drawn svg {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow: visible;
 }
 .ev-text {
   padding: 22px 24px 26px;
@@ -122,7 +168,7 @@ a:hover > .sticker {
   font-size: 21px;
   font-weight: 800;
 }
-.ev p:not(.ev-date) {
+.ev-text p:not(.ev-date) {
   font-weight: 600;
 }
 .ev-fav {
@@ -137,6 +183,17 @@ a:hover > .sticker {
 }
 .ev-fav button:hover {
   background: var(--pop-yellow);
+}
+
+/* 관리자 목록의 작은 포스터 */
+.poster-thumb.poster {
+  flex-shrink: 0;
+  width: 50px;
+  height: 70px;
+  border-width: 2px;
+  border-radius: 4px;
+  box-shadow: none;
+  object-fit: cover;
 }
 
 /* 서브 페이지 제목 옆에서 올라오는 탱크 */
