@@ -18,7 +18,7 @@ v2로 전면 리뉴얼하면서도 v1을 포트폴리오의 Before 자료로 계
 ## 결정
 
 `v1-legacy` 태그를 만들고, v1 전체를 `/v1/` 폴더에 복사했다.
-v2 페이지 왼쪽 아래에 "v1 보기" 버튼(`js/version-switch.js`), v1 페이지에는 "최신 버전 보기" 버튼(`v1/js/version-badge.js`)을 둔다.
+v2 페이지 왼쪽 아래에 "v1 보기" 버튼(`apps/web/src/components/layout/v1-switch.tsx`), v1 페이지에는 "최신 버전 보기" 버튼(`v1/js/version-badge.js`)을 둔다.
 두 버튼 모두 같은 이름의 페이지로 이동하고, 대응 페이지가 없으면 메인으로 이동한다.
 
 ## 영향
