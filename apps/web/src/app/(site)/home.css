@@ -49,14 +49,15 @@
 .pop h1 em {
   display: inline-block;
   margin-right: 0.08em;
-  padding: 0 0.14em;
+  /* 글꼴이 줄 위쪽에 붙어 그려져서, 위 여백을 더해 글자를 상자 가운데로 맞춘다 */
+  padding: 0.182em 0.15em 0 0.13em;
   border: 3px solid var(--border);
   border-radius: 0.18em;
   background: var(--pop-yellow);
   box-shadow: 6px 6px 0 var(--border);
   color: #111;
   font-style: normal;
-  line-height: 1.02;
+  line-height: 0.84;
   transform: rotate(-3deg);
 }
 .pop .panels {
