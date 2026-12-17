@@ -141,7 +141,7 @@ export function InquiryForm({ defaults, mode = "create", inquiryId }: { defaults
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="space-y-8">
       <fieldset>
-        <legend className="mb-3 font-semibold">
+        <legend className="mb-3 text-lg font-bold">
           분류 <span className="text-destructive">*</span>
         </legend>
         <div className="flex flex-wrap gap-2">
@@ -149,8 +149,8 @@ export function InquiryForm({ defaults, mode = "create", inquiryId }: { defaults
             <label
               key={c}
               className={cn(
-                "inline-flex h-11 cursor-pointer items-center rounded-full border px-5 has-focus-visible:ring-3 has-focus-visible:ring-ring/50",
-                category === c ? "border-primary bg-primary text-primary-foreground" : "hover:border-brand",
+                "inline-flex h-11 cursor-pointer items-center rounded-full border bg-card px-5 font-bold has-focus-visible:ring-3 has-focus-visible:ring-ring/50",
+                category === c ? "bg-primary text-primary-foreground" : "hover:bg-accent hover:text-accent-foreground",
               )}
             >
               <input
@@ -171,7 +171,7 @@ export function InquiryForm({ defaults, mode = "create", inquiryId }: { defaults
       </fieldset>
 
       <div>
-        <Label htmlFor="title" className="mb-2 text-base">
+        <Label htmlFor="title" className="mb-2 text-lg font-bold">
           제목 <span className="text-destructive">*</span>
         </Label>
         <Input
@@ -182,7 +182,7 @@ export function InquiryForm({ defaults, mode = "create", inquiryId }: { defaults
           maxLength={50}
           aria-invalid={!!errors.title}
           aria-describedby={errors.title ? "title-error" : undefined}
-          className="h-12 text-base"
+          className="h-13 text-base!"
           placeholder="2~50자"
         />
         {errorText("title")}
@@ -190,7 +190,7 @@ export function InquiryForm({ defaults, mode = "create", inquiryId }: { defaults
 
       <div>
         <div className="mb-2 flex items-end justify-between">
-          <Label htmlFor="content" className="text-base">
+          <Label htmlFor="content" className="text-lg font-bold">
             내용 <span className="text-destructive">*</span>
           </Label>
           <span className="text-sm text-muted-foreground tabular-nums" aria-live="polite">
@@ -206,7 +206,7 @@ export function InquiryForm({ defaults, mode = "create", inquiryId }: { defaults
           rows={8}
           aria-invalid={!!errors.content}
           aria-describedby={errors.content ? "content-error" : undefined}
-          className="text-base"
+          className="py-3 text-base!"
           placeholder="날짜, 인원, 원하는 공간 등을 자세히 적어 주시면 빨리 답변드릴 수 있어요."
         />
         {errorText("content")}
@@ -214,8 +214,8 @@ export function InquiryForm({ defaults, mode = "create", inquiryId }: { defaults
 
       {mode === "create" && (
       <div>
-        <p className="mb-2 font-semibold">첨부파일</p>
-        <label className="flex h-12 cursor-pointer items-center justify-center gap-2 rounded-2xl border border-dashed hover:border-brand hover:text-brand has-focus-visible:ring-3 has-focus-visible:ring-ring/50">
+        <p className="mb-2 text-lg font-bold">첨부파일</p>
+        <label className="flex h-14 cursor-pointer items-center justify-center gap-2 rounded-2xl border border-dashed bg-card font-semibold hover:bg-accent hover:text-accent-foreground has-focus-visible:ring-3 has-focus-visible:ring-ring/50">
           <Paperclip className="size-4" aria-hidden />
           파일 선택 (jpg·png·pdf, 최대 3개, 각 10MB)
           <input
@@ -234,7 +234,7 @@ export function InquiryForm({ defaults, mode = "create", inquiryId }: { defaults
         {files.length > 0 && (
           <ul className="mt-3 space-y-2">
             {files.map((f) => (
-              <li key={f.localId} className="flex items-center gap-2 rounded-xl bg-muted px-4 py-2 text-sm">
+              <li key={f.localId} className="flex items-center gap-2 rounded-xl border bg-card px-4 py-2 text-sm">
                 {f.uploading ? <Loader2 className="size-4 shrink-0 animate-spin" aria-label="올리는 중" /> : <FileText className="size-4 shrink-0" aria-hidden />}
                 <span className="flex-1 truncate">{f.name}</span>
                 <span className="text-muted-foreground">{(f.size / 1024).toFixed(0)}KB</span>
@@ -255,7 +255,7 @@ export function InquiryForm({ defaults, mode = "create", inquiryId }: { defaults
       )}
 
       {mode === "create" && (
-        <div className="rounded-2xl bg-muted p-5">
+        <div className="rounded-2xl border bg-muted p-5">
           <p className="text-sm leading-relaxed text-muted-foreground">
             수집 항목: 이름, 이메일, 문의 내용 · 목적: 문의 답변 · 보관: 답변 완료 후 1년 또는 회원 탈퇴 시까지
           </p>
@@ -277,7 +277,7 @@ export function InquiryForm({ defaults, mode = "create", inquiryId }: { defaults
         </div>
       )}
 
-      <Button type="submit" disabled={submitting || uploading} className="h-14 w-full rounded-full text-base">
+      <Button type="submit" disabled={submitting || uploading} className="h-16 w-full rounded-full text-lg">
         {uploading ? "파일 올리는 중…" : submitting ? "보내는 중…" : mode === "edit" ? "수정하기" : "문의 등록"}
       </Button>
     </form>

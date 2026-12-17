@@ -8,19 +8,23 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-pretendard), system-ui, sans-serif;
-  --font-heading: var(--font-jua), var(--font-pretendard), sans-serif;
+  --font-heading: var(--font-black-han), var(--font-pretendard), sans-serif;
   /* 프로젝트 전용 토큰 (docs/04-design-system.md) */
   --color-brand: var(--brand);
-  --color-brand-strong: var(--brand-strong);
   --color-brand-subtle: var(--brand-subtle);
-  --color-rose: var(--rose);
-  --color-rose-text: var(--rose-text);
+  --color-pop-yellow: var(--pop-yellow);
+  --color-pop-pink: var(--pop-pink);
+  --color-pop-blue: var(--pop-blue);
+  --color-pop-mint: var(--pop-mint);
+  --color-pop-orange: var(--pop-orange);
   --color-bg-subtle: var(--bg-subtle);
   --color-success: var(--success);
   --color-bus-blue: var(--bus-blue);
   --color-bus-green: var(--bus-green);
   --color-bus-red: var(--bus-red);
-  --radius-leaf: 24px 0 24px 24px;
+  /* 테두리 굵기: 기본 3px, 관리자 2px */
+  --default-border-width: var(--bw);
+  --shadow-pop: 5px 5px 0 var(--border);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -62,97 +66,110 @@
 
 /* 라이트 — docs/04-design-system.md 3-1 */
 :root {
-  --brand: #ac0b3d;          /* primary (텍스트·아이콘) */
-  --brand-strong: #8a0931;   /* primary-strong (hover) */
-  --brand-subtle: #fceff3;   /* primary-subtle */
-  --rose: #bd7070;           /* secondary (장식 전용) */
-  --rose-text: #a35a5a;      /* secondary-text */
-  --bg-subtle: #fff8e0;
+  --pop-yellow: #ffd83d;
+  --pop-pink: #ff6f9c;
+  --pop-blue: #5b8cff;
+  --pop-mint: #2fc9ae;
+  --pop-orange: #ff8a3d;
+  --bw: 3px;
+  --radius: 16px;
+  --brand: #ac0b3d;
+  --brand-subtle: #ffe3ec;
+  --bg-subtle: #ffefb8;
   --success: #2e7d32;
   --bus-blue: #344cff;
   --bus-green: #1a7f37;
   --bus-red: #c62828;
-
-  /* shadcn/ui 변수 매핑 */
-  --background: #ffffff;
-  --foreground: #333333;
+  --background: #fffaf0;
+  --foreground: #111111;
   --card: #ffffff;
-  --card-foreground: #333333;
+  --card-foreground: #111111;
   --popover: #ffffff;
-  --popover-foreground: #333333;
-  --primary: #ac0b3d;        /* primary-fill (버튼 배경) */
-  --primary-foreground: #ffffff;
-  --secondary: #fceff3;
-  --secondary-foreground: #ac0b3d;
-  --muted: #f4f4f4;
-  --muted-foreground: #6b6b6b;
-  --accent: #f4f4f4;
-  --accent-foreground: #333333;
+  --popover-foreground: #111111;
+  --primary: #ffd83d;
+  --primary-foreground: #111111;
+  --secondary: #ffe3ec;
+  --secondary-foreground: #111111;
+  --muted: #fff1c9;
+  --muted-foreground: #5c564c;
+  --accent: #ffd83d;
+  --accent-foreground: #111111;
   --destructive: #c62828;
-  --border: #eeeeee;
-  --input: #8c8c8c;
-  --ring: #ac0b3d;
+  --border: #111111;
+  --input: #111111;
+  --ring: #1f4fd8;
   --chart-1: #ac0b3d;
-  --chart-2: #bd7070;
-  --chart-3: #344cff;
-  --chart-4: #1a7f37;
-  --chart-5: #6b6b6b;
-  --radius: 16px;
-  --sidebar: #f4f4f4;
-  --sidebar-foreground: #333333;
-  --sidebar-primary: #ac0b3d;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #fceff3;
-  --sidebar-accent-foreground: #ac0b3d;
-  --sidebar-border: #eeeeee;
-  --sidebar-ring: #ac0b3d;
+  --chart-2: #344cff;
+  --chart-3: #1a7f37;
+  --chart-4: #c62828;
+  --chart-5: #5c564c;
+  --sidebar: #fff1c9;
+  --sidebar-foreground: #111111;
+  --sidebar-primary: #ffd83d;
+  --sidebar-primary-foreground: #111111;
+  --sidebar-accent: #ffe3ec;
+  --sidebar-accent-foreground: #111111;
+  --sidebar-border: #111111;
+  --sidebar-ring: #5b8cff;
 }
 
 /* 다크 — docs/04-design-system.md 3-2 */
 [data-theme="dark"] {
   --brand: #f27a9b;
-  --brand-strong: #8a0931;
-  --brand-subtle: #3a1e27;
-  --rose: #d99a9a;
-  --rose-text: #d99a9a;
-  --bg-subtle: #2a2320;
+  --brand-subtle: #4a2433;
+  --bg-subtle: #3a3122;
   --success: #81c784;
   --bus-blue: #8fa8ff;
   --bus-green: #7bc67e;
   --bus-red: #ff8a8a;
-
   --background: #181415;
-  --foreground: #ede6e8;
-  --card: #221c1e;
-  --card-foreground: #ede6e8;
-  --popover: #221c1e;
-  --popover-foreground: #ede6e8;
-  --primary: #ac0b3d;
-  --primary-foreground: #ffffff;
-  --secondary: #3a1e27;
-  --secondary-foreground: #f27a9b;
-  --muted: #221c1e;
-  --muted-foreground: #a89fa2;
-  --accent: #221c1e;
-  --accent-foreground: #ede6e8;
+  --foreground: #fffaf0;
+  --card: #2a2226;
+  --card-foreground: #fffaf0;
+  --popover: #2a2226;
+  --popover-foreground: #fffaf0;
+  --primary: #ffd83d;
+  --primary-foreground: #111111;
+  --secondary: #4a2433;
+  --secondary-foreground: #fffaf0;
+  --muted: #332a2e;
+  --muted-foreground: #c2b8bb;
+  --accent: #ffd83d;
+  --accent-foreground: #111111;
   --destructive: #ff8a80;
-  --border: #3a3033;
-  --input: #7d7175;
-  --ring: #f27a9b;
+  --border: #fffaf0;
+  --input: #fffaf0;
+  --ring: #5b8cff;
   --chart-1: #f27a9b;
-  --chart-2: #d99a9a;
-  --chart-3: #8fa8ff;
-  --chart-4: #7bc67e;
-  --chart-5: #a89fa2;
-  --sidebar: #221c1e;
-  --sidebar-foreground: #ede6e8;
-  --sidebar-primary: #ac0b3d;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #3a1e27;
-  --sidebar-accent-foreground: #f27a9b;
-  --sidebar-border: #3a3033;
-  --sidebar-ring: #f27a9b;
+  --chart-2: #8fa8ff;
+  --chart-3: #7bc67e;
+  --chart-4: #ff8a8a;
+  --chart-5: #c2b8bb;
+  --sidebar: #332a2e;
+  --sidebar-foreground: #fffaf0;
+  --sidebar-primary: #ffd83d;
+  --sidebar-primary-foreground: #111111;
+  --sidebar-accent: #4a2433;
+  --sidebar-accent-foreground: #fffaf0;
+  --sidebar-border: #fffaf0;
+  --sidebar-ring: #5b8cff;
   color-scheme: dark;
+}
+
+/* 원색 면: 다크 모드에서도 검정 글자·검정 테두리를 쓴다 */
+.surface {
+  --foreground: #111111;
+  --card: #ffffff;
+  --card-foreground: #111111;
+  --border: #111111;
+  --input: #111111;
+  --brand-subtle: #ffe3ec;
+  --background: #ffffff;
+  --muted-foreground: #2b2b2b;
+  --brand: #8a0931;
+  --muted: #ffffff;
+  --ring: #111111;
+  color: #111111;
 }
 
 @layer base {
@@ -169,41 +186,39 @@
     @apply font-sans;
     word-break: keep-all;
   }
-  /* docs/04 3-3: 페이지 제목(h1)만 Jua, h2·h3은 Pretendard 굵게 */
-  h1 {
+  /* docs/04 3-3: h1·h2는 Black Han Sans, h3은 Pretendard 굵게 */
+  h1, h2 {
     font-family: var(--font-heading);
     font-weight: 400;
+    letter-spacing: -0.01em;
   }
-  h2, h3 {
-    font-family: var(--font-sans);
-    font-weight: 700;
+  h3 {
+    font-weight: 800;
   }
 }
 
-/* 탱크 채우기: 고른 탱크의 천연색 사진이 바닥에서부터 차오른다 */
-.tank-fill {
-  clip-path: inset(100% 0 0 0);
-  transition: clip-path 250ms ease-out;
-}
-.tank[data-state="active"] .tank-fill {
-  clip-path: inset(0);
-  animation: tank-fill 250ms ease-out;
-}
-.tank[data-state="active"] {
-  box-shadow: 0 0 0 4px var(--brand);
-}
-.tank:focus-visible {
-  box-shadow: 0 0 0 4px var(--background), 0 0 0 7px var(--foreground);
-}
-@keyframes tank-fill {
-  from {
-    clip-path: inset(100% 0 0 0);
+@layer components {
+  /* 버튼 모양 링크 */
+  .btn {
+    @apply inline-flex h-12 w-fit shrink-0 items-center justify-center gap-2 rounded-full border border-[#111] bg-pop-yellow px-6 font-extrabold text-[#111] transition hover:-translate-0.5 hover:shadow-[4px_4px_0_#111] dark:hover:shadow-[4px_4px_0_#fffaf0];
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .tank-fill,
-  .tank[data-state="active"] .tank-fill {
-    transition: none;
-    animation: none;
+  .btn-white {
+    @apply bg-white;
+  }
+  /* 테두리 + 블록 그림자 상자 */
+  .box {
+    @apply rounded-2xl border bg-card text-card-foreground shadow-pop;
+  }
+  .box-link {
+    @apply transition hover:-translate-0.5 hover:bg-accent hover:text-accent-foreground hover:shadow-[8px_8px_0_var(--border)];
+  }
+  .chip {
+    @apply inline-flex h-11 shrink-0 cursor-pointer items-center rounded-full border bg-card px-5 font-bold transition hover:bg-accent hover:text-accent-foreground;
+  }
+  .chip-on {
+    @apply bg-primary text-primary-foreground;
+  }
+  .title-lg {
+    @apply text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.12];
   }
 }

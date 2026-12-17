@@ -28,7 +28,7 @@ export function ThemeSetting() {
             role="radio"
             aria-checked={checked}
             onClick={() => setTheme(value)}
-            className={cn("flex h-20 flex-col items-center justify-center gap-1.5 rounded-2xl border", checked ? "border-primary bg-brand-subtle text-brand" : "hover:border-brand")}
+            className={cn("flex h-20 flex-col items-center justify-center gap-1.5 rounded-2xl border font-bold", checked ? "bg-primary text-primary-foreground" : "bg-card hover:bg-accent hover:text-accent-foreground")}
           >
             <Icon className="size-5" aria-hidden />
             {label}

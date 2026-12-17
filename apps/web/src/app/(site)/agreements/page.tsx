@@ -33,7 +33,7 @@ async function AgreementForm({ searchParams }: { searchParams: PageProps<"/agree
         ].map(([href, label]) => (
           <li key={href} className="flex items-center justify-between p-4">
             <span>
-              <span className="text-brand">[필수]</span> {label}
+              <span className="font-bold text-brand">[필수]</span> {label}
             </span>
             <Link href={href} target="_blank" className="text-sm text-muted-foreground underline underline-offset-4">
               보기
@@ -41,7 +41,7 @@ async function AgreementForm({ searchParams }: { searchParams: PageProps<"/agree
           </li>
         ))}
       </ul>
-      <button type="submit" className="h-14 w-full rounded-full bg-primary text-base text-primary-foreground hover:bg-brand-strong">
+      <button type="submit" className="btn h-14 w-full text-base">
         모두 동의하고 시작하기
       </button>
     </form>
@@ -51,12 +51,14 @@ async function AgreementForm({ searchParams }: { searchParams: PageProps<"/agree
 // FN-070 처리 흐름 2: 처음 로그인하면 약관 동의를 한 번 받는다 (API-052)
 export default function AgreementsPage({ searchParams }: PageProps<"/agreements">) {
   return (
-    <div className="mx-auto max-w-md px-4 py-16">
-      <h1 className="text-3xl text-brand">환영해요!</h1>
-      <p className="mt-2 text-muted-foreground">서비스를 쓰려면 아래 약관에 동의해 주세요.</p>
+    <div className="-mt-24 border-b bg-pop-mint px-[18px] pt-36 pb-20 md:pt-44 md:pb-28">
+      <div className="box mx-auto max-w-[500px] px-6 py-10 md:px-10">
+      <h1 className="text-5xl">환영해요!</h1>
+      <p className="mt-3 text-lg font-semibold">서비스를 쓰려면 아래 약관에 동의해 주세요.</p>
       <Suspense>
         <AgreementForm searchParams={searchParams} />
       </Suspense>
+      </div>
     </div>
   );
 }

@@ -22,7 +22,7 @@ export default async function EditInquiryPage({ params }: PageProps<"/mypage/inq
   if (q.status !== "RECEIVED") notFound();
   return (
     <>
-      <h1 className="mb-6 text-2xl">문의 수정</h1>
+      <h1 className="mb-6 text-4xl md:text-5xl">문의 수정</h1>
       <InquiryForm mode="edit" inquiryId={q.id} defaults={{ category: q.category, title: q.title, content: q.content }} />
     </>
   );

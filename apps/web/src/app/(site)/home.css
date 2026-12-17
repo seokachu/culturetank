@@ -1,45 +1,10 @@
-/* 메인 화면 전용 "팝" 테마 (ADR-0013).
-   .pop이 있는 화면(메인)에만 걸린다. 공통 헤더·푸터는 components/layout에 있다.
-   Next.js는 떠난 화면을 display: none으로 DOM에 남겨 두므로, 보이는 .pop만 고른다. */
-body:has(.pop:not([style*="display: none"])) {
-  --pop-bg: #fffaf0;
-  --pop-text: #111;
-  --pop-line: #111;
-  --pop-paper: #fff;
-  --pop-yellow: #ffd83d;
-  --pop-pink: #ff6f9c;
-  --pop-blue: #5b8cff;
-  --pop-mint: #2fc9ae;
-  --pop-orange: #ff8a3d;
-  --pop-border: 3px solid var(--pop-line);
-  --pop-bounce: cubic-bezier(0.3, 1.6, 0.5, 1);
-  --pop-font: var(--font-black-han), var(--font-pretendard), sans-serif;
-  background: var(--pop-bg);
-  color: var(--pop-text);
-}
-[data-theme="dark"] body:has(.pop:not([style*="display: none"])) {
-  --pop-bg: #181415;
-  --pop-text: #fffaf0;
-  --pop-line: #fffaf0;
-  --pop-paper: #2a2226;
-}
-
-/* 첫 화면 왼쪽 아래의 탱크 이름을 가리지 않게 오른쪽에 둔다 */
-body:has(.pop:not([style*="display: none"])) [data-v1-switch] {
-  right: 20px;
-  left: auto;
-  background: var(--pop-paper);
-  border: var(--pop-border);
-  box-shadow: 4px 4px 0 var(--pop-line);
-  font-weight: 700;
-}
-
+/* 메인 화면 전용 스타일 (ADR-0013). 공통 부품은 app/pop.css */
 .pop {
   overflow-x: clip;
   word-break: keep-all;
 }
 .pop .han {
-  font-family: var(--pop-font);
+  font-family: var(--font-heading);
   font-weight: 400;
   letter-spacing: -0.01em;
 }
@@ -63,34 +28,13 @@ body:has(.pop:not([style*="display: none"])) [data-v1-switch] {
   background: var(--pop-yellow);
   color: #111;
   font-weight: 800;
-  transition: transform 0.25s var(--pop-bounce);
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 .pop .pill:hover {
   transform: rotate(-3deg) scale(1.05);
 }
 .pop .pill-white {
   background: #fff;
-}
-.pop .sticker {
-  position: absolute;
-  z-index: 5;
-  display: grid;
-  place-items: center;
-  width: 96px;
-  height: 96px;
-  border: 3px solid #111;
-  border-radius: 50%;
-  background: var(--pop-yellow);
-  color: #111;
-  text-align: center;
-  font-size: 15px;
-  font-weight: 800;
-  line-height: 1.2;
-  transform: rotate(12deg);
-  transition: transform 0.4s var(--pop-bounce);
-}
-.pop a:hover > .sticker {
-  transform: rotate(-10deg) scale(1.1);
 }
 
 /* 첫 화면 */
@@ -106,10 +50,10 @@ body:has(.pop:not([style*="display: none"])) [data-v1-switch] {
   display: inline-block;
   margin-right: 0.08em;
   padding: 0 0.14em;
-  border: var(--pop-border);
+  border: 3px solid var(--border);
   border-radius: 0.18em;
   background: var(--pop-yellow);
-  box-shadow: 6px 6px 0 var(--pop-line);
+  box-shadow: 6px 6px 0 var(--border);
   color: #111;
   font-style: normal;
   line-height: 1.02;
@@ -124,10 +68,10 @@ body:has(.pop:not([style*="display: none"])) [data-v1-switch] {
   position: relative;
   display: block;
   height: 430px;
-  border: var(--pop-border);
+  border: 3px solid var(--border);
   border-radius: 32px;
-  box-shadow: 6px 6px 0 var(--pop-line);
-  transition: transform 0.35s var(--pop-bounce);
+  box-shadow: 6px 6px 0 var(--border);
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 .pop .panel:hover {
   transform: translateY(-8px) rotate(-1deg);
@@ -138,8 +82,10 @@ body:has(.pop:not([style*="display: none"])) [data-v1-switch] {
 .pop .panel-name {
   position: absolute;
   bottom: 16px;
-  left: 24px;
+  left: 0;
   z-index: 4;
+  width: 100%;
+  text-align: center;
   color: #fff;
   font-size: clamp(30px, 2.9vw, 40px);
   line-height: 1.1;
@@ -149,68 +95,6 @@ body:has(.pop:not([style*="display: none"])) [data-v1-switch] {
 .pop .panel .sticker {
   top: 150px;
   right: -10px;
-}
-/* 탱크: 뚜껑(타원) + 몸통(사진). 고르면 뚜껑이 열리고 안에서 글자가 나온다 */
-.pop .can {
-  position: absolute;
-  top: -40px;
-  left: 50%;
-  width: min(76%, 320px);
-  height: 392px;
-  transform: translateX(-50%);
-}
-.pop .can-body {
-  position: absolute;
-  inset: 38px 0 0;
-  overflow: hidden;
-  border: 3px solid #111;
-  border-radius: 0 0 50% 50% / 0 0 38px 38px;
-  background: #fff;
-}
-.pop .can-hole,
-.pop .can-lid {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 76px;
-  border: 3px solid #111;
-  border-radius: 50%;
-}
-.pop .can-hole {
-  background: #111;
-}
-.pop .can-lid {
-  z-index: 3;
-  background: var(--lid);
-  transition: transform 0.45s var(--pop-bounce);
-}
-.pop .can-lid::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 22%;
-  height: 24%;
-  border: 3px solid #111;
-  border-radius: 50%;
-  transform: translate(60%, -90%);
-}
-.pop .can-out {
-  position: absolute;
-  top: 6px;
-  left: 50%;
-  z-index: 4;
-  padding: 4px 18px;
-  border: 3px solid #111;
-  border-radius: 999px;
-  background: #fff;
-  color: #111;
-  font-weight: 800;
-  white-space: nowrap;
-  opacity: 0;
-  transform: translate(-50%, 10px) scale(0.4);
-  transition: 0.35s var(--pop-bounce);
 }
 .pop .panel:is(:hover, :focus-visible) .can-lid {
   transform: translate(30px, -74px) rotate(14deg);
@@ -225,7 +109,7 @@ body:has(.pop:not([style*="display: none"])) [data-v1-switch] {
   position: relative;
   overflow: hidden;
   padding-block: 16px;
-  border-block: 3px solid var(--pop-line);
+  border-block: 3px solid var(--border);
   background: #111;
   color: var(--pop-yellow);
   transform: rotate(-1.2deg) scale(1.02);
@@ -290,10 +174,10 @@ body:has(.pop:not([style*="display: none"])) [data-v1-switch] {
   position: relative;
   overflow: hidden;
   aspect-ratio: 1;
-  border: var(--pop-border);
+  border: 3px solid var(--border);
   border-radius: 50%;
-  box-shadow: 5px 5px 0 var(--pop-line);
-  transition: transform 0.35s var(--pop-bounce);
+  box-shadow: 5px 5px 0 var(--border);
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 .pop .pick button:hover {
   transform: translateY(-8px) rotate(-5deg);
@@ -321,9 +205,9 @@ body:has(.pop:not([style*="display: none"])) [data-v1-switch] {
   grid-template-columns: 1fr 1fr;
   overflow: hidden;
   margin-top: 32px;
-  border: var(--pop-border);
+  border: 3px solid var(--border);
   border-radius: 32px;
-  box-shadow: 6px 6px 0 var(--pop-line);
+  box-shadow: 6px 6px 0 var(--border);
   color: #111;
 }
 .pop .show[hidden] {
@@ -332,7 +216,7 @@ body:has(.pop:not([style*="display: none"])) [data-v1-switch] {
 .pop .show-pic {
   position: relative;
   min-height: 380px;
-  border-right: var(--pop-border);
+  border-right: 3px solid var(--border);
 }
 .pop .show-text {
   display: flex;
@@ -359,68 +243,6 @@ body:has(.pop:not([style*="display: none"])) [data-v1-switch] {
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
-.pop .ev {
-  position: relative;
-  height: 100%;
-  overflow: hidden;
-  border: var(--pop-border);
-  border-radius: 28px;
-  box-shadow: 6px 6px 0 var(--pop-line);
-  color: #111;
-  transition: transform 0.35s var(--pop-bounce);
-}
-.pop .ev:hover {
-  transform: translateY(-8px) rotate(1deg);
-}
-.pop .ev-pic {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  border-bottom: var(--pop-border);
-}
-.pop .ev-text {
-  padding: 22px 24px 26px;
-}
-.pop .ev-text a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-.pop .ev-date {
-  font-size: clamp(30px, 2.8vw, 40px);
-  line-height: 1.1;
-}
-.pop .ev h3 {
-  margin-top: 8px;
-  font-size: 21px;
-  font-weight: 800;
-}
-.pop .ev p {
-  font-weight: 600;
-}
-.pop .ev-fav {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 1;
-}
-.pop .ev-fav button {
-  border: 3px solid #111;
-  background: #fff;
-  color: #ac0b3d;
-}
-.pop .ev-fav svg {
-  color: #ac0b3d;
-}
-.pop .tag {
-  display: inline-block;
-  margin-bottom: 12px;
-  padding: 2px 14px;
-  border: 3px solid #111;
-  border-radius: 999px;
-  background: #fff;
-  font-size: 14px;
-  font-weight: 800;
-}
 
 /* 방문 안내 */
 .pop .visit {
@@ -432,16 +254,16 @@ body:has(.pop:not([style*="display: none"])) [data-v1-switch] {
   display: block;
   height: 100%;
   padding: 28px;
-  border: var(--pop-border);
+  border: 3px solid var(--border);
   border-radius: 24px;
-  background: var(--pop-paper);
-  box-shadow: 5px 5px 0 var(--pop-line);
+  background: var(--card);
+  box-shadow: 5px 5px 0 var(--border);
   font-weight: 600;
   transition: 0.2s;
 }
 .pop .tile:hover {
   background: var(--pop-yellow);
-  box-shadow: 8px 8px 0 var(--pop-line);
+  box-shadow: 8px 8px 0 var(--border);
   color: #111;
   transform: translate(-3px, -3px);
 }
@@ -454,7 +276,7 @@ body:has(.pop:not([style*="display: none"])) [data-v1-switch] {
 
 /* 공지 */
 .pop .news {
-  border-top: var(--pop-border);
+  border-top: 3px solid var(--border);
 }
 .pop .news a {
   display: flex;
@@ -462,10 +284,10 @@ body:has(.pop:not([style*="display: none"])) [data-v1-switch] {
   gap: 12px;
   min-height: 68px;
   padding: 18px 8px;
-  border-bottom: var(--pop-border);
+  border-bottom: 3px solid var(--border);
   font-size: 19px;
   font-weight: 700;
-  transition: 0.25s var(--pop-bounce);
+  transition: 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 .pop .news a:hover {
   padding-left: 24px;
@@ -498,7 +320,7 @@ body:has(.pop:not([style*="display: none"])) [data-v1-switch] {
   height: 540px;
   margin-top: 112px;
   overflow: hidden;
-  border-block: var(--pop-border);
+  border-block: 3px solid var(--border);
 }
 .pop .night:focus-visible {
   outline-offset: -8px;
@@ -569,7 +391,7 @@ body:has(.pop:not([style*="display: none"])) [data-v1-switch] {
   .pop .show-pic {
     min-height: 240px;
     border-right: 0;
-    border-bottom: var(--pop-border);
+    border-bottom: 3px solid var(--border);
   }
   .pop .show-text {
     padding: 28px 24px 32px;

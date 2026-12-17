@@ -13,7 +13,7 @@ export function InquiryFilters({ status, category }: { status: string; category:
     if (c !== "ALL") p.set("category", c);
     return `/admin/inquiry${p.size ? `?${p}` : ""}`;
   };
-  const chip = (active: boolean) => cn("inline-flex h-10 items-center rounded-full border px-4 text-sm", active ? "border-primary bg-primary text-primary-foreground" : "hover:border-brand");
+  const chip = (active: boolean) => cn("inline-flex h-10 items-center rounded-full border px-4 text-sm", active ? "bg-primary text-primary-foreground" : "hover:bg-accent hover:text-accent-foreground");
 
   return (
     <div className="mb-4 flex flex-wrap items-center gap-2">

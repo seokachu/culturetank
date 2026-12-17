@@ -39,9 +39,9 @@ export function NotificationSettings({ initial }: { initial: Settings }) {
 
   return (
     <div className="space-y-4">
-      {!isApp && <p className="rounded-2xl bg-bg-subtle p-4 text-sm leading-relaxed">푸시 알림은 iOS 앱에서 받을 수 있어요. 여기서 바꾼 설정은 앱에도 그대로 적용돼요.</p>}
+      {!isApp && <p className="rounded-2xl border bg-bg-subtle p-4 text-sm leading-relaxed">푸시 알림은 iOS 앱에서 받을 수 있어요. 여기서 바꾼 설정은 앱에도 그대로 적용돼요.</p>}
       {isApp && !permission && (
-        <div className="flex items-start gap-3 rounded-2xl bg-muted p-4">
+        <div className="flex items-start gap-3 rounded-2xl border bg-muted p-4">
           <BellOff className="mt-0.5 size-5 shrink-0" aria-hidden />
           <div className="flex-1 space-y-3">
             <p className="text-sm">알림이 꺼져 있어요. 알림을 받으려면 iOS 설정에서 켜 주세요.</p>
@@ -55,7 +55,7 @@ export function NotificationSettings({ initial }: { initial: Settings }) {
         {items.map((item) => (
           <li key={item.id} className="flex items-center gap-4 py-5">
             <div className="flex-1">
-              <Label htmlFor={item.id} className="text-base">
+              <Label htmlFor={item.id} className="text-lg font-bold">
                 {item.label}
               </Label>
               <p id={`${item.id}-desc`} className="mt-1 text-sm text-muted-foreground">

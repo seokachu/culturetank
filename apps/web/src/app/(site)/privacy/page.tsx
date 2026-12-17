@@ -18,11 +18,11 @@ export default function PrivacyPage() {
     <>
       <PageHeader title="개인정보 처리방침" description="시행일 2026년 12월 15일 (초안)" />
       <PageBody narrow>
-        <div className="space-y-10">
+        <div className="box space-y-10 p-6 md:p-10">
           {sections.map((s) => (
             <section key={s.h}>
-              <h2 className="font-sans text-xl font-bold">{s.h}</h2>
-              <ul className="mt-3 list-disc space-y-1.5 pl-5 leading-relaxed text-muted-foreground">
+              <h2 className="text-2xl">{s.h}</h2>
+              <ul className="mt-3 list-disc space-y-1.5 pl-5 leading-relaxed">
                 {s.p.map((t) => (
                   <li key={t}>{t}</li>
                 ))}

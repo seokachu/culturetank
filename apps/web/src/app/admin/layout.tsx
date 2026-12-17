@@ -25,9 +25,9 @@ async function AdminName() {
 // SCR-080~084 관리자 레이아웃 (FN-090: 화면과 API 둘 다 role=ADMIN 확인, 회원은 403)
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
-    <div className="flex min-h-screen">
-      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r bg-muted p-4 lg:flex">
-        <Link href="/admin" className="mb-6 px-3 font-heading text-xl text-brand">
+    <div className="flex min-h-screen [--bw:2px]">
+      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r bg-card p-4 lg:flex">
+        <Link href="/admin" className="mb-6 px-3 font-heading text-2xl text-brand">
           문화비축기지 <span className="font-sans text-sm text-muted-foreground">관리자</span>
         </Link>
         <AdminNav />
@@ -36,7 +36,7 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
         </Link>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b bg-background/95 px-4 backdrop-blur">
+        <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b bg-background px-4">
           <AdminMobileNav />
           <span className="text-lg font-bold text-brand lg:hidden">관리자</span>
           <div className="ml-auto flex items-center gap-2">

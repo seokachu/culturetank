@@ -8,9 +8,9 @@ export const metadata: Metadata = { title: "연결 끊김" };
 export default function OfflinePage() {
   return (
     <div className="mx-auto flex max-w-sm flex-col items-center px-4 py-24 text-center">
-      <WifiOff className="size-14 text-muted-foreground" aria-hidden />
-      <h1 className="mt-6 text-2xl">인터넷 연결이 끊겼어요</h1>
-      <p className="mt-2 text-muted-foreground">연결 상태를 확인한 뒤 다시 시도해 주세요.</p>
+      <WifiOff className="size-16" aria-hidden />
+      <h1 className="mt-6 text-4xl">인터넷 연결이 끊겼어요</h1>
+      <p className="mt-3 text-lg font-semibold">연결 상태를 확인한 뒤 다시 시도해 주세요.</p>
       <RetryButton />
     </div>
   );

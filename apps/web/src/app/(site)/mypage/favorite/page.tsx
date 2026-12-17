@@ -18,10 +18,10 @@ export default async function FavoritePage() {
 
   return (
     <>
-      <h1 className="mb-6 text-2xl">관심 행사</h1>
+      <h1 className="mb-6 text-4xl md:text-5xl">관심 행사</h1>
       {list.length === 0 ? (
         <EmptyState icon={Heart} title="행사소식에서 관심 행사를 저장해 보세요">
-          <Link href="/event" className="inline-flex h-11 items-center rounded-full bg-primary px-5 text-primary-foreground">
+          <Link href="/event" className="btn">
             행사소식
           </Link>
         </EmptyState>
@@ -32,13 +32,13 @@ export default async function FavoritePage() {
             if (items.length === 0) return null;
             return (
               <section key={g}>
-                <h2 className="mb-4 font-sans text-lg font-semibold">
+                <h2 className="mb-4 text-2xl">
                   {eventStatusLabel[g]} <span className="text-brand">{items.length}</span>
                 </h2>
                 <ul className="grid gap-6 sm:grid-cols-2">
                   {items.map((e) => (
                     <li key={e.id}>
-                      <EventCard event={e} />
+                      <EventCard event={e} index={list.indexOf(e)} />
                     </li>
                   ))}
                 </ul>

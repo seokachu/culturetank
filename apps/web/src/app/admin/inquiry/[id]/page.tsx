@@ -29,12 +29,12 @@ export default async function AdminInquiryDetailPage({ params }: PageProps<"/adm
       <Link href="/admin/inquiry" className="mb-4 inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:text-brand">
         <ChevronLeft className="size-4" /> 문의 관리
       </Link>
-      <div className="rounded-2xl border p-6">
+      <div className="rounded-2xl border bg-card p-6">
         <div className="flex items-center gap-2">
           <InquiryStatusBadge status={q.status} />
           <span className="text-sm text-muted-foreground">{inquiryCategoryLabel[q.category]}</span>
         </div>
-        <h1 className="mt-2 font-sans text-xl font-bold">{q.title}</h1>
+        <h1 className="mt-2 text-3xl">{q.title}</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           {q.author} · {dotDate(q.date)}
         </p>

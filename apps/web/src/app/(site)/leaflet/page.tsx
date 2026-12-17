@@ -19,17 +19,17 @@ export default function LeafletPage() {
       <PageHeader title="리플렛" description="공원 안내 리플렛을 네 가지 언어로 받아 보세요." crumbs={[{ label: "자료실" }, { label: "리플렛" }]} />
       <PageBody>
         <div className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
-          <Image src="/images/leaflet_bg.jpg" alt="문화비축기지 리플렛 표지" width={700} height={488} className="rounded-leaf" />
-          <ul className="grid gap-3">
+          <Image src="/images/leaflet_bg.jpg" alt="문화비축기지 리플렛 표지" width={700} height={488} className="w-full rounded-2xl border shadow-pop" />
+          <ul className="grid gap-5">
             {files.map((f) => (
               <li key={f.code}>
                 <a
                   href={`#leaflet-${f.code}`}
                   aria-disabled
-                  className="flex h-16 items-center justify-between rounded-2xl border px-6 text-lg hover:border-brand hover:text-brand"
+                  className="box box-link flex h-20 items-center justify-between px-6 text-xl font-extrabold"
                 >
                   <span>
-                    {f.lang} <span className="ml-1 text-sm text-muted-foreground">PDF</span>
+                    {f.lang} <span className="ml-1 text-sm">PDF</span>
                   </span>
                   <Download className="size-5" aria-label="다운로드" />
                 </a>

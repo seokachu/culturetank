@@ -20,8 +20,8 @@ export default async function MyInquiryPage({ searchParams }: PageProps<"/mypage
   return (
     <>
       <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-2xl">내 문의</h1>
-        <Link href="/inquiry/new" className="inline-flex h-11 items-center gap-1 rounded-full bg-primary px-5 text-primary-foreground">
+        <h1 className="text-4xl md:text-5xl">내 문의</h1>
+        <Link href="/inquiry/new" className="btn gap-1">
           <Plus className="size-4" /> 문의하기
         </Link>
       </div>
@@ -32,10 +32,10 @@ export default async function MyInquiryPage({ searchParams }: PageProps<"/mypage
           <ul className="divide-y border-y">
             {items.map((q) => (
               <li key={q.id}>
-                <Link href={`/mypage/inquiry/${q.id}`} className="flex items-center gap-3 py-4 hover:text-brand">
+                <Link href={`/mypage/inquiry/${q.id}`} className="flex items-center gap-3 px-2 py-4 transition-[background,padding] hover:bg-accent hover:pl-5 hover:text-accent-foreground [&_p]:text-inherit">
                   <div className="min-w-0 flex-1">
                     <p className="text-sm text-muted-foreground">{inquiryCategoryLabel[q.category]}</p>
-                    <p className="truncate font-medium">{q.title}</p>
+                    <p className="truncate text-lg font-bold">{q.title}</p>
                     <p className="mt-0.5 text-sm text-muted-foreground">{dotDate(q.date)}</p>
                   </div>
                   <InquiryStatusBadge status={q.status} />

@@ -5,10 +5,10 @@ import { ShieldX } from "lucide-react";
 export function Forbidden() {
   return (
     <div className="mx-auto flex max-w-md flex-col items-center px-4 py-24 text-center">
-      <ShieldX className="size-14 text-muted-foreground" aria-hidden />
-      <h1 className="mt-6 text-2xl">접근 권한이 없어요</h1>
-      <p className="mt-2 text-muted-foreground">관리자만 볼 수 있는 화면이에요.</p>
-      <Link href="/" className="mt-8 inline-flex h-12 items-center rounded-full bg-primary px-6 text-primary-foreground">
+      <ShieldX className="size-16" aria-hidden />
+      <h1 className="mt-6 text-4xl">접근 권한이 없어요</h1>
+      <p className="mt-3 text-lg font-semibold">관리자만 볼 수 있는 화면이에요.</p>
+      <Link href="/" className="btn mt-8">
         홈으로
       </Link>
     </div>

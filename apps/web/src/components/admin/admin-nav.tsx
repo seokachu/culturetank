@@ -26,7 +26,7 @@ export function AdminNav({ onNavigate }: { onNavigate?: () => void }) {
                 href={href}
                 onClick={onNavigate}
                 aria-current={active ? "page" : undefined}
-                className={cn("flex h-11 items-center gap-3 rounded-xl px-3", active ? "bg-primary text-primary-foreground" : "hover:bg-background")}
+                className={cn("flex h-11 items-center gap-3 rounded-full border border-transparent px-4 font-bold", active ? "border-[#111] bg-primary text-primary-foreground" : "hover:bg-muted")}
               >
                 <Icon className="size-5" aria-hidden />
                 {label}

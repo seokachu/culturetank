@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Paperclip, Pin, Search, SearchX } from "lucide-react";
+import { Paperclip, Search, SearchX } from "lucide-react";
 import { PageBody, PageHeader } from "@/components/common/page-header";
 import { EmptyState } from "@/components/common/empty-state";
 import { Pagination } from "@/components/common/pagination";
+import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -30,16 +31,16 @@ async function NoticeList({ searchParams }: { searchParams: PageProps<"/notice">
   return (
     <>
       <div className="mb-6 flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-muted-foreground">
+        <p className="text-lg font-bold">
           {keyword ? `'${keyword}' 검색 결과 ` : "전체 "}
-          <strong className="text-foreground">{result.total}</strong>건
+          <strong>{result.total}</strong>건
         </p>
         <form action="/notice" role="search" className="flex gap-2">
           <label htmlFor="notice-keyword" className="sr-only">
             공지 검색
           </label>
-          <Input id="notice-keyword" name="keyword" defaultValue={keyword} placeholder="제목·내용 검색" minLength={2} maxLength={50} className="h-11 w-full sm:w-64" />
-          <Button type="submit" size="icon" className="size-11 rounded-full" aria-label="검색">
+          <Input id="notice-keyword" name="keyword" defaultValue={keyword} placeholder="제목·내용 검색" minLength={2} maxLength={50} className="h-12 w-full rounded-full px-5 text-base! sm:w-72" />
+          <Button type="submit" size="icon" className="size-12 rounded-full" aria-label="검색">
             <Search className="size-5" />
           </Button>
         </form>
@@ -55,52 +56,23 @@ async function NoticeList({ searchParams }: { searchParams: PageProps<"/notice">
         </EmptyState>
       ) : (
         <>
-          {/* 데스크톱: 표 */}
-          <table className="hidden w-full border-t-2 border-foreground text-left md:table">
-            <caption className="sr-only">공지사항 목록</caption>
-            <thead className="border-b text-sm text-muted-foreground">
-              <tr>
-                <th scope="col" className="w-20 py-3 text-center font-normal">번호</th>
-                <th scope="col" className="py-3 font-normal">제목</th>
-                <th scope="col" className="w-32 py-3 text-center font-normal">작성일</th>
-                <th scope="col" className="w-24 py-3 text-center font-normal">조회</th>
-              </tr>
-            </thead>
-            <tbody>
-              {list.map((n) => (
-                <tr key={n.id} className={`border-b ${n.isPinned ? "bg-brand-subtle/50" : ""}`}>
-                  <td className="py-4 text-center text-sm text-muted-foreground">
-                    {n.isPinned ? <Pin className="mx-auto size-4 text-brand" aria-label="고정" /> : n.id}
-                  </td>
-                  <td className="py-4">
-                    <Link href={`/notice/${n.id}`} className="inline-flex items-center gap-2 hover:text-brand">
-                      {n.title}
-                      {n.hasFiles && <Paperclip className="size-4 text-muted-foreground" aria-label="첨부파일 있음" />}
-                      {n.isNew && <span className="shrink-0 text-sm font-semibold text-brand">새 글</span>}
-                    </Link>
-                  </td>
-                  <td className="py-4 text-center text-sm text-muted-foreground tabular-nums">{dotDate(n.date)}</td>
-                  <td className="py-4 text-center text-sm text-muted-foreground tabular-nums">{n.viewCount.toLocaleString()}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-
-          {/* 모바일: 카드형 목록 (FN-030 완료 조건) */}
-          <ul className="divide-y border-y md:hidden">
+          <ul className="border-t">
             {list.map((n) => (
               <li key={n.id}>
-                <Link href={`/notice/${n.id}`} className="block py-4">
-                  <p className="flex items-center gap-1.5 font-medium">
-                    {n.isPinned && <Pin className="size-4 shrink-0 text-brand" aria-label="고정" />}
-                    <span className="line-clamp-2">{n.title}</span>
-                    {n.isNew && <span className="shrink-0 text-sm font-semibold text-brand">새 글</span>}
-                  </p>
-                  <p className="mt-1 flex gap-2 text-sm text-muted-foreground">
-                    <span>{dotDate(n.date)}</span>
-                    <span>조회 {n.viewCount.toLocaleString()}</span>
-                    {n.hasFiles && <Paperclip className="size-3.5 self-center" aria-label="첨부파일 있음" />}
-                  </p>
+                <Link
+                  href={`/notice/${n.id}`}
+                  className="grid gap-x-6 gap-y-1 border-b px-2 py-5 transition-[background,padding] hover:bg-accent hover:pl-6 hover:text-accent-foreground md:grid-cols-[1fr_auto_6rem] md:items-center"
+                >
+                  <span className="flex min-w-0 flex-wrap items-center gap-2 text-lg font-bold md:text-xl">
+                    {n.isPinned && <Badge className="border-[#111]">고정</Badge>}
+                    {n.isNew && <Badge className="border-[#111] bg-pop-pink text-[#111]">새 글</Badge>}
+                    <span className="min-w-0">{n.title}</span>
+                    {n.hasFiles && <Paperclip className="size-4 shrink-0" aria-label="첨부파일 있음" />}
+                  </span>
+                  <time dateTime={n.date} className="font-semibold tabular-nums max-md:text-sm">
+                    {dotDate(n.date)}
+                  </time>
+                  <span className="text-sm tabular-nums md:text-right">조회 {n.viewCount.toLocaleString()}</span>
                 </Link>
               </li>
             ))}

@@ -19,7 +19,7 @@ const layout: Record<string, { x: number; y: number; d: number }> = {
 const W = 650;
 const H = 500;
 
-/** 위에서 내려다본 탱크 지도. 고른 탱크만 아래에서부터 천연색으로 차오른다. */
+/** 위에서 내려다본 탱크 지도. 고른 탱크는 커지고 이름표가 노랗게 바뀐다. */
 function TankList({ className }: { className?: string }) {
   return (
     <Tabs.List aria-label="공간 고르기" className={cn("relative aspect-[650/500] w-full", className)}>
@@ -30,14 +30,13 @@ function TankList({ className }: { className?: string }) {
             key={f.code}
             value={f.code}
             aria-label={`${f.code} ${f.name}`}
-            className="tank group absolute rounded-full outline-none"
+            className="group absolute rounded-full border shadow-pop transition-transform outline-none hover:-rotate-6 data-[state=active]:z-10 data-[state=active]:scale-108 focus-visible:ring-4 focus-visible:ring-ring"
             style={{ left: `${((p.x - p.d / 2) / W) * 100}%`, top: `${((p.y - p.d / 2) / H) * 100}%`, width: `${(p.d / W) * 100}%`, height: `${(p.d / H) * 100}%` }}
           >
-            <span className="absolute inset-0 overflow-hidden rounded-full bg-rose">
-              <Image src={f.image} alt="" fill sizes="280px" className="object-cover opacity-50 mix-blend-luminosity transition-opacity group-hover:opacity-80" />
-              <Image src={f.image} alt="" fill sizes="280px" className="tank-fill object-cover" />
+            <span className="absolute inset-0 overflow-hidden rounded-full">
+              <Image src={f.image} alt="" fill sizes="280px" className="object-cover" />
             </span>
-            <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-background/90 px-2 py-0.5 text-sm font-bold group-data-[state=active]:bg-primary group-data-[state=active]:text-primary-foreground md:px-3 md:text-lg">
+            <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#111] bg-white px-2 font-heading text-sm text-[#111] group-data-[state=active]:bg-pop-yellow md:px-3 md:text-xl">
               {f.code}
             </span>
           </Tabs.Trigger>
@@ -72,18 +71,18 @@ export function TankGuide() {
       {codes.map((c) => (
         <span key={c} id={c} aria-hidden className="absolute top-0 scroll-mt-24" />
       ))}
-      <div className="rounded-leaf bg-bg-subtle p-4 md:p-8">
+      <div className="surface rounded-2xl border border-foreground bg-pop-mint p-5 shadow-pop md:p-10">
         <TankList />
       </div>
       <div className="lg:min-h-80">
         {facilities.map((f) => (
           <Tabs.Content key={f.code} value={f.code} className="rounded-sm outline-offset-8 focus-visible:outline-2 focus-visible:outline-brand">
-            <h2 className="text-[22px] leading-[1.35] md:text-[28px]">
+            <h2 className="text-[clamp(2.4rem,4.6vw,4rem)] leading-[1.06]">
               {f.code}
               <br />
               {f.name}
             </h2>
-            <p className="mt-5 text-lg leading-relaxed font-semibold">{f.lead}</p>
+            <p className="mt-5 text-xl leading-relaxed font-bold">{f.lead}</p>
             <p className="mt-3 max-w-[34em] leading-relaxed text-muted-foreground">{f.body}</p>
           </Tabs.Content>
         ))}

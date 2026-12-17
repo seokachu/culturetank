@@ -17,7 +17,7 @@ export default async function AdminNoticePage({ searchParams }: PageProps<"/admi
   return (
     <>
       <AdminPageTitle title="공지 관리" newHref="/admin/notice/new" newLabel="공지 등록" />
-      <div className="overflow-x-auto rounded-2xl border">
+      <div className="overflow-x-auto rounded-2xl border bg-card">
         <table className="w-full min-w-[560px] text-left text-sm">
           <thead className="bg-muted text-muted-foreground">
             <tr>

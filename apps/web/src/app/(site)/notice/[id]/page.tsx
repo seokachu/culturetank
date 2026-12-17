@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronDown, ChevronUp, Download, List } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronUp, Download, List } from "lucide-react";
 import { NoticeViewCounter } from "@/components/notice/view-counter";
 import { dotDate } from "@/lib/dates";
 import { getNotice, noticeIds } from "@/server/services/notices";
@@ -24,21 +24,27 @@ export default async function NoticeDetailPage({ params }: PageProps<"/notice/[i
   if (!notice) notFound();
 
   return (
-    <article className="mx-auto max-w-[800px] px-4 pt-6 pb-20 md:px-6 md:pt-10 md:pb-28">
+    <article>
       <NoticeViewCounter id={notice.id} />
-      <Link href="/notice" className="inline-flex min-h-11 items-center text-muted-foreground underline-offset-4 hover:underline">
-        공지사항
+      <div className="surface -mt-24 border-b border-foreground bg-pop-mint pt-24">
+        <div className="mx-auto max-w-[908px] px-[18px] pt-8 pb-10 md:px-6 md:pt-12 md:pb-14">
+      <Link href="/notice" className="chip gap-1">
+        <ChevronLeft className="size-4" /> 공지사항
       </Link>
-      <h1 className="mt-2 font-sans text-2xl leading-snug font-bold md:text-3xl">{notice.title}</h1>
-      <p className="mt-3 flex gap-3 border-b pb-5 text-sm text-muted-foreground">
+      <h1 className="mt-5 text-[clamp(2rem,5vw,3.75rem)] leading-[1.12]">{notice.title}</h1>
+      <p className="mt-4 flex gap-4 font-semibold">
         <time dateTime={notice.date}>{dotDate(notice.date)}</time>
         <span>조회 {notice.viewCount.toLocaleString()}</span>
       </p>
 
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-[908px] px-[18px] pt-4 pb-24 md:px-6 md:pt-8 md:pb-32">
       <div className="space-y-4 py-8 text-[17px] leading-relaxed whitespace-pre-line">{notice.content}</div>
 
       {notice.files.length > 0 && (
-        <section aria-label="첨부파일" className="rounded-2xl bg-muted p-4">
+        <section aria-label="첨부파일" className="box p-4">
           <ul className="space-y-1">
             {notice.files.map((f) => (
               <li key={f.id}>
@@ -63,7 +69,7 @@ export default async function NoticeDetailPage({ params }: PageProps<"/notice/[i
               <Icon className="size-4" aria-hidden /> {label}
             </span>
             {item ? (
-              <Link href={`/notice/${item.id}`} className="truncate hover:text-brand">
+              <Link href={`/notice/${item.id}`} className="truncate font-bold hover:underline">
                 {item.title}
               </Link>
             ) : (
@@ -73,9 +79,10 @@ export default async function NoticeDetailPage({ params }: PageProps<"/notice/[i
         ))}
       </nav>
       <div className="mt-8 text-center">
-        <Link href="/notice" className="inline-flex h-12 items-center gap-2 rounded-full border px-6 hover:border-brand hover:text-brand">
+        <Link href="/notice" className="btn">
           <List className="size-4" /> 목록
         </Link>
+      </div>
       </div>
     </article>
   );

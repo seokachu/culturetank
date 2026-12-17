@@ -25,7 +25,7 @@ export default async function AdminInquiryPage({ searchParams }: PageProps<"/adm
     <>
       <AdminPageTitle title="문의 관리" />
       <InquiryFilters status={status ?? "ALL"} category={category ?? "ALL"} />
-      <div className="overflow-x-auto rounded-2xl border">
+      <div className="overflow-x-auto rounded-2xl border bg-card">
         <table className="w-full min-w-[600px] text-left text-sm">
           <thead className="bg-muted text-muted-foreground">
             <tr>

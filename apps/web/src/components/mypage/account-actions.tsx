@@ -34,7 +34,7 @@ export function AccountActions({ logout }: { logout: () => Promise<void> }) {
   }
 
   return (
-    <div className="flex items-center justify-between border-t pt-6">
+    <div className="flex items-center justify-between">
       <Button variant="outline" className="h-11 rounded-full px-5" disabled={pending} onClick={() => start(() => logout())}>
         로그아웃
       </Button>

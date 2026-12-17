@@ -17,9 +17,9 @@ export default async function AdminEventPage() {
     <>
       <AdminPageTitle title="행사 관리" newHref="/admin/event/new" newLabel="행사 등록" />
       {list.length === 0 ? (
-        <p className="rounded-2xl border p-8 text-center text-muted-foreground">등록된 행사가 없습니다</p>
+        <p className="rounded-2xl border bg-card p-8 text-center text-muted-foreground">등록된 행사가 없습니다</p>
       ) : (
-        <ul className="divide-y rounded-2xl border">
+        <ul className="divide-y rounded-2xl border bg-card">
           {list.map((e) => (
             <li key={e.id}>
               <Link href={`/admin/event/${e.id}`} className="flex items-center gap-4 p-3 hover:bg-muted/50">

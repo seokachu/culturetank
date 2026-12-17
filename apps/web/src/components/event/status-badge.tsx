@@ -4,11 +4,11 @@ import type { EventStatus } from "@/lib/dates";
 import { eventStatusLabel } from "@/lib/labels";
 
 const style: Record<EventStatus, string> = {
-  ongoing: "bg-primary text-primary-foreground",
-  upcoming: "bg-brand-subtle text-brand",
-  ended: "bg-muted text-muted-foreground",
+  ongoing: "bg-pop-yellow text-[#111]",
+  upcoming: "bg-white text-[#111]",
+  ended: "bg-[#e4dfd3] text-[#111]",
 };
 
 export function StatusBadge({ status, className }: { status: EventStatus; className?: string }) {
-  return <Badge className={cn("rounded-full border-0", style[status], className)}>{eventStatusLabel[status]}</Badge>;
+  return <Badge className={cn("rounded-full border-[#111]", style[status], className)}>{eventStatusLabel[status]}</Badge>;
 }

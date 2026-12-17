@@ -38,7 +38,7 @@ export function DirectionsSheet() {
                   // 앱에서는 지도 앱 URL 스킴으로 연다
                   if (postToApp("OPEN_MAP", { app: m.app, name: PARK.name, lat: PARK.lat, lng: PARK.lng })) e.preventDefault();
                 }}
-                className="flex h-14 items-center justify-between rounded-2xl border px-5 text-base hover:border-brand hover:text-brand"
+                className="flex h-14 items-center justify-between rounded-2xl border px-5 text-base font-bold hover:bg-accent hover:text-accent-foreground"
               >
                 {m.label}
                 <Navigation className="size-4" aria-hidden />

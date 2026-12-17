@@ -18,8 +18,8 @@ export default function DirectionsPage() {
       <PageBody>
         <div className="grid gap-8 lg:grid-cols-[3fr_2fr]">
           <ParkMap />
-          <div className="space-y-4">
-            <p className="flex items-start gap-2 text-lg">
+          <div className="box flex flex-col justify-center gap-4 p-6 md:p-8">
+            <p className="flex items-start gap-2 text-xl font-extrabold md:text-2xl">
               <MapPin className="mt-1 size-5 shrink-0 text-brand" aria-hidden />
               {PARK.address}
             </p>
@@ -33,33 +33,33 @@ export default function DirectionsPage() {
           </div>
         </div>
 
-        <Tabs defaultValue="subway" className="mt-12">
-          <TabsList variant="line" className="h-12! p-0 w-full justify-start border-b">
-            <TabsTrigger value="subway" className="h-12 flex-none px-4 text-base">
+        <Tabs defaultValue="subway" className="mt-16">
+          <TabsList variant="line">
+            <TabsTrigger value="subway">
               <TrainFront /> 지하철
             </TabsTrigger>
-            <TabsTrigger value="bus" className="h-12 flex-none px-4 text-base">
+            <TabsTrigger value="bus">
               <Bus /> 버스
             </TabsTrigger>
-            <TabsTrigger value="car" className="h-12 flex-none px-4 text-base">
+            <TabsTrigger value="car">
               <Car /> 자가용
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="subway" className="pt-6">
-            <h2 className="font-sans text-lg font-semibold">6호선 월드컵경기장역</h2>
+          <TabsContent value="subway" className="box mt-8 p-6 md:p-8">
+            <h2 className="text-2xl md:text-3xl">6호선 월드컵경기장역</h2>
             <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed">
               <li>2번 출구 → 후문 방향 산책로로 약 500m (7분)</li>
               <li>1번 출구 → 정문 방향, 월드컵경기장 사거리 횡단보도 건너 약 800m (10분)</li>
             </ul>
           </TabsContent>
 
-          <TabsContent value="bus" className="pt-6">
-            <p className="mb-4">정류장: 월드컵경기장서측.문화비축기지</p>
-            <ul className="divide-y border-y">
+          <TabsContent value="bus" className="box mt-8 p-6 md:p-8">
+            <p className="mb-4 text-lg font-bold">정류장: 월드컵경기장서측.문화비축기지</p>
+            <ul className="divide-y">
               {buses.map((b) => (
                 <li key={b.no} className="flex items-center gap-3 py-4">
-                  <span className={`inline-flex min-w-16 justify-center rounded-full px-3 py-1 font-semibold text-white ${busColor[b.type]}`}>{b.no}</span>
+                  <span className={`inline-flex min-w-16 justify-center rounded-full px-3 py-1 font-bold text-white dark:text-[#111] ${busColor[b.type]}`}>{b.no}</span>
                   <span className="w-10 shrink-0 text-sm text-muted-foreground">{b.type}</span>
                   <span className="text-[15px]">{b.route}</span>
                 </li>
@@ -67,8 +67,8 @@ export default function DirectionsPage() {
             </ul>
           </TabsContent>
 
-          <TabsContent value="car" className="pt-2">
-            <dl className="divide-y border-b">
+          <TabsContent value="car" className="box mt-8 px-6 pt-2 pb-6 md:px-8">
+            <dl className="divide-y">
               {[
                 ["운영시간", "24시간, 요금은 09:00~22:00에만 받음 (연중무휴)"],
                 ["주차면수", "총 42면 (장애인 2, 임산부 1, 여성우선 4, 전기차 1 포함)"],
@@ -81,7 +81,7 @@ export default function DirectionsPage() {
                 </div>
               ))}
             </dl>
-            <p className="mt-4 text-sm text-rose-text">주차 공간이 좁고 주말에는 길이 막히니 대중교통을 이용해 주세요.</p>
+            <p className="border-t pt-5 font-semibold text-brand">주차 공간이 좁고 주말에는 길이 막히니 대중교통을 이용해 주세요.</p>
           </TabsContent>
         </Tabs>
       </PageBody>

@@ -35,7 +35,7 @@ function AppleIcon() {
 
 const providerStyles = {
   kakao: { label: "카카오로 계속하기", icon: KakaoIcon, className: "bg-[#FEE500] text-black/85 hover:bg-[#F5DC00]" },
-  google: { label: "Google로 계속하기", icon: GoogleIcon, className: "border bg-white text-[#1f1f1f] hover:bg-neutral-50" },
+  google: { label: "Google로 계속하기", icon: GoogleIcon, className: "bg-white text-[#1f1f1f] hover:bg-neutral-50" },
   apple: { label: "Apple로 계속하기", icon: AppleIcon, className: "bg-black text-white hover:bg-neutral-800 dark:bg-white dark:text-black" },
 } as const;
 
@@ -54,7 +54,7 @@ async function LoginButtons({ searchParams }: { searchParams: PageProps<"/login"
   const social = (["kakao", "google", "apple"] as const).filter((p) => enabledProviders.includes(p));
   return (
     <>
-      <ul className="mt-10 w-full space-y-3">
+      <ul className="mt-8 w-full space-y-3 empty:hidden">
         {social.map((id) => {
           const { label, icon: Icon, className } = providerStyles[id];
           return (
@@ -65,7 +65,7 @@ async function LoginButtons({ searchParams }: { searchParams: PageProps<"/login"
                   await signIn(id, { redirectTo: next });
                 }}
               >
-                <button type="submit" className={`flex h-14 w-full items-center justify-center gap-3 rounded-full text-base font-medium ${className}`}>
+                <button type="submit" className={`flex h-14 w-full items-center justify-center gap-3 rounded-full border border-[#111] text-base font-bold ${className}`}>
                   <Icon />
                   {label}
                 </button>
@@ -89,7 +89,7 @@ async function LoginButtons({ searchParams }: { searchParams: PageProps<"/login"
                   await signIn("dev-login", { role, redirectTo: role === "ADMIN" && next === "/mypage" ? "/admin" : next });
                 }}
               >
-                <button type="submit" className="h-11 w-full rounded-full border text-sm hover:border-brand hover:text-brand">
+                <button type="submit" className="h-11 w-full rounded-full border text-sm font-bold hover:bg-accent hover:text-accent-foreground">
                   {role === "ADMIN" ? "관리자로" : "회원으로"} 로그인
                 </button>
               </form>
@@ -104,13 +104,14 @@ async function LoginButtons({ searchParams }: { searchParams: PageProps<"/login"
 // SCR-060 로그인 (FN-070)
 export default function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
-    <div className="mx-auto flex max-w-sm flex-col items-center px-4 py-16 md:py-24">
-      <p className="font-heading text-4xl text-brand">문화비축기지</p>
-      <h1 className="mt-6 text-center font-sans text-xl font-semibold">
+    <div className="-mt-24 border-b bg-pop-pink px-[18px] pt-36 pb-20 md:pt-44 md:pb-28">
+      <div className="box mx-auto flex max-w-[460px] flex-col items-center px-6 py-10 md:px-10">
+      <h1 className="text-center text-5xl">어서 와요!</h1>
+      <p className="mt-4 text-center text-lg font-semibold">
         로그인하고 관심 행사 알림과
         <br />
         문의 답변을 받아 보세요
-      </h1>
+      </p>
       <Suspense fallback={<div className="mt-10 h-48" />}>
         <LoginButtons searchParams={searchParams} />
       </Suspense>
@@ -125,6 +126,7 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
         </Link>
         에 동의하게 됩니다.
       </p>
+      </div>
     </div>
   );
 }

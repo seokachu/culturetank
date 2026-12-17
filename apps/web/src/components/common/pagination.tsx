@@ -6,12 +6,12 @@ import { cn } from "@/lib/utils";
 export function Pagination({ page, totalPages, hrefFor }: { page: number; totalPages: number; hrefFor: (p: number) => string }) {
   if (totalPages <= 1) return null;
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
-  const cls = "inline-flex size-11 items-center justify-center rounded-full";
+  const cls = "inline-flex size-11 items-center justify-center rounded-full border border-transparent font-bold";
 
   return (
     <nav aria-label="페이지" className="mt-8 flex justify-center gap-1">
       {page > 1 ? (
-        <Link href={hrefFor(page - 1)} className={cn(cls, "hover:bg-muted")} aria-label="이전 페이지">
+        <Link href={hrefFor(page - 1)} className={cn(cls, "hover:border-border hover:bg-card")} aria-label="이전 페이지">
           <ChevronLeft className="size-4" />
         </Link>
       ) : (
@@ -24,13 +24,13 @@ export function Pagination({ page, totalPages, hrefFor }: { page: number; totalP
           key={p}
           href={hrefFor(p)}
           aria-current={p === page ? "page" : undefined}
-          className={cn(cls, p === page ? "bg-primary text-primary-foreground" : "hover:bg-muted")}
+          className={cn(cls, p === page ? "border-[#111] bg-primary text-primary-foreground" : "hover:border-border hover:bg-card")}
         >
           {p}
         </Link>
       ))}
       {page < totalPages ? (
-        <Link href={hrefFor(page + 1)} className={cn(cls, "hover:bg-muted")} aria-label="다음 페이지">
+        <Link href={hrefFor(page + 1)} className={cn(cls, "hover:border-border hover:bg-card")} aria-label="다음 페이지">
           <ChevronRight className="size-4" />
         </Link>
       ) : (

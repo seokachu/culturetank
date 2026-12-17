@@ -19,7 +19,7 @@ export default async function AdminDashboardPage() {
 
   return (
     <>
-      <h1 className="mb-6 font-sans text-2xl font-bold">대시보드</h1>
+      <h1 className="mb-6 text-4xl">대시보드</h1>
       <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {cards.map(({ label, value, href, icon: Icon, highlight }) => {
           const body = (
@@ -32,11 +32,11 @@ export default async function AdminDashboardPage() {
           return (
             <li key={label}>
               {href ? (
-                <Link href={href} className="block rounded-2xl border p-5 hover:border-brand">
+                <Link href={href} className="block rounded-2xl border bg-card p-5 hover:bg-accent hover:text-accent-foreground">
                   {body}
                 </Link>
               ) : (
-                <div className="rounded-2xl border p-5">{body}</div>
+                <div className="rounded-2xl border bg-card p-5">{body}</div>
               )}
             </li>
           );
@@ -44,11 +44,11 @@ export default async function AdminDashboardPage() {
       </ul>
 
       <section className="mt-10">
-        <h2 className="mb-3 font-sans text-lg font-semibold">답변을 기다리는 문의</h2>
+        <h2 className="mb-3 text-2xl">답변을 기다리는 문의</h2>
         {pending.items.length === 0 ? (
-          <p className="rounded-2xl border p-6 text-center text-muted-foreground">모든 문의에 답변했어요</p>
+          <p className="rounded-2xl border bg-card p-6 text-center text-muted-foreground">모든 문의에 답변했어요</p>
         ) : (
-          <ul className="divide-y rounded-2xl border">
+          <ul className="divide-y rounded-2xl border bg-card">
             {pending.items.map((q) => (
               <li key={q.id}>
                 <Link href={`/admin/inquiry/${q.id}`} className="flex items-center gap-3 p-4 hover:bg-muted">

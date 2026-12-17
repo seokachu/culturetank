@@ -17,11 +17,11 @@ export default function TermsPage() {
     <>
       <PageHeader title="이용약관" description="시행일 2026년 12월 15일 (초안)" />
       <PageBody narrow>
-        <div className="space-y-8">
+        <div className="box space-y-8 p-6 md:p-10">
           {articles.map((a) => (
             <section key={a.h}>
-              <h2 className="font-sans text-lg font-bold">{a.h}</h2>
-              <p className="mt-2 leading-relaxed text-muted-foreground">{a.p}</p>
+              <h2 className="text-2xl">{a.h}</h2>
+              <p className="mt-2 leading-relaxed">{a.p}</p>
             </section>
           ))}
         </div>

@@ -2,11 +2,8 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { PopBand, PopTankPicker } from "@/components/home/pop-home";
-import { EventImage } from "@/components/event/event-image";
-import { FavoriteButton } from "@/components/event/favorite-button";
+import { EventCard } from "@/components/event/event-card";
 import { EmptyState } from "@/components/common/empty-state";
-import { formatPeriod } from "@/lib/dates";
-import { eventStatusLabel } from "@/lib/labels";
 import { listEvents } from "@/server/services/events";
 import { listNotices } from "@/server/services/notices";
 import "./home.css";
@@ -23,8 +20,6 @@ const visit = [
   { title: "월요일", text: "실내 시설이 쉬는 날이에요", href: "/notice" },
   { title: "걸어서 7분", text: "6호선 월드컵경기장역 2번 출구", href: "/directions" },
 ];
-
-const eventColors = ["orange", "blue", "mint"];
 
 // SCR-001 메인 (FN-010, FN-011). 메인에만 쓰는 팝 테마는 home.css (ADR-0013)
 export default async function HomePage() {
@@ -101,22 +96,7 @@ export default async function HomePage() {
             <ul className="events">
               {upcoming.map((e, i) => (
                 <li key={e.id}>
-                  <article className="ev" style={{ background: `var(--pop-${eventColors[i % 3]})` }}>
-                    <div className="ev-pic">
-                      <EventImage src={e.image} alt="" fill sizes="(min-width: 900px) 430px, 100vw" className="object-cover" />
-                    </div>
-                    <div className="ev-text">
-                      <span className="tag">{eventStatusLabel[e.status]}</span>
-                      <p className="ev-date han">{formatPeriod(e.startDate, e.endDate)}</p>
-                      <h3>
-                        <Link href={`/event/${e.id}`}>{e.title}</Link>
-                      </h3>
-                      <p>{e.place}</p>
-                    </div>
-                    <div className="ev-fav">
-                      <FavoriteButton eventId={e.id} title={e.title} />
-                    </div>
-                  </article>
+                  <EventCard event={e} index={i} />
                 </li>
               ))}
             </ul>

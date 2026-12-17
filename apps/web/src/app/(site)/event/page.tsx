@@ -26,15 +26,14 @@ async function EventList({ searchParams }: { searchParams: PageProps<"/event">["
 
   return (
     <>
-      <nav aria-label="행사 상태" className="mb-8 flex gap-2 overflow-x-auto">
+      <nav aria-label="행사 상태" className="mb-8 flex flex-wrap gap-2">
         {filters.map((f) => (
           <Link
             key={f.value}
             href={f.value === "ongoing" ? "/event" : `/event?status=${f.value}`}
             aria-current={status === f.value ? "page" : undefined}
             className={cn(
-              "inline-flex h-11 shrink-0 items-center rounded-full border px-5",
-              status === f.value ? "border-primary bg-primary text-primary-foreground" : "hover:border-brand hover:text-brand",
+              "chip", status === f.value && "chip-on",
             )}
           >
             {f.label}
@@ -49,11 +48,11 @@ async function EventList({ searchParams }: { searchParams: PageProps<"/event">["
         </EmptyState>
       ) : (
         <>
-          <p className="mb-4 text-sm text-muted-foreground">총 {list.length}개</p>
-          <ul className="divide-y border-y">
-            {list.map((e) => (
+          <p className="mb-5 text-lg font-bold">총 {list.length}개</p>
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {list.map((e, i) => (
               <li key={e.id}>
-                <EventCard event={e} />
+                <EventCard event={e} index={i} />
               </li>
             ))}
           </ul>
@@ -65,12 +64,9 @@ async function EventList({ searchParams }: { searchParams: PageProps<"/event">["
 
 function ListSkeleton() {
   return (
-    <div className="divide-y border-y">
+    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {[0, 1, 2].map((i) => (
-        <div key={i} className="grid grid-cols-[auto_1fr] items-center gap-4 py-6 md:gap-10">
-          <Skeleton className="aspect-[3/2] w-28 rounded-lg md:w-60 md:rounded-leaf" />
-          <Skeleton className="h-16 w-2/3" />
-        </div>
+        <Skeleton key={i} className="h-[480px] rounded-3xl border" />
       ))}
     </div>
   );

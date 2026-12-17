@@ -85,7 +85,7 @@ export function FaqManager({ initial }: { initial: Faq[] }) {
             type="button"
             aria-pressed={category === c}
             onClick={() => setCategory(c)}
-            className={cn("h-10 rounded-full border px-4 text-sm", category === c ? "border-primary bg-primary text-primary-foreground" : "hover:border-brand")}
+            className={cn("h-10 rounded-full border px-4 text-sm", category === c ? "bg-primary text-primary-foreground" : "hover:bg-accent hover:text-accent-foreground")}
           >
             {faqCategoryLabel[c]} {items.filter((f) => f.category === c).length}
           </button>
@@ -95,7 +95,7 @@ export function FaqManager({ initial }: { initial: Faq[] }) {
         </Button>
       </div>
 
-      <ol className="divide-y rounded-2xl border">
+      <ol className="divide-y rounded-2xl border bg-card">
         {list.map((f, i) => (
           <li key={f.id} className="flex items-start gap-3 p-4">
             <span className="mt-0.5 w-6 text-center text-sm text-muted-foreground tabular-nums">{i + 1}</span>

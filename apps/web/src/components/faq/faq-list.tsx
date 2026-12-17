@@ -42,20 +42,17 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
         <label htmlFor="faq-search" className="sr-only">
           질문 검색
         </label>
-        <Input id="faq-search" value={keyword} onChange={(e) => setKeyword(e.target.value)} placeholder="궁금한 내용을 입력하세요" className="h-12 rounded-full pl-12 text-base" />
+        <Input id="faq-search" value={keyword} onChange={(e) => setKeyword(e.target.value)} placeholder="궁금한 내용을 입력하세요" className="h-14 rounded-full pl-12 text-lg!" />
       </div>
 
-      <div role="group" aria-label="분류" className="mt-5 flex gap-2 overflow-x-auto">
+      <div role="group" aria-label="분류" className="mt-5 flex flex-wrap gap-2">
         {(["ALL", ...faqCategoryKeys] as const).map((c) => (
           <button
             key={c}
             type="button"
             aria-pressed={category === c}
             onClick={() => setCategory(c)}
-            className={cn(
-              "h-11 shrink-0 rounded-full border px-5",
-              category === c ? "border-primary bg-primary text-primary-foreground" : "hover:border-brand hover:text-brand",
-            )}
+            className={cn("chip", category === c && "chip-on")}
           >
             {c === "ALL" ? "전체" : faqCategoryLabel[c]}
           </button>
@@ -65,27 +62,27 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
       <div className="mt-6" aria-live="polite">
         {list.length === 0 ? (
           <EmptyState icon={MessageCircleQuestion} title="찾는 답이 없나요?">
-            <Link href="/inquiry/new" className="inline-flex h-11 items-center rounded-full bg-primary px-5 text-primary-foreground">
+            <Link href="/inquiry/new" className="btn">
               1:1 문의하기
             </Link>
           </EmptyState>
         ) : (
-          <Accordion type="multiple" value={open} onValueChange={setOpen} className="border-t">
+          <Accordion type="multiple" value={open} onValueChange={setOpen} className="space-y-4 border-0">
             {list.map((f) => (
-              <AccordionItem key={f.id} value={`faq-${f.id}`} id={`faq-${f.id}`} className="border-b">
-                <AccordionTrigger className="py-5 text-base hover:no-underline">
-                  <span className="flex gap-3">
-                    <span className="font-bold text-brand" aria-hidden>
+              <AccordionItem key={f.id} value={`faq-${f.id}`} id={`faq-${f.id}`} className="box overflow-hidden border-b">
+                <AccordionTrigger className="rounded-none px-5 py-5 text-lg font-bold hover:bg-accent hover:text-accent-foreground hover:no-underline">
+                  <span className="flex items-center gap-3">
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-[#111] bg-pop-yellow font-heading font-normal text-[#111]" aria-hidden>
                       Q
                     </span>
                     <span>
-                      <span className="mr-2 text-sm text-muted-foreground">[{faqCategoryLabel[f.category]}]</span>
+                      <span className="mr-2 text-sm">[{faqCategoryLabel[f.category]}]</span>
                       {f.question}
                     </span>
                   </span>
                 </AccordionTrigger>
-                <AccordionContent className="flex gap-3 rounded-2xl bg-muted p-5 text-[15px] leading-relaxed">
-                  <span className="font-bold text-brand" aria-hidden>
+                <AccordionContent className="flex gap-3 border-t p-5 text-base leading-relaxed">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-[#111] bg-pop-pink font-heading text-[#111]" aria-hidden>
                     A
                   </span>
                   <p>{f.answer}</p>

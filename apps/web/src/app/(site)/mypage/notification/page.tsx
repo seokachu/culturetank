@@ -9,7 +9,7 @@ export default async function NotificationPage() {
   const user = await pageUser("/mypage/notification");
   return (
     <>
-      <h1 className="mb-6 text-2xl">알림 설정</h1>
+      <h1 className="mb-6 text-4xl md:text-5xl">알림 설정</h1>
       <NotificationSettings initial={{ notifyEvent: user.notifyEvent, notifyInquiry: user.notifyInquiry }} />
     </>
   );

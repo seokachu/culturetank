@@ -18,7 +18,7 @@ function Highlight({ text, q }: { text: string; q: string }) {
       {parts.map((p, i) => (
         <span key={i}>
           {p}
-          {i < parts.length - 1 && <mark className="rounded bg-brand-subtle px-0.5 text-brand">{q}</mark>}
+          {i < parts.length - 1 && <mark className="rounded bg-pop-yellow px-0.5 text-[#111]">{q}</mark>}
         </span>
       ))}
     </>
@@ -30,10 +30,10 @@ function Group({ title, count, more, children }: { title: string; count: number;
   return (
     <section className="mt-10">
       <div className="mb-3 flex items-end justify-between">
-        <h2 className="font-sans text-xl font-bold">
+        <h2 className="text-3xl">
           {title} <span className="font-sans text-base text-brand">{count}</span>
         </h2>
-        <Link href={more} className="flex min-h-11 items-center text-sm text-muted-foreground hover:text-brand">
+        <Link href={more} className="flex min-h-11 items-center font-bold underline-offset-4 hover:underline">
           더 보기
         </Link>
       </div>
@@ -52,8 +52,8 @@ async function Results({ searchParams }: { searchParams: PageProps<"/search">["s
         <label htmlFor="q" className="sr-only">
           검색어
         </label>
-        <Input id="q" name="q" defaultValue={q} placeholder="공지, 행사, 자주하는 질문 검색" minLength={2} maxLength={50} className="h-14 rounded-full px-6 text-lg" autoFocus={!q} />
-        <Button type="submit" size="icon" className="size-14 shrink-0 rounded-full" aria-label="검색">
+        <Input id="q" name="q" defaultValue={q} placeholder="공지, 행사, 자주하는 질문 검색" minLength={2} maxLength={50} className="h-16 rounded-full px-7 text-xl!" autoFocus={!q} />
+        <Button type="submit" size="icon" className="size-16 shrink-0 rounded-full" aria-label="검색">
           <Search className="size-6" />
         </Button>
       </form>
@@ -85,7 +85,7 @@ async function SearchResults({ q }: { q: string }) {
       </div>
     );
 
-  const row = "block py-4 hover:text-brand";
+  const row = "block px-2 py-4 transition-[background,padding] hover:bg-accent hover:pl-6 hover:text-accent-foreground [&_p]:text-inherit";
   return (
     <>
       <p className="mt-8 text-muted-foreground">
@@ -95,7 +95,7 @@ async function SearchResults({ q }: { q: string }) {
         {r.events.items.map((e) => (
           <li key={e.id}>
             <Link href={`/event/${e.id}`} className={row}>
-              <p className="font-medium">
+              <p className="text-lg font-bold">
                 <Highlight text={e.title} q={q} />
               </p>
               <p className="mt-1 line-clamp-1 text-sm text-muted-foreground">
@@ -109,7 +109,7 @@ async function SearchResults({ q }: { q: string }) {
         {r.notices.items.map((n) => (
           <li key={n.id}>
             <Link href={`/notice/${n.id}`} className={row}>
-              <p className="font-medium">
+              <p className="text-lg font-bold">
                 <Highlight text={n.title} q={q} />
               </p>
               <p className="mt-1 text-sm text-muted-foreground">{dotDate(n.date)}</p>
@@ -121,7 +121,7 @@ async function SearchResults({ q }: { q: string }) {
         {r.faqs.items.map((f) => (
           <li key={f.id}>
             <Link href={`/faq#faq-${f.id}`} className={row}>
-              <p className="font-medium">
+              <p className="text-lg font-bold">
                 <Highlight text={f.question} q={q} />
               </p>
               <p className="mt-1 line-clamp-1 text-sm text-muted-foreground">
@@ -139,7 +139,7 @@ async function SearchResults({ q }: { q: string }) {
 export default function SearchPage({ searchParams }: PageProps<"/search">) {
   return (
     <PageBody narrow>
-      <h1 className="mb-6 text-[28px] leading-[1.3] text-brand md:text-4xl md:leading-[1.3]">검색</h1>
+      <h1 className="mb-6 text-[clamp(2.6rem,8vw,6rem)] leading-[1.06]">뭐 찾아요?</h1>
       <Suspense>
         <Results searchParams={searchParams} />
       </Suspense>
