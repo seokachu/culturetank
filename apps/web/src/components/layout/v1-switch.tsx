@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { History } from "lucide-react";
 import { useIsApp } from "@/hooks/use-is-app";
@@ -14,7 +13,7 @@ export function V1Switch() {
 
   const page = v1PageFor[pathname] ?? "index.html";
   return (
-    <Link
+    <a
       href={`/v1/${page}`}
       className="fixed bottom-4 left-4 z-30 inline-flex h-11 items-center gap-2 rounded-full border bg-card px-4 text-sm font-bold shadow-[4px_4px_0_var(--border)] hover:bg-accent hover:text-accent-foreground"
     >
@@ -22,6 +21,6 @@ export function V1Switch() {
       <span>
         v1<span className="max-md:sr-only"> 보기</span>
       </span>
-    </Link>
+    </a>
   );
 }
