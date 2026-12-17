@@ -1,6 +1,7 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
 import { api } from "@/lib/api-client";
 
 // 로그인 정보·관심 행사 id를 한 번만 불러와 여러 컴포넌트가 나눠 쓴다.
@@ -49,6 +50,12 @@ export function setFavoriteLocal(id: number, on: boolean) {
   set({ favoriteIds: next });
 }
 
-export function refreshMe() {
-  return load();
+// 로그인(/login)과 로그아웃·탈퇴(/mypage)는 화면을 새로 받지 않고 이동하므로, 그 화면을 거친 뒤에는 다시 불러온다
+let stale = false;
+export function useRefreshMe() {
+  const pathname = usePathname();
+  useEffect(() => {
+    if (stale) void load();
+    stale = pathname === "/login" || pathname === "/mypage";
+  }, [pathname]);
 }

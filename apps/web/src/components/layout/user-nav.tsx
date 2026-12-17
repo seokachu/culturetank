@@ -1,15 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { Shield, User } from "lucide-react";
+import { User } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useIsApp } from "@/hooks/use-is-app";
-import { useMe } from "@/hooks/use-me";
+import { useMe, useRefreshMe } from "@/hooks/use-me";
 
-// FN-001 4번: 로그인 상태에 따라 "로그인" / "마이페이지", 관리자에게는 "관리자" 추가
+// FN-001 4번: 로그인 상태에 따라 "로그인" / "마이페이지" (관리자 화면은 로그인 직후와 마이페이지에서 들어간다)
 export function UserNav() {
+  useRefreshMe();
   const { loaded, user } = useMe();
-  const isApp = useIsApp();
   if (!loaded) return <span className="hidden h-10 w-[68px] lg:inline-block" aria-hidden />;
 
   if (!user)
@@ -20,21 +19,12 @@ export function UserNav() {
     );
 
   return (
-    <div className="hidden items-center lg:flex">
-      {user.role === "ADMIN" && !isApp && (
-        <Button variant="ghost" size="icon-lg" aria-label="관리자" asChild>
-          <Link href="/admin">
-            <Shield className="size-5" />
-          </Link>
-        </Button>
-      )}
-      <Button variant="ghost" className="h-10 rounded-full" asChild>
-        <Link href="/mypage">
-          <User className="size-5" />
-          <span className="max-w-24 truncate">{user.name ?? "마이페이지"}</span>
-        </Link>
-      </Button>
-    </div>
+    <Button variant="ghost" className="hidden h-10 rounded-full lg:inline-flex" asChild>
+      <Link href="/mypage">
+        <User className="size-5" />
+        <span className="max-w-24 truncate">{user.name ?? "마이페이지"}</span>
+      </Link>
+    </Button>
   );
 }
 

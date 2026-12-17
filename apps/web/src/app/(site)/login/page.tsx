@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -41,15 +42,24 @@ const providerStyles = {
 
 /** next 는 우리 사이트 안의 주소만 허용 (FN-070 처리 흐름 3) */
 function safeNext(v: unknown) {
-  return typeof v === "string" && v.startsWith("/") && !v.startsWith("//") ? v : "/mypage";
+  return typeof v === "string" && v.startsWith("/") && !v.startsWith("//") ? v : null;
+}
+
+/** 가려던 곳이 없을 때: 관리자는 관리자 화면, 회원은 마이페이지. 앱에서는 관리자 화면을 쓰지 않는다 (FN-090) */
+async function homeFor(role: string) {
+  const isApp = (await headers()).get("user-agent")?.includes("CultureTankApp");
+  return role === "ADMIN" && !isApp ? "/admin" : "/mypage";
 }
 
 async function LoginButtons({ searchParams }: { searchParams: PageProps<"/login">["searchParams"] }) {
   await connection(); // 서버 액션 인자 암호화(무작위 값)는 요청 시점에만
   const sp = await searchParams;
   const next = safeNext(sp.next);
-  // 이미 로그인한 사용자는 원래 가려던 곳(기본 마이페이지)으로 (IA 5장)
-  if (await getCurrentUser()) redirect(next);
+  // 이미 로그인한 사용자는 원래 가려던 곳이나 권한에 맞는 첫 화면으로 (IA 5장)
+  const user = await getCurrentUser();
+  if (user) redirect(next ?? (await homeFor(user.role)));
+  // 로그인 전에는 권한을 모르므로, 로그인 뒤 이 화면으로 돌아와 위에서 나눈다
+  const redirectTo = next ?? "/login";
 
   const social = (["kakao", "google", "apple"] as const).filter((p) => enabledProviders.includes(p));
   return (
@@ -62,7 +72,7 @@ async function LoginButtons({ searchParams }: { searchParams: PageProps<"/login"
               <form
                 action={async () => {
                   "use server";
-                  await signIn(id, { redirectTo: next });
+                  await signIn(id, { redirectTo });
                 }}
               >
                 <button type="submit" className={`flex h-14 w-full items-center justify-center gap-3 rounded-full border border-[#111] text-base font-bold ${className}`}>
@@ -86,7 +96,7 @@ async function LoginButtons({ searchParams }: { searchParams: PageProps<"/login"
                 key={role}
                 action={async () => {
                   "use server";
-                  await signIn("dev-login", { role, redirectTo: role === "ADMIN" && next === "/mypage" ? "/admin" : next });
+                  await signIn("dev-login", { role, redirectTo });
                 }}
               >
                 <button type="submit" className="h-11 w-full rounded-full border text-sm font-bold hover:bg-accent hover:text-accent-foreground">

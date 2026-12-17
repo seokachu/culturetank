@@ -10,7 +10,7 @@ import { providerLabel } from "@/lib/labels";
 
 export const metadata: Metadata = { title: "마이페이지" };
 
-// SCR-070 마이페이지 (FN-072 탈퇴, FN-104 테마)
+// SCR-070 마이페이지 (FN-072 탈퇴)
 export default async function MypagePage() {
   const user = await pageUser("/mypage");
   const [inquiryCount, favoriteCount, account] = await Promise.all([
