@@ -10,7 +10,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { inquiryCategoryKeys, inquiryCategoryLabel } from "@/lib/labels";
+import { inquiryCategoryColor, inquiryCategoryKeys, inquiryCategoryLabel } from "@/lib/labels";
 import { inquiryCreateInput, inquiryInput } from "@/lib/validation";
 import { ApiError, api, goLogin, uploadFile } from "@/lib/api-client";
 import { cn } from "@/lib/utils";
@@ -150,7 +150,7 @@ export function InquiryForm({ defaults, mode = "create", inquiryId }: { defaults
               key={c}
               className={cn(
                 "inline-flex h-11 cursor-pointer items-center rounded-full border bg-card px-5 font-bold has-focus-visible:ring-3 has-focus-visible:ring-ring/50",
-                category === c ? "bg-primary text-primary-foreground" : "hover:bg-accent hover:text-accent-foreground",
+                category === c ? cn(inquiryCategoryColor[c], "text-[#111]") : "hover:bg-accent hover:text-accent-foreground",
               )}
             >
               <input

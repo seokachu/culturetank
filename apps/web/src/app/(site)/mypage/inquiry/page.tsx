@@ -5,7 +5,9 @@ import { EmptyState } from "@/components/common/empty-state";
 import { Pagination } from "@/components/common/pagination";
 import { InquiryStatusBadge } from "@/components/mypage/inquiry-status-badge";
 import { dotDate } from "@/lib/dates";
-import { inquiryCategoryLabel } from "@/lib/labels";
+import { Badge } from "@/components/ui/badge";
+import { inquiryCategoryColor, inquiryCategoryLabel } from "@/lib/labels";
+import { cn } from "@/lib/utils";
 import { pageUser } from "@/server/page-auth";
 import { listMyInquiries } from "@/server/services/inquiries";
 
@@ -34,8 +36,8 @@ export default async function MyInquiryPage({ searchParams }: PageProps<"/mypage
               <li key={q.id}>
                 <Link href={`/mypage/inquiry/${q.id}`} className="flex items-center gap-3 px-2 py-4 transition-[background,padding] hover:bg-accent hover:pl-5 hover:text-accent-foreground [&_p]:text-inherit">
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm text-muted-foreground">{inquiryCategoryLabel[q.category]}</p>
-                    <p className="truncate text-lg font-bold">{q.title}</p>
+                    <Badge className={cn("border-[#111] text-[#111]", inquiryCategoryColor[q.category])}>{inquiryCategoryLabel[q.category]}</Badge>
+                    <p className="mt-1.5 truncate text-lg font-bold">{q.title}</p>
                     <p className="mt-0.5 text-sm text-muted-foreground">{dotDate(q.date)}</p>
                   </div>
                   <InquiryStatusBadge status={q.status} />

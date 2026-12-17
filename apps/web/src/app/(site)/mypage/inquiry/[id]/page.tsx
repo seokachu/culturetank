@@ -5,7 +5,9 @@ import { ChevronLeft, Download, Pencil } from "lucide-react";
 import { InquiryStatusBadge } from "@/components/mypage/inquiry-status-badge";
 import { DeleteButton } from "@/components/common/delete-button";
 import { dotDate } from "@/lib/dates";
-import { inquiryCategoryLabel } from "@/lib/labels";
+import { Badge } from "@/components/ui/badge";
+import { inquiryCategoryColor, inquiryCategoryLabel } from "@/lib/labels";
+import { cn } from "@/lib/utils";
 import { AppError } from "@/server/errors";
 import { pageUser } from "@/server/page-auth";
 import { getMyInquiry } from "@/server/services/inquiries";
@@ -32,7 +34,7 @@ export default async function MyInquiryDetailPage({ params }: PageProps<"/mypage
       </Link>
       <div className="flex items-center gap-2">
         <InquiryStatusBadge status={q.status} />
-        <span className="text-sm text-muted-foreground">{inquiryCategoryLabel[q.category]}</span>
+        <Badge className={cn("border-[#111] text-[#111]", inquiryCategoryColor[q.category])}>{inquiryCategoryLabel[q.category]}</Badge>
       </div>
       <h1 className="mt-3 text-3xl leading-tight md:text-4xl">{q.title}</h1>
       <p className="mt-1 text-sm text-muted-foreground">{dotDate(q.date)} 작성</p>
