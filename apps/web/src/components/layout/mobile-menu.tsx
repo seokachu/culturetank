@@ -56,9 +56,9 @@ export function MobileMenu() {
           <div className="flex gap-2 py-4">
             <MobileUserLink onNavigate={() => setOpen(false)} />
             <Button variant="outline" className="h-11 rounded-full" asChild>
-              <Link href="/v1/index.html">
+              <a href="/v1/index.html">
                 <History /> v1 보기
-              </Link>
+              </a>
             </Button>
           </div>
         </nav>

@@ -17,6 +17,12 @@ export function SiteFooter() {
             </a>
             <br />
             개인 포트폴리오로 만든 비공식 리디자인 사이트이며, 실제 공원 운영과 관계없습니다.
+            <br />
+            {/* Open-Meteo 이용 조건(CC BY 4.0)에 따른 출처 표시 */}
+            날씨 자료:{" "}
+            <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-[#111]">
+              Open-Meteo
+            </a>
           </p>
         </div>
         <ul>
@@ -31,9 +37,9 @@ export function SiteFooter() {
             </Link>
           </li>
           <li>
-            <Link href="/v1/index.html" className={link}>
+            <a href="/v1/index.html" className={link}>
               2021년 버전(v1) 보기
-            </Link>
+            </a>
           </li>
         </ul>
       </div>

@@ -53,14 +53,13 @@ export async function TodayPark() {
         {weather && (
           <li>
             <span className="today-key">날씨</span>
-            <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">
+            {/* 눌러서 볼 것이 없는 줄이라 링크가 아니다. 출처는 푸터에 표시 */}
+            <div>
               <b>
                 {weather.temperature}°, {weather.name}
               </b>
-              <small>
-                해넘이 {weather.sunset}, <span className="whitespace-nowrap">Open-Meteo 제공</span>
-              </small>
-            </a>
+              <small>해넘이 {weather.sunset}</small>
+            </div>
           </li>
         )}
       </ul>
