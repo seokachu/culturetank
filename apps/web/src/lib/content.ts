@@ -15,20 +15,38 @@ export const gallery = [1, 2, 3, 4, 5, 6].map((n) => ({
   alt: ["언덕에서 내다보는 콘크리트 전망창과 그 뒤의 탱크", "색이 다른 철판을 이어 붙인 T6 커뮤니티센터", "컨테이너를 쌓아 만든 청록색 작업장", "밤에 불을 밝힌 탱크와 월드컵경기장", "T6 안에 있는 카페 Tank6", "둥근 풀밭 너머로 보이는 콘크리트 입구"][n - 1],
 }));
 
-export type BusType = "간선" | "지선" | "광역";
-export const buses: { no: string; type: BusType; route: string }[] = [
-  { no: "710", type: "간선", route: "상암차고지 ↔ 수유역·강북구청" },
-  { no: "571", type: "간선", route: "가산동 ↔ 진관공영차고지" },
-  { no: "6715", type: "지선", route: "신월동 ↔ 상암동" },
-  { no: "7019", type: "지선", route: "은평차고지 ↔ 서소문" },
-  { no: "7715", type: "지선", route: "은평차고지 ↔ 연신내역" },
-  { no: "9711", type: "광역", route: "킨텍스제2전시장 ↔ 양재동" },
+export type BusType = "간선" | "지선" | "광역" | "마을";
+export const busStops: { name: string; buses: { no: string; type: BusType }[] }[] = [
+  {
+    name: "월드컵경기장서측.문화비축기지",
+    buses: [
+      { no: "571", type: "간선" },
+      { no: "710", type: "간선" },
+      { no: "760", type: "간선" },
+      { no: "6715", type: "지선" },
+      { no: "7019", type: "지선" },
+      { no: "7715", type: "지선" },
+      { no: "9711", type: "광역" },
+    ],
+  },
+  {
+    name: "월드컵공원입구.문화비축기지입구",
+    buses: [
+      { no: "271", type: "간선" },
+      { no: "6715", type: "지선" },
+      { no: "7011", type: "지선" },
+      { no: "7019", type: "지선" },
+      { no: "7715", type: "지선" },
+      { no: "8777", type: "지선" },
+      { no: "마포08", type: "마을" },
+    ],
+  },
 ];
 
 export const PARK = {
   name: "문화비축기지",
   address: "서울 마포구 증산로 87",
-  phone: "02-376-8410",
+  phone: "02-376-8420",
   lat: 37.5718,
   lng: 126.8936,
 };

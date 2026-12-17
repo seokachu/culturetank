@@ -11,7 +11,7 @@ cp .env.example .env        # AUTH_SECRET 채우기: npx auth secret
 npm install                 # prisma generate 자동 실행
 npm run db:up               # Postgres 17 (localhost:5433)
 npx prisma migrate deploy
-npm run db:seed             # 행사·공지·FAQ·문의 샘플 + 개발용 계정 2개
+npm run db:seed             # 실제 행사·공지·FAQ + 시험용 문의 + 개발용 계정 2개
 npm run dev                 # http://localhost:3000
 ```
 
@@ -26,7 +26,7 @@ npm run dev                 # http://localhost:3000
 | `npm run build` | 운영 빌드 (DB 필요) |
 | `npm run db:migrate` | 스키마 변경 후 마이그레이션 생성 |
 | `npm run db:reset` | DB 비우고 마이그레이션·시드 다시 |
-| `npm run db:real-events` | 직접 확인한 실제 행사를 기존 데이터에 더하기 |
+| `npm run db:real-data` | 예시 행사·공지·FAQ를 실제 데이터(`prisma/real-data.ts`)로 바꾸기. 회원·문의는 그대로 |
 | `npm run db:studio` | Prisma Studio |
 
 ## 구조

@@ -22,10 +22,11 @@ const filters: { value: EventStatus | "all"; label: string }[] = [
 
 async function EventList({ searchParams }: { searchParams: PageProps<"/event">["searchParams"] }) {
   const { status: raw, page: rawPage } = await searchParams;
-  const status = filters.some((f) => f.value === raw) ? (raw as EventStatus | "all") : "ongoing";
+  // 처음 열었을 때 진행 중인 행사가 없으면 예정부터 보여준다
+  const status = filters.some((f) => f.value === raw) ? (raw as EventStatus | "all") : (await pageEvents("ongoing", 1)).total > 0 ? "ongoing" : "upcoming";
   const { items: list, total, page, totalPages } = await pageEvents(status, rawPage);
   // 쪽을 넘기면 화면 맨 위가 아니라 목록이 시작되는 곳으로 간다
-  const hrefFor = (p: number) => `/event?${new URLSearchParams({ ...(status !== "ongoing" && { status }), page: String(p) })}#list`;
+  const hrefFor = (p: number) => `/event?${new URLSearchParams({ status, page: String(p) })}#list`;
 
   return (
     <>
@@ -33,7 +34,7 @@ async function EventList({ searchParams }: { searchParams: PageProps<"/event">["
         {filters.map((f) => (
           <Link
             key={f.value}
-            href={f.value === "ongoing" ? "/event" : `/event?status=${f.value}`}
+            href={`/event?status=${f.value}`}
             scroll={false}
             aria-current={status === f.value ? "page" : undefined}
             className={cn(

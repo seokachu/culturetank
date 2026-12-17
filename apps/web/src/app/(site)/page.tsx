@@ -17,9 +17,9 @@ const panels = [
 
 const visit = [
   { title: "24시간", text: "야외 공원은 언제나 열려 있어요", href: "/guide" },
-  { title: "10~18시", text: "실내 시설. 12~2월은 17시까지", href: "/guide" },
-  { title: "월요일", text: "실내 시설이 쉬는 날이에요", href: "/notice" },
-  { title: "걸어서 7분", text: "6호선 월드컵경기장역 2번 출구", href: "/directions" },
+  { title: "무료 투어", text: "화·목·금·토 10시, 15시 해설 투어", href: "/guide" },
+  { title: "탱크 안은", text: "전시나 공연이 있을 때 열려요", href: "/event" },
+  { title: "걸어서 10분", text: "6호선 월드컵경기장역 2·3번 출구", href: "/directions" },
 ];
 
 // SCR-001 메인 (FN-010, FN-011). 메인에만 쓰는 팝 테마는 home.css (ADR-0013)

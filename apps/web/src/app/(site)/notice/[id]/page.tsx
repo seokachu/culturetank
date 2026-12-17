@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronDown, ChevronLeft, ChevronUp, Download, List } from "lucide-react";
+import { LinkedText } from "@/components/common/linked-text";
 import { NoticeViewCounter } from "@/components/notice/view-counter";
 import { dotDate } from "@/lib/dates";
 import { getNotice, noticeIds } from "@/server/services/notices";
@@ -41,7 +42,7 @@ export default async function NoticeDetailPage({ params }: PageProps<"/notice/[i
       </div>
 
       <div className="mx-auto max-w-[908px] px-[18px] pt-4 pb-24 md:px-6 md:pt-8 md:pb-32">
-      <div className="space-y-4 py-8 text-[17px] leading-relaxed whitespace-pre-line">{notice.content}</div>
+      <div className="space-y-4 py-8 text-[17px] leading-relaxed whitespace-pre-line"><LinkedText text={notice.content} /></div>
 
       {notice.files.length > 0 && (
         <section aria-label="첨부파일" className="box p-4">

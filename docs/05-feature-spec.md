@@ -239,7 +239,7 @@
 
 | 항목 | 타입 | 필수 | 규칙 | 기본값 |
 | --- | --- | --- | --- | --- |
-| status | enum | N | `ongoing`(진행 중), `upcoming`(예정), `ended`(종료), `all` | `ongoing` |
+| status | enum | N | `ongoing`(진행 중), `upcoming`(예정), `ended`(종료), `all` | `ongoing`, 진행 중인 행사가 없으면 `upcoming` |
 | page | number | N | 1 이상 | 1 |
 
 **처리 흐름**

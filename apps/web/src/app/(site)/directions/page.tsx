@@ -4,11 +4,11 @@ import { PageBody, PageHeader } from "@/components/common/page-header";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DirectionsSheet } from "@/components/directions/directions-sheet";
 import { ParkMap } from "@/components/directions/park-map";
-import { buses, PARK, type BusType } from "@/lib/content";
+import { busStops, PARK, type BusType } from "@/lib/content";
 
 export const metadata: Metadata = { title: "오시는길" };
 
-const busColor: Record<BusType, string> = { 간선: "bg-bus-blue", 지선: "bg-bus-green", 광역: "bg-bus-red" };
+const busColor: Record<BusType, string> = { 간선: "bg-bus-blue", 지선: "bg-bus-green", 광역: "bg-bus-red", 마을: "bg-bus-green" };
 
 // SCR-012 오시는길 (FN-021, FN-022)
 export default function DirectionsPage() {
@@ -49,30 +49,34 @@ export default function DirectionsPage() {
           <TabsContent value="subway" className="box mt-8 p-6 md:p-8">
             <h2 className="text-2xl md:text-3xl">6호선 월드컵경기장역</h2>
             <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed">
-              <li>2번 출구 → 후문 방향 산책로로 약 500m (7분)</li>
-              <li>1번 출구 → 정문 방향, 월드컵경기장 사거리 횡단보도 건너 약 800m (10분)</li>
+              <li>2번이나 3번 출구에서 걸어서 약 10분</li>
+              <li>큰 행사가 있는 날은 일부 길이 통제될 수 있어요. 공지사항을 확인해 주세요.</li>
             </ul>
           </TabsContent>
 
           <TabsContent value="bus" className="box mt-8 p-6 md:p-8">
-            <p className="mb-4 text-lg font-bold">정류장: 월드컵경기장서측.문화비축기지</p>
-            <ul className="divide-y">
-              {buses.map((b) => (
-                <li key={b.no} className="flex items-center gap-3 py-4">
-                  <span className={`inline-flex min-w-16 justify-center rounded-full px-3 py-1 font-bold text-white ${busColor[b.type]}`}>{b.no}</span>
-                  <span className="w-10 shrink-0 text-sm text-muted-foreground">{b.type}</span>
-                  <span className="text-[15px]">{b.route}</span>
-                </li>
+            <div className="divide-y">
+              {busStops.map((s) => (
+                <section key={s.name} className="py-5 first:pt-0 last:pb-0">
+                  <h2 className="font-sans text-lg font-bold">{s.name}</h2>
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {s.buses.map((b) => (
+                      <li key={b.no} className={`inline-flex min-w-16 justify-center gap-1.5 rounded-full px-3 py-1 font-bold text-white ${busColor[b.type]}`}>
+                        <span className="font-medium">{b.type}</span> {b.no}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
               ))}
-            </ul>
+            </div>
           </TabsContent>
 
           <TabsContent value="car" className="box mt-8 px-6 pt-2 pb-6 md:px-8">
             <dl className="divide-y">
               {[
                 ["운영시간", "24시간, 요금은 09:00~22:00에만 받음 (연중무휴)"],
-                ["주차면수", "총 42면 (장애인 2, 임산부 1, 여성우선 4, 전기차 1 포함)"],
-                ["요금", "승용차 5분당 150원, 중형차(11인승) 5분당 300원"],
+                ["주차면수", "총 107면 (일반 65, 확장형 33, 경차 5, 장애인 4)"],
+                ["요금", "승용차 5분당 150원, 중형차 5분당 300원"],
                 ["할인", "장애인·국가유공자 80%, 경차·저공해차 50%, 다둥이 30~50%"],
               ].map(([k, v]) => (
                 <div key={k} className="grid gap-x-10 gap-y-1 py-5 md:grid-cols-[10rem_1fr]">

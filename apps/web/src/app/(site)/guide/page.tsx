@@ -50,42 +50,45 @@ export default function GuidePage() {
 
           <TabsContent value="visit" className="grid gap-5 pt-8 md:grid-cols-2">
             <InfoCard title="해설사와 함께하는 시민 투어">
-              <p>화~토 14:00, 16:00 (1시간)</p>
-              <p>서울시 공공서비스예약에서 &lsquo;문화비축기지&rsquo;를 검색해 신청해 주세요.</p>
+              <p>화·목·금·토 10:00, 15:00 (약 60분, 무료)</p>
+              <p>안내동 앞에서 출발하고 예약이 필요해요. 문의 02-376-8420</p>
             </InfoCard>
             <InfoCard title="오디오 가이드">
-              <p>대여 10:00~17:00, 안내동</p>
+              <p>대여 화~일 10:00~17:00, 안내동</p>
               <p>한국어·영어·일본어·중국어</p>
             </InfoCard>
             <InfoCard title="대여 물품">
-              <p>유모차, 휠체어, 우산을 안내동에서 무료로 빌릴 수 있어요.</p>
+              <p>유아차 2대, 휠체어 1대 (안내동 09:00~18:00)</p>
+              <p>신분증을 맡기면 무료로 빌릴 수 있어요.</p>
             </InfoCard>
             <InfoCard title="Cafe Tank6">
-              <p>10:00~19:00 (월요일 휴무)</p>
+              <p>2027년 2월 28일까지 겨울 휴업</p>
               <p>T6 지하 2층</p>
             </InfoCard>
           </TabsContent>
 
           <TabsContent value="rental" className="space-y-8 pt-8">
             <div className="grid gap-5 md:grid-cols-2">
-              <InfoCard title="정기모집">
-                <p>1차: 11~12월, 다음 해 1~12월 일정 우선 확정</p>
-                <p>2차: 1차 이후 빈 공간이 생기면 그해에 한해 모집</p>
+              <InfoCard title="문화마당·산책로">
+                <p>행사일 3주 전까지 신청하면 1월, 4월, 7월, 10월에 심의해요.</p>
+                <p>행사 시간은 09:00~21:00, 문화마당은 1시간에 141,613원이에요.</p>
+                <p>문의: 서울시 02-2133-0425</p>
               </InfoCard>
-              <InfoCard title="수시모집">
-                <p>정기모집 기간 밖이라도 사업별로 필요성이 인정되면 받습니다.</p>
+              <InfoCard title="탱크 T1~T6">
+                <p>2025년 4월부터 민간 운영사가 맡고 있어요.</p>
+                <p>문의: 더문엔터테인먼트 02-508-2205</p>
               </InfoCard>
             </div>
             <div className="grid gap-5 md:grid-cols-2">
               <section className="rounded-2xl border bg-muted p-6 md:p-8">
-                <h3 className="mb-3 text-xl">승인 대상</h3>
-                <RuleList ok items={["문화공원 운영 방향에 맞는 행사", "시민의 문화예술 참여를 넓히는 행사", "서울시 운영 취지에 맞는 행사"]} />
+                <h3 className="mb-3 text-xl">먼저 승인하는 행사</h3>
+                <RuleList ok items={["서울시·국가·지방자치단체가 여는 행사", "공익성이나 상징성이 있는 행사", "공원·생태·문화·예술 행사"]} />
               </section>
               <section className="rounded-2xl border bg-muted p-6 md:p-8">
-                <h3 className="mb-3 text-xl">제한 대상</h3>
+                <h3 className="mb-3 text-xl">승인하지 않는 행사</h3>
                 <RuleList
                   ok={false}
-                  items={["법령·조례를 위반하는 행사", "건축물·시설 훼손이 우려되는 행사", "특정 종교·정치·상업 목적만 있는 행사", "개인·특정 단체의 홍보 행사"]}
+                  items={["다른 행사와 일정이 겹치는 행사", "나무나 시설을 망가뜨릴 수 있는 행사", "공원 질서와 안전을 해칠 수 있는 행사", "소음으로 민원이 생길 수 있는 행사"]}
                 />
               </section>
             </div>
@@ -98,9 +101,11 @@ export default function GuidePage() {
             <div className="grid gap-5 md:grid-cols-2">
               <InfoCard title="야외 소규모 촬영">
                 <p>설치물 없이 야외에서 하는 작은 촬영. 서울시 공공서비스예약에서 사용일 일주일 전까지 신청해 주세요.</p>
+                <p>상업 촬영은 1시간에 13,000원, 비영리 촬영은 무료예요.</p>
               </InfoCard>
               <InfoCard title="공간 점유형 촬영">
-                <p>예능·드라마·영화·화보처럼 공간을 독점하는 촬영. 내부 검토 후 공간과 일정을 협의합니다.</p>
+                <p>예능·드라마·영화·화보처럼 공간을 독점하는 촬영은 운영사의 승인을 먼저 받아야 해요.</p>
+                <p>문의: 더문엔터테인먼트 02-508-2205</p>
               </InfoCard>
             </div>
             <section className="rounded-2xl border bg-muted p-6 md:p-8">
