@@ -2,6 +2,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { db } from "@/server/db";
 import { eventStatus, fromDateString, todayKST, toDateString, type EventStatus } from "@/lib/dates";
+import { posterSrc } from "@/lib/poster";
 import type { Event } from "@/generated/prisma/client";
 
 export const EVENT_PAGE_SIZE = 9;
@@ -23,7 +24,7 @@ function toDTO(e: Event & { _count?: { favorites: number } }, today = todayKST()
     fee: e.fee,
     contact: e.contact,
     // 비어 있으면 화면에서 포스터를 그린다
-    image: e.imageUrl || null,
+    image: posterSrc(e.imageUrl),
     imageUrl: e.imageUrl,
     summary: paragraphs[0] ?? "",
     paragraphs,

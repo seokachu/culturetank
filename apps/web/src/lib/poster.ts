@@ -1,3 +1,6 @@
+import saved from "@/lib/saved-posters.json";
+import { SEOUL_POSTER } from "@/lib/seoul-events";
+
 // 공식 포스터가 없는 행사에 그려 넣는 포스터의 색과 그림을 고른다. 같은 행사는 늘 같은 포스터가 나온다.
 
 export type PosterScene = "T0" | "T1" | "T2" | "T3" | "T4" | "T5" | "T6" | "park";
@@ -26,4 +29,11 @@ export function posterTitleSize(title: string) {
   const total = [...title].reduce((n, c) => n + (/[ᄀ-￿]/.test(c) ? 1 : 0.62), 0);
   const byLength = total <= 10 ? 17 : total <= 18 ? 13.5 : total <= 28 ? 10.5 : 8.6;
   return Math.min(byLength, 86 / longest);
+}
+
+const savedIds = new Set(saved);
+/** 우리 사이트에 저장해 둔 서울시 포스터(scripts/save-posters.mjs)가 있으면 그 주소로 바꾼다 */
+export function posterSrc(imageUrl: string | null) {
+  const id = imageUrl?.startsWith(SEOUL_POSTER) ? imageUrl.slice(SEOUL_POSTER.length) : null;
+  return id && savedIds.has(id) ? `/images/posters/${id}.jpg` : imageUrl || null;
 }

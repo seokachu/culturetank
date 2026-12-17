@@ -1,4 +1,4 @@
-import { EventImage } from "@/components/event/event-image";
+import { PosterImage } from "@/components/event/poster-image";
 import { posterColors, posterScene, posterTitleSize, type PosterScene } from "@/lib/poster";
 import { formatPeriod } from "@/lib/dates";
 import { cn } from "@/lib/utils";
@@ -127,11 +127,8 @@ const scenes: Record<PosterScene, (c: Colors, seed: number) => React.ReactNode> 
 /** 공식 포스터가 있으면 그대로, 없으면 장소와 제목으로 그린 포스터 */
 export function EventPoster({ event, priority, thumbnail, className }: { event: PosterEvent; priority?: boolean; thumbnail?: boolean; className?: string }) {
   if (thumbnail) className = "poster-thumb";
-  if (event.image) {
-    return <EventImage src={event.image} alt={thumbnail ? "" : `${event.title} 포스터`} width={540} height={764} sizes={thumbnail ? "64px" : "(min-width: 900px) 430px, 80vw"} priority={priority} className={cn("poster h-auto w-auto", className)} />;
-  }
   const colors = posterColors(event.id);
-  return (
+  const drawn = (
     // 제목·날짜·장소는 옆에 글로도 있어서 화면 낭독기에는 읽히지 않게 한다
     <div aria-hidden className={cn("poster poster-drawn", className)} style={{ background: colors[0] }}>
       <p className="poster-title" style={{ fontSize: `${posterTitleSize(event.title)}cqw` }}>
@@ -146,5 +143,18 @@ export function EventPoster({ event, priority, thumbnail, className }: { event: 
         {scenes[posterScene(event.place)](colors, event.id)}
       </svg>
     </div>
+  );
+  if (!event.image) return drawn;
+  return (
+    <PosterImage
+      src={event.image}
+      alt={thumbnail ? "" : `${event.title} 포스터`}
+      width={540}
+      height={764}
+      sizes={thumbnail ? "64px" : "(min-width: 900px) 430px, 80vw"}
+      priority={priority}
+      className={cn("poster h-auto w-auto", className)}
+      fallback={drawn}
+    />
   );
 }
