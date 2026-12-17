@@ -7,12 +7,12 @@ type MapPayload = Extract<WebToApp, { type: "OPEN_MAP" }>["payload"];
 export async function openMap({ app, name, lat, lng }: MapPayload) {
   const n = encodeURIComponent(name);
   const urls = {
-    apple: [`maps://?daddr=${lat},${lng}&q=${n}`, `https://maps.apple.com/?daddr=${lat},${lng}&q=${n}`],
     kakao: [`kakaomap://route?ep=${lat},${lng}&by=PUBLICTRANSIT`, `https://map.kakao.com/link/to/${n},${lat},${lng}`],
     naver: [
       `nmap://route/public?dlat=${lat}&dlng=${lng}&dname=${n}&appname=com.culturetank.app`,
       `https://map.naver.com/p/directions/-/${lng},${lat},${n}/-/transit`,
     ],
+    tmap: [`tmap://route?goalx=${lng}&goaly=${lat}&goalname=${n}`, `https://www.tmap.co.kr/tmap2/mobile/route.jsp?name=${n}&lat=${lat}&lon=${lng}`],
   }[app];
   for (const url of urls) {
     if (await Linking.canOpenURL(url).catch(() => false)) return Linking.openURL(url);

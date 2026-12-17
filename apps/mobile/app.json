@@ -12,7 +12,8 @@
       "infoPlist": {
         "LSApplicationQueriesSchemes": [
           "kakaomap",
-          "nmap"
+          "nmap",
+          "tmap"
         ],
         "ITSAppUsesNonExemptEncryption": false
       }

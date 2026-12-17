@@ -4,7 +4,7 @@
 // 앱 → 웹: 앱이 직접 API-060을 호출하는 스크립트를 웹뷰에 주입한다(같은 출처라 세션 쿠키가 붙는다).
 export type WebToApp =
   | { type: "REQUEST_PUSH" }
-  | { type: "OPEN_MAP"; payload: { app: "apple" | "kakao" | "naver"; name: string; lat: number; lng: number } }
+  | { type: "OPEN_MAP"; payload: { app: "kakao" | "naver" | "tmap"; name: string; lat: number; lng: number } }
   | { type: "OPEN_EXTERNAL"; payload: { url: string } }
   | { type: "OPEN_SETTINGS" };
 

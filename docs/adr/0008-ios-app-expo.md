@@ -24,7 +24,7 @@ Expo(EAS Build·Submit) + `react-native-webview`로 만든다.
 | 오프라인 | 네트워크가 없으면 네이티브 오프라인 안내 화면 (FN-102) |
 | 푸시 알림 | `expo-notifications`로 권한 요청·토큰 발급 → 웹뷰에 전달 → API-060으로 등록 |
 | 소셜 로그인 | 카카오·구글은 `expo-web-browser`(인앱 인증 세션)로 로그인 후 세션 쿠키를 웹뷰에 연결, Apple은 `expo-apple-authentication` `[확인 필요: 세션 연결 방식]` |
-| 길찾기 | 웹 페이지가 메시지를 보내면 앱이 `Linking`으로 애플 지도·카카오맵·네이버 지도 URL 스킴을 염 |
+| 길찾기 | 웹 페이지가 메시지를 보내면 앱이 `Linking`으로 카카오맵·네이버 지도·티맵 URL 스킴을 염 |
 | 다크 모드 | 쓰지 않음 (2026-12-17 삭제, [ADR-0013](0013-pop-home.md)). 늘 밝은 화면 |
 
 웹 ↔ 앱 메시지는 `{ type, payload }` 형식 하나로 통일하고 종류를 문서로 관리한다. 예: `PUSH_TOKEN`, `OPEN_MAP`, `LOGIN_START`, `THEME_CHANGED`.
