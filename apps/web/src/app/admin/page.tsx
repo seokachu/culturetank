@@ -48,10 +48,10 @@ export default async function AdminDashboardPage() {
         {pending.items.length === 0 ? (
           <p className="rounded-2xl border bg-card p-6 text-center text-muted-foreground">모든 문의에 답변했어요</p>
         ) : (
-          <ul className="divide-y rounded-2xl border bg-card">
+          <ul className="divide-y overflow-hidden rounded-2xl border bg-card">
             {pending.items.map((q) => (
               <li key={q.id}>
-                <Link href={`/admin/inquiry/${q.id}`} className="flex items-center gap-3 p-4 hover:bg-muted">
+                <Link href={`/admin/inquiry/${q.id}`} className="flex items-center gap-3 p-4 hover:bg-muted focus-visible:focus-inset">
                   <InquiryStatusBadge status={q.status} />
                   <span className="flex-1 truncate">{q.title}</span>
                   <span className="text-sm text-muted-foreground">{dotDate(q.date)}</span>

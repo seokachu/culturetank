@@ -23,10 +23,10 @@ export default async function AdminEventPage({ searchParams }: PageProps<"/admin
       {list.length === 0 ? (
         <p className="rounded-2xl border bg-card p-8 text-center text-muted-foreground">등록된 행사가 없습니다</p>
       ) : (
-        <ul className="divide-y rounded-2xl border bg-card">
+        <ul className="divide-y overflow-hidden rounded-2xl border bg-card">
           {list.map((e) => (
             <li key={e.id}>
-              <Link href={`/admin/event/${e.id}`} className="flex items-center gap-4 p-3 hover:bg-muted/50">
+              <Link href={`/admin/event/${e.id}`} className="flex items-center gap-4 p-3 hover:bg-muted/50 focus-visible:focus-inset">
                 <EventImage src={e.image} alt="" width={96} height={64} className="h-16 w-24 shrink-0 rounded-lg object-cover" />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
