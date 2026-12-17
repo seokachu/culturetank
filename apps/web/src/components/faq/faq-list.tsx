@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 
 // 분류마다 다른 색 (글자도 함께 있어 색만으로 구분하지 않는다)
 const categoryColor: Record<FaqCategoryKey, string> = {
-  USAGE: "bg-[#a9c8ff]", // pop-blue는 어두워서 검정 글자가 묻힌다
+  USAGE: "bg-pop-yellow",
   RENTAL: "bg-pop-orange",
   FACILITY: "bg-pop-mint",
   ETC: "bg-pop-pink",
