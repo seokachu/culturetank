@@ -16,6 +16,7 @@ export function V1Switch() {
   return (
     <Link
       href={`/v1/${page}`}
+      data-v1-switch
       className="fixed bottom-4 left-4 z-30 inline-flex h-11 items-center gap-2 rounded-full border bg-background/95 px-4 text-sm shadow-md backdrop-blur hover:border-brand hover:text-brand"
     >
       <History className="size-4" />

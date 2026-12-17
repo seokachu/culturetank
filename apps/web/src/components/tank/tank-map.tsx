@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useSyncExternalStore, useState } from "react";
 import { Tabs } from "radix-ui";
 import { facilities } from "@/lib/content";
@@ -48,37 +47,6 @@ function TankList({ className }: { className?: string }) {
   );
 }
 
-// SCR-001 첫 화면 (FN-010)
-export function TankHero() {
-  return (
-    <Tabs.Root defaultValue="T3" className="border-b bg-bg-subtle">
-      <div className="mx-auto grid max-w-[1200px] gap-x-12 px-4 pt-8 pb-10 md:px-6 lg:grid-cols-[minmax(0,9fr)_minmax(0,11fr)] lg:grid-rows-[auto_1fr] lg:pt-12 lg:pb-12">
-        <h1 className="text-[32px] leading-[1.25] text-brand md:text-5xl md:leading-[1.25]">
-          <span className="sr-only">문화비축기지, </span>
-          석유를 비우고
-          <br />
-          문화를 담았어요
-        </h1>
-        <TankList className="mt-8 lg:row-span-2 lg:mt-0 lg:self-center" />
-        <div className="mt-8 min-h-40 lg:self-end">
-          {facilities.map((f) => (
-            <Tabs.Content key={f.code} value={f.code} className="rounded-sm outline-offset-4 focus-visible:outline-2 focus-visible:outline-brand">
-              <h2 className="text-[22px] leading-[1.35] md:text-[28px]">{f.name}</h2>
-              <p className="mt-3 max-w-[28em] text-[17px] leading-relaxed md:text-lg">{f.lead}</p>
-              <Link
-                href={`/park-info#${f.code}`}
-                className="mt-5 inline-flex h-12 items-center rounded-full bg-primary px-6 font-semibold text-primary-foreground hover:bg-brand-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-              >
-                {f.code} 둘러보기
-              </Link>
-            </Tabs.Content>
-          ))}
-        </div>
-      </div>
-    </Tabs.Root>
-  );
-}
-
 const codes = facilities.map((f) => f.code);
 function subscribeHash(cb: () => void) {
   window.addEventListener("hashchange", cb);
@@ -98,8 +66,12 @@ export function TankGuide() {
         setPicked(v);
         window.history.replaceState(window.history.state, "", `#${v}`);
       }}
-      className="grid items-center gap-8 lg:grid-cols-[6fr_5fr] lg:gap-14"
+      className="relative grid items-center gap-8 lg:grid-cols-[6fr_5fr] lg:gap-14"
     >
+      {/* #T3으로 들어오면 지도 위쪽으로 스크롤되도록 하는 기준점 */}
+      {codes.map((c) => (
+        <span key={c} id={c} aria-hidden className="absolute top-0 scroll-mt-24" />
+      ))}
       <div className="rounded-leaf bg-bg-subtle p-4 md:p-8">
         <TankList />
       </div>

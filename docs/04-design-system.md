@@ -3,8 +3,10 @@
 - 상태: 초안
 - 최종 수정일: 2026-12-17
 - Figma: [문화비축기지 v2 디자인](https://www.figma.com/design/wGivc0ethx988cCP2IDtSM) (변수·글자 스타일·컴포넌트·화면 1차)
-- 관련 문서: [01 현황 분석](01-as-is.md), [03 IA](03-ia.md), [ADR-0004](adr/0004-keep-v1-design-concept.md), [ADR-0012](adr/0012-tank-map-redesign.md)
+- 관련 문서: [01 현황 분석](01-as-is.md), [03 IA](03-ia.md), [ADR-0004](adr/0004-keep-v1-design-concept.md), [ADR-0012](adr/0012-tank-map-redesign.md), [ADR-0013](adr/0013-pop-home.md)
 
+> 메인 화면은 예외로 전용 팝 테마(Black Han Sans, 굵은 테두리, 원색 면)를 씁니다. 값은 ADR-0013과 `home.css`에 있고, 아래 내용은 나머지 모든 화면의 기준입니다.
+>
 > v1 CSS(`css/*.css`)에서 실제로 쓴 값을 뽑아 출발점으로 삼았습니다. `[확인 필요]`는 제안 값입니다.
 > 명도 대비는 WCAG 2.1 공식으로 계산했고, 본문 글자는 4.5:1, 큰 글자(24px 이상 또는 18.66px 이상 굵게)와 아이콘은 3:1이 기준입니다.
 
@@ -154,7 +156,7 @@ shadcn/ui를 기본으로 쓰고 우리 토큰으로 스타일을 고친다. ([A
 | Footer | 기본, 앱(최소화) | - | 링크 목록 `nav`로 묶기 | 전체 |
 | Card | 행사(이미지+기간+상태 태그), 공지(제목+날짜), 시설(T0~T6) | hover, focus | 카드 전체가 링크일 때 제목 하나만 링크로 | 메인, 행사, 공원안내 |
 | Tag | 진행 중(primary), 예정(secondary), 종료(muted) | - | 색과 글자로 함께 표시 | 행사 |
-| TankMap | 첫 화면, 공원안내. 바탕 `--color-bg-subtle`, 고르지 않은 탱크 `--color-secondary`, 원은 `--radius-full` | 선택됨(천연색 사진 + primary 테두리) | `role="tablist"`, 화살표 키 이동, 원마다 "T3 탱크원형" 이름 | 메인, 공원안내 |
+| TankMap | 공원안내. 바탕 `--color-bg-subtle`, 고르지 않은 탱크 `--color-secondary`, 원은 `--radius-full` | 선택됨(천연색 사진 + primary 테두리) | `role="tablist"`, 화살표 키 이동, 원마다 "T3 탱크원형" 이름 | 공원안내 |
 | Tabs | 기본 | 선택됨 | `role="tablist"`, 화살표 키 이동 | 오시는길(교통수단), 이용안내 |
 | Accordion | FAQ | 열림, 닫힘 | `aria-expanded`, `aria-controls` | FAQ |
 | SearchBar | 헤더, 페이지 내 | 입력 중, 결과 없음 | `role="search"`, 라벨 | 헤더, 공지, FAQ, 검색 |
