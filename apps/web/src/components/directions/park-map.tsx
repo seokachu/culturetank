@@ -76,7 +76,7 @@ export function ParkMap() {
     if (map) map.setLevel(Math.min(MAX_LEVEL, Math.max(MIN_LEVEL, map.getLevel() + step)), { animate: true });
   };
   const zoomButton =
-    "grid size-11 place-items-center hover:bg-accent hover:text-accent-foreground focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-[#111] aria-disabled:cursor-not-allowed aria-disabled:bg-card aria-disabled:text-muted-foreground/40";
+    "grid size-11 place-items-center hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-[#111] aria-disabled:cursor-not-allowed aria-disabled:bg-card aria-disabled:text-muted-foreground/40";
 
   return (
     <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl border bg-muted shadow-pop lg:aspect-auto lg:min-h-[360px]"

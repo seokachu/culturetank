@@ -149,7 +149,7 @@ export function InquiryForm({ defaults, mode = "create", inquiryId }: { defaults
             <label
               key={c}
               className={cn(
-                "inline-flex h-11 cursor-pointer items-center rounded-full border bg-card px-5 font-bold has-focus-visible:ring-3 has-focus-visible:ring-ring/50",
+                "inline-flex h-11 cursor-pointer items-center rounded-full border bg-card px-5 font-bold has-focus-visible:focus-pop",
                 category === c ? cn(inquiryCategoryColor[c], "text-[#111]") : "hover:bg-accent hover:text-accent-foreground",
               )}
             >
@@ -215,7 +215,7 @@ export function InquiryForm({ defaults, mode = "create", inquiryId }: { defaults
       {mode === "create" && (
       <div>
         <p className="mb-2 text-lg font-bold">첨부파일</p>
-        <label className="flex h-14 cursor-pointer items-center justify-center gap-2 rounded-2xl border border-dashed bg-card font-semibold hover:bg-accent hover:text-accent-foreground has-focus-visible:ring-3 has-focus-visible:ring-ring/50">
+        <label className="flex h-14 cursor-pointer items-center justify-center gap-2 rounded-2xl border border-dashed bg-card font-semibold hover:bg-accent hover:text-accent-foreground has-focus-visible:focus-pop">
           <Paperclip className="size-4" aria-hidden />
           파일 선택 (jpg·png·pdf, 최대 3개, 각 10MB)
           <input

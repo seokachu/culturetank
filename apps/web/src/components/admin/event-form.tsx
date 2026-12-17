@@ -81,7 +81,7 @@ export function EventForm({ event }: { event?: EventValue }) {
     <form onSubmit={onSubmit} noValidate className="grid max-w-4xl gap-8 lg:grid-cols-[280px_1fr]">
       <div>
         <p className="mb-2 text-sm font-medium">대표 이미지</p>
-        <label className="relative flex aspect-[4/3] cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-dashed hover:bg-accent hover:text-accent-foreground has-focus-visible:ring-3 has-focus-visible:ring-ring/50">
+        <label className="relative flex aspect-[4/3] cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-dashed hover:bg-accent hover:text-accent-foreground has-focus-visible:focus-pop">
           {imageUrl ? (
             // eslint-disable-next-line @next/next/no-img-element -- 업로드 직후 미리보기
             <img src={imageUrl} alt="대표 이미지 미리보기" className="absolute inset-0 size-full object-cover" />

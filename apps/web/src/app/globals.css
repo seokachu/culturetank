@@ -101,7 +101,7 @@
   --destructive: #c62828;
   --border: #111111;
   --input: #111111;
-  --ring: #1f4fd8;
+  --ring: #111111;
   --chart-1: #ac0b3d;
   --chart-2: #344cff;
   --chart-3: #1a7f37;
@@ -114,7 +114,7 @@
   --sidebar-accent: #ffe3ec;
   --sidebar-accent-foreground: #111111;
   --sidebar-border: #111111;
-  --sidebar-ring: #5b8cff;
+  --sidebar-ring: #111111;
 }
 
 /* 원색 면: 보조 글자·강조색을 원색 위에서 읽히는 값으로 바꾼다 */
@@ -129,13 +129,23 @@
   --muted-foreground: #2b2b2b;
   --brand: #8a0931;
   --muted: #ffffff;
-  --ring: #111111;
   color: #111111;
+}
+
+/* 포커스 표시: 노란 띠 + 바깥 검정 선. 노랑만으로는 크림색 바탕에서 구분되지 않는다 (docs/04 3-1) */
+@utility focus-pop {
+  outline: 2px solid #111;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px var(--pop-yellow);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
+  }
+  /* tabindex="-1" 은 모달·메뉴처럼 코드가 초점을 옮기는 자리라 뺀다 */
+  :focus-visible:not([tabindex="-1"]) {
+    @apply focus-pop;
   }
   body {
     @apply bg-background text-foreground;

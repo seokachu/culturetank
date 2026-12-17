@@ -70,7 +70,7 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
         ) : (
           <Accordion type="multiple" value={open} onValueChange={setOpen} className="space-y-4 border-0">
             {list.map((f) => (
-              <AccordionItem key={f.id} value={`faq-${f.id}`} id={`faq-${f.id}`} className="box overflow-hidden border-b">
+              <AccordionItem key={f.id} value={`faq-${f.id}`} id={`faq-${f.id}`} className="box overflow-hidden border-b has-[[data-slot=accordion-trigger]:focus-visible]:focus-pop">
                 <AccordionTrigger className="rounded-none px-5 py-5 text-lg font-bold hover:bg-accent hover:text-accent-foreground hover:no-underline">
                   <span className="flex items-center gap-3">
                     <span className="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-[#111] bg-pop-yellow font-heading font-normal text-[#111]" aria-hidden>

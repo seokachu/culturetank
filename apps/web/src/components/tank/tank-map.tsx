@@ -30,7 +30,7 @@ function TankList() {
             key={f.code}
             value={f.code}
             aria-label={`${f.code} ${f.name}`}
-            className="group absolute rounded-full border bg-white max-md:after:absolute max-md:after:-inset-1.5 max-md:after:rounded-full shadow-[4px_4px_0_#111] transition-transform outline-none hover:-rotate-6 hover:scale-105 data-[state=active]:z-10 data-[state=active]:scale-114 max-md:border-2 max-md:shadow-[2px_2px_0_#111] focus-visible:ring-4 focus-visible:ring-ring"
+            className="group absolute rounded-full border bg-white max-md:after:absolute max-md:after:-inset-1.5 max-md:after:rounded-full shadow-[4px_4px_0_#111] transition-transform outline-none hover:-rotate-6 hover:scale-105 data-[state=active]:z-10 data-[state=active]:scale-114 max-md:border-2 max-md:shadow-[2px_2px_0_#111] focus-visible:focus-pop"
             style={{ left: `${((p.x - p.d / 2 - X) / W) * 100}%`, top: `${((p.y - p.d / 2 - Y) / H) * 100}%`, width: `${(p.d / W) * 100}%`, height: `${(p.d / H) * 100}%` }}
           >
             <span className="absolute inset-0 overflow-hidden rounded-full">
@@ -74,7 +74,7 @@ export function TankGuide() {
       <TankList />
       {facilities.map((f) => (
         // 누르자마자 보이도록 고르지 않은 곳의 사진도 처음에 미리 받아 둔다 (forceMount + eager)
-        <Tabs.Content key={f.code} value={f.code} forceMount className="box flex flex-col overflow-hidden outline-offset-4 focus-visible:outline-3 focus-visible:outline-ring data-[state=inactive]:hidden">
+        <Tabs.Content key={f.code} value={f.code} forceMount className="box flex flex-col overflow-hidden outline-none focus-visible:focus-pop data-[state=inactive]:hidden">
           <div className="relative min-h-56 flex-1 border-b max-lg:aspect-[4/3]">
             <Image src={f.image} alt="" fill sizes="(min-width: 1024px) 480px, 100vw" loading="eager" fetchPriority={f.code === value ? "high" : "low"} decoding="sync" className="object-cover" />
           </div>
