@@ -5,7 +5,7 @@
 - Figma: [문화비축기지 v2 디자인](https://www.figma.com/design/wGivc0ethx988cCP2IDtSM) (변수·글자 스타일·컴포넌트·화면 1차)
 - 관련 문서: [01 현황 분석](01-as-is.md), [03 IA](03-ia.md), [ADR-0004](adr/0004-keep-v1-design-concept.md), [ADR-0012](adr/0012-tank-map-redesign.md), [ADR-0013](adr/0013-pop-home.md)
 
-> 메인 화면은 예외로 전용 팝 테마(Black Han Sans, 굵은 테두리, 원색 면)를 씁니다. 값은 ADR-0013과 `home.css`에 있고, 아래 내용은 나머지 모든 화면의 기준입니다.
+> 메인 화면은 예외로 전용 팝 테마(Black Han Sans, 굵은 테두리, 원색 면)를 쓰고, 노란 팝 푸터는 모든 화면에 공통입니다. 값은 ADR-0013과 `home.css`에 있고, 아래 내용은 나머지 모든 화면의 기준입니다.
 >
 > v1 CSS(`css/*.css`)에서 실제로 쓴 값을 뽑아 출발점으로 삼았습니다. `[확인 필요]`는 제안 값입니다.
 > 명도 대비는 WCAG 2.1 공식으로 계산했고, 본문 글자는 4.5:1, 큰 글자(24px 이상 또는 18.66px 이상 굵게)와 아이콘은 3:1이 기준입니다.

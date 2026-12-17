@@ -1,5 +1,5 @@
 /* 메인 화면 전용 "팝" 테마 (ADR-0013).
-   .pop이 있는 화면(메인)에만 걸리고, 헤더·푸터도 메인에서만 모양이 바뀐다.
+   .pop이 있는 화면(메인)에만 걸리고, 헤더도 메인에서만 모양이 바뀐다.
    Next.js는 떠난 화면을 display: none으로 DOM에 남겨 두므로, 보이는 .pop만 고른다. */
 body:has(.pop:not([style*="display: none"])) {
   --pop-bg: #fffaf0;
@@ -24,7 +24,7 @@ body:has(.pop:not([style*="display: none"])) {
   --pop-paper: #2a2226;
 }
 
-/* 헤더·푸터·v1 버튼 (메인에서만) */
+/* 헤더·v1 버튼 (메인에서만) */
 body:has(.pop:not([style*="display: none"])) [data-site-header] {
   top: 12px;
   width: calc(100% - 32px);
@@ -63,24 +63,6 @@ body:has(.pop:not([style*="display: none"])) [data-v1-switch] {
   border: var(--pop-border);
   box-shadow: 4px 4px 0 var(--pop-line);
   font-weight: 700;
-}
-body:has(.pop:not([style*="display: none"])) [data-site-footer] {
-  background: var(--pop-yellow);
-  color: #111;
-  border: 0;
-  font-weight: 600;
-}
-body:has(.pop:not([style*="display: none"])) [data-site-footer] > div {
-  max-width: 1360px;
-}
-body:has(.pop:not([style*="display: none"])) [data-site-footer] p {
-  color: #111;
-}
-body:has(.pop:not([style*="display: none"])) [data-site-footer] [data-logo] {
-  font-family: var(--pop-font);
-  font-size: clamp(40px, 6vw, 84px);
-  line-height: 1;
-  font-weight: 400;
 }
 
 .pop {

@@ -1,25 +1,27 @@
 import Link from "next/link";
 import { PARK } from "@/lib/content";
 
-const link = "inline-flex min-h-11 items-center underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-brand";
+const link = "inline-flex min-h-11 items-center decoration-[3px] underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-[#111]";
 
+// 모든 화면 공통 팝 푸터 (ADR-0013). 다크 모드에서도 노란 바탕에 검정 글자를 유지한다.
 export function SiteFooter() {
   return (
-    <footer data-site-footer className="mt-auto border-t bg-muted">
-      <div className="mx-auto grid max-w-[1200px] gap-8 px-4 pt-12 pb-24 md:grid-cols-[1fr_auto] md:px-6 md:pt-16">
+    <footer className="mt-auto bg-[#ffd83d] pt-14 pb-16 font-bold text-[#111]">
+      <div className="mx-auto flex max-w-[1360px] flex-wrap justify-between gap-6 px-[18px] min-[901px]:px-6">
         <div>
-          <p data-logo className="font-heading text-2xl">문화비축기지</p>
-          <address className="mt-4 leading-relaxed not-italic">
-            {PARK.address}
-            <br />
-            <a href={`tel:${PARK.phone}`} className={link}>
+          <p className="font-[family-name:var(--font-black-han)] text-[clamp(40px,6vw,84px)] leading-none font-normal tracking-[-0.01em]">문화비축기지</p>
+          <p className="mt-4 text-sm leading-normal">
+            {PARK.address},{" "}
+            <a href={`tel:${PARK.phone}`} className="underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-[#111]">
               {PARK.phone}
             </a>
-          </address>
+            <br />
+            개인 포트폴리오로 만든 비공식 리디자인 사이트이며, 실제 공원 운영과 관계없습니다.
+          </p>
         </div>
-        <ul className="md:text-right">
+        <ul>
           <li>
-            <Link href="/privacy" className={`${link} font-bold`}>
+            <Link href="/privacy" className={link}>
               개인정보 처리방침
             </Link>
           </li>
@@ -34,7 +36,6 @@ export function SiteFooter() {
             </Link>
           </li>
         </ul>
-        <p className="text-sm text-muted-foreground md:col-span-2">개인 포트폴리오로 만든 비공식 리디자인 사이트이며, 실제 공원 운영과 관계없습니다.</p>
       </div>
     </footer>
   );
