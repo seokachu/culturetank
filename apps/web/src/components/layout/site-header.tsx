@@ -5,25 +5,28 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { DesktopNav } from "@/components/layout/desktop-nav";
 import { MobileMenu } from "@/components/layout/mobile-menu";
 import { UserNav } from "@/components/layout/user-nav";
+import "./site-header.css";
 
+// 로고(왼쪽) · 대메뉴(가운데) · 도구와 오시는길(오른쪽)
 export function SiteHeader() {
   return (
-    <header data-site-header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
-      <div className="mx-auto flex h-14 max-w-[1200px] items-center gap-4 px-4 lg:h-16 lg:gap-8 lg:px-6">
-        <Link href="/" data-logo className="shrink-0 font-heading text-xl text-brand lg:text-2xl">
-          문화비축기지
+    <header data-site-header>
+      <Link href="/" data-logo>
+        문화비축기지
+      </Link>
+      <DesktopNav />
+      <div data-tools>
+        <Button variant="ghost" size="icon-lg" aria-label="검색" asChild>
+          <Link href="/search">
+            <Search className="size-5" />
+          </Link>
+        </Button>
+        <ThemeToggle />
+        <UserNav />
+        <Link href="/directions" data-cta>
+          오시는길
         </Link>
-        <DesktopNav />
-        <div className="ml-auto flex items-center">
-          <Button variant="ghost" size="icon-lg" aria-label="검색" asChild>
-            <Link href="/search">
-              <Search className="size-5" />
-            </Link>
-          </Button>
-          <ThemeToggle />
-          <UserNav />
-          <MobileMenu />
-        </div>
+        <MobileMenu />
       </div>
     </header>
   );

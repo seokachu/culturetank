@@ -10,7 +10,8 @@ export function PageHeader({ title, description, crumbs = [] }: { title: string;
   const current = crumbs.at(-1)?.label;
 
   return (
-    <div className="border-b bg-bg-subtle">
+    // 떠 있는 헤더 뒤까지 크림색이 이어지도록 위로 늘린다
+    <div className="-mt-24 border-b bg-bg-subtle pt-24">
       <div className="mx-auto max-w-[1200px] px-4 pt-4 pb-8 md:px-6 md:pt-6 md:pb-12">
       {group && (
         <nav aria-label={`${group.label} 메뉴`}>

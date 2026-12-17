@@ -1,5 +1,5 @@
 /* 메인 화면 전용 "팝" 테마 (ADR-0013).
-   .pop이 있는 화면(메인)에만 걸리고, 헤더도 메인에서만 모양이 바뀐다.
+   .pop이 있는 화면(메인)에만 걸린다. 공통 헤더·푸터는 components/layout에 있다.
    Next.js는 떠난 화면을 display: none으로 DOM에 남겨 두므로, 보이는 .pop만 고른다. */
 body:has(.pop:not([style*="display: none"])) {
   --pop-bg: #fffaf0;
@@ -24,37 +24,6 @@ body:has(.pop:not([style*="display: none"])) {
   --pop-paper: #2a2226;
 }
 
-/* 헤더·v1 버튼 (메인에서만) */
-body:has(.pop:not([style*="display: none"])) [data-site-header] {
-  top: 12px;
-  width: calc(100% - 32px);
-  max-width: 1312px;
-  margin: 12px auto 0;
-  background: var(--pop-paper);
-  backdrop-filter: none;
-  border: var(--pop-border);
-  border-radius: 999px;
-  box-shadow: 5px 5px 0 var(--pop-line);
-}
-body:has(.pop:not([style*="display: none"])) [data-site-header] > div {
-  max-width: none;
-  padding-inline: 24px 12px;
-}
-body:has(.pop:not([style*="display: none"])) [data-site-header] [data-logo] {
-  font-family: var(--pop-font);
-}
-body:has(.pop:not([style*="display: none"])) [data-site-header] a[href^="/login"] {
-  background: var(--pop-yellow);
-  color: #111;
-  border: 3px solid #111;
-  font-weight: 800;
-}
-body:has(.pop:not([style*="display: none"])) [data-site-header] [data-slot="navigation-menu-content"] {
-  border: var(--pop-border);
-  border-radius: 20px;
-  background: var(--pop-paper);
-  box-shadow: 5px 5px 0 var(--pop-line);
-}
 /* 첫 화면 왼쪽 아래의 탱크 이름을 가리지 않게 오른쪽에 둔다 */
 body:has(.pop:not([style*="display: none"])) [data-v1-switch] {
   right: 20px;
@@ -126,7 +95,7 @@ body:has(.pop:not([style*="display: none"])) [data-v1-switch] {
 
 /* 첫 화면 */
 .pop .hero {
-  padding-block: 60px 56px;
+  padding-block: 54px 56px;
 }
 .pop h1 {
   margin-bottom: 88px;

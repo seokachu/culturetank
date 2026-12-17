@@ -10,11 +10,11 @@ import { useMe } from "@/hooks/use-me";
 export function UserNav() {
   const { loaded, user } = useMe();
   const isApp = useIsApp();
-  if (!loaded) return <span className="ml-2 hidden h-10 w-20 lg:inline-block" aria-hidden />;
+  if (!loaded) return <span className="hidden h-10 w-[68px] lg:inline-block" aria-hidden />;
 
   if (!user)
     return (
-      <Button className="ml-2 hidden h-10 rounded-full px-5 lg:inline-flex" asChild>
+      <Button variant="ghost" className="hidden h-10 rounded-full px-3 text-[15px] font-bold lg:inline-flex" asChild>
         <Link href="/login">로그인</Link>
       </Button>
     );
