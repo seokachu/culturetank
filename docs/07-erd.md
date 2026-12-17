@@ -71,6 +71,9 @@ erDiagram
         string contact
         string imageUrl
         text content
+        string sourceId UK "서울시 행사 번호"
+        string sourceUrl
+        boolean isEdited
         datetime deletedAt
     }
     EventFavorite {
@@ -139,7 +142,7 @@ Auth.js가 쓰는 `Account`, `Session`, `VerificationToken`은 [Prisma 어댑터
 | Account | 소셜 계정 연결 (Auth.js) | FN-070 | (`provider`, `providerAccountId`) unique |
 | Session | 로그인 세션 (Auth.js) | FN-070, 071 | `sessionToken` unique |
 | Notice | 공지사항 | FN-030, 031, 091 | 고정 공지 3개 제한은 API에서 확인 |
-| Event | 행사 | FN-040, 041, 092 | `endDate >= startDate`. 상태 컬럼 없음(날짜로 계산) |
+| Event | 행사 | FN-040, 041, 092 | `endDate >= startDate`. 상태 컬럼 없음(날짜로 계산). `sourceId`가 있으면 서울시에서 가져온 행사 (FN-096) |
 | EventFavorite | 회원 ↔ 행사 관심 등록 | FN-042, 073 | (`userId`, `eventId`) 복합 PK → 중복 등록 불가 |
 | Faq | 자주하는 질문 | FN-050, 093 | (`category`, `sortOrder`)로 정렬 |
 | Inquiry | 1:1 문의 | FN-060~062 | 답변이 있으면 수정·삭제 불가(API에서 확인) |
@@ -267,6 +270,9 @@ model Event {
   contact    String?
   imageUrl   String?
   content    String
+  sourceId   String?         @unique
+  sourceUrl  String?
+  isEdited   Boolean         @default(false)
   favorites  EventFavorite[]
   pushLogs   PushLog[]
   createdAt  DateTime        @default(now())

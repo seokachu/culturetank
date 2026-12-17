@@ -67,7 +67,7 @@ export async function createEvent(raw: unknown) {
 export async function updateEvent(id: number, raw: unknown) {
   const exists = await db.event.findFirst({ where: { id, deletedAt: null }, select: { id: true } });
   if (!exists) throw new AppError("NOT_FOUND", "행사를 찾을 수 없어요");
-  await db.event.update({ where: { id }, data: eventData(eventInput.parse(raw)) });
+  await db.event.update({ where: { id }, data: { ...eventData(eventInput.parse(raw)), isEdited: true } });
   expire("events", `event-${id}`);
   return { id };
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdminPageTitle } from "@/components/admin/admin-page-title";
+import { SyncEventsButton } from "@/components/admin/sync-events-button";
 import { Pagination } from "@/components/common/pagination";
 import { StatusBadge } from "@/components/event/status-badge";
 import { EventImage } from "@/components/event/event-image";
@@ -16,7 +17,9 @@ export default async function AdminEventPage({ searchParams }: PageProps<"/admin
   const { items: list, page, totalPages } = await pageEvents("all", (await searchParams).page, 20);
   return (
     <>
-      <AdminPageTitle title="행사 관리" newHref="/admin/event/new" newLabel="행사 등록" />
+      <AdminPageTitle title="행사 관리" newHref="/admin/event/new" newLabel="행사 등록">
+        <SyncEventsButton />
+      </AdminPageTitle>
       {list.length === 0 ? (
         <p className="rounded-2xl border bg-card p-8 text-center text-muted-foreground">등록된 행사가 없습니다</p>
       ) : (
@@ -32,6 +35,7 @@ export default async function AdminEventPage({ searchParams }: PageProps<"/admin
                   </div>
                   <p className="mt-1 text-sm text-muted-foreground">
                     {formatPeriod(e.startDate, e.endDate)} · {e.place}
+                    {e.isImported && " · 서울시에서 가져옴"}
                   </p>
                 </div>
                 <span className="hidden text-sm text-muted-foreground sm:block">관심 {e.favoriteCount}</span>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronLeft, MapPin } from "lucide-react";
+import { ChevronLeft, ExternalLink, MapPin } from "lucide-react";
 import { StatusBadge } from "@/components/event/status-badge";
 import { FavoriteButton } from "@/components/event/favorite-button";
 import { EventImage } from "@/components/event/event-image";
@@ -75,9 +75,17 @@ export default async function EventDetailPage({ params }: PageProps<"/event/[id]
             <p key={p}>{p}</p>
           ))}
         </div>
-        <Link href="/directions" className="btn mt-8 md:col-start-2">
-          <MapPin className="size-4" /> 오시는길
-        </Link>
+        <div className="mt-8 flex flex-wrap gap-3 md:col-start-2">
+          {event.sourceUrl && (
+            <a href={event.sourceUrl} target="_blank" rel="noopener noreferrer" className="btn">
+              <ExternalLink className="size-4" /> 원래 안내 보기
+            </a>
+          )}
+          <Link href="/directions" className="btn">
+            <MapPin className="size-4" /> 오시는길
+          </Link>
+        </div>
+        {event.isImported && <p className="mt-5 text-sm text-muted-foreground md:col-start-2">출처: 서울특별시 문화행사 정보 (공공누리 제1유형){event.image.startsWith("/images/terrace_") && ", 사진은 공원 전경이에요"}</p>}
       </section>
     </article>
   );

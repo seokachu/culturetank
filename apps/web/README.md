@@ -44,4 +44,4 @@ npm run dev                 # http://localhost:3000
 
 ## 계정을 만든 뒤 채울 환경 변수
 
-`.env.example` 참고: `DATABASE_URL`(Neon), `AUTH_KAKAO_*`·`AUTH_GOOGLE_*`·`AUTH_APPLE_*`, `R2_*`, `NEXT_PUBLIC_KAKAO_MAP_KEY`(도메인 제한), `CRON_SECRET`, `EXPO_ACCESS_TOKEN`, `NEXT_PUBLIC_SITE_URL`.
+`.env.example` 참고: `DATABASE_URL`(Neon), `AUTH_KAKAO_*`·`AUTH_GOOGLE_*`·`AUTH_APPLE_*`, `R2_*`, `NEXT_PUBLIC_KAKAO_MAP_KEY`(도메인 제한), `CRON_SECRET`, `SEOUL_OPEN_API_KEY`([서울 열린데이터광장](https://data.seoul.go.kr) 인증키), `EXPO_ACCESS_TOKEN`, `NEXT_PUBLIC_SITE_URL`.

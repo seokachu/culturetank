@@ -124,6 +124,9 @@ model Event {
   contact    String?
   imageUrl   String?
   content    String
+  sourceId   String?         @unique // 서울시 문화행사 번호(cultcode). 직접 등록한 행사는 null
+  sourceUrl  String?
+  isEdited   Boolean         @default(false) // 가져온 뒤 관리자가 고쳤으면 다시 덮어쓰지 않는다
   favorites  EventFavorite[]
   pushLogs   PushLog[]
   createdAt  DateTime        @default(now())
