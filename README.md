@@ -1,6 +1,6 @@
 # 문화비축기지 v2
 
-서울 마포구의 공원 **문화비축기지** 누리집을 다시 만든 개인 포트폴리오입니다. 2021년에 HTML·CSS·JavaScript로 만든 v1을, 2026년에 기획부터 디자인, 화면, 서버, iOS 앱까지 새로 만들었습니다.
+서울 마포구의 공원 **문화비축기지** 사이트를 리디자인한 개인 포트폴리오입니다. 2021년에 HTML·CSS·JavaScript로 만든 v1을, 2026년에 기획부터 디자인, 화면, 서버, iOS 앱까지 새로 만들었습니다.
 
 **[v2 사이트 보기](https://culturetank.vercel.app)** | [v1 사이트 보기](https://seokachu.github.io/culturetank/) | [기획·설계 문서](docs/README.md)
 
@@ -78,7 +78,7 @@ npm run dev                 # http://localhost:3000
 
 ## 자료 출처
 
-- 공원 정보: [서울의 공원 누리집](https://parks.seoul.go.kr/content.do?key=2604300014)
+- 공원 정보: [서울의 공원](https://parks.seoul.go.kr/content.do?key=2604300014)
 - 행사: [서울 열린데이터광장](https://data.seoul.go.kr), 공연예술통합전산망(KOPIS)
 - 날씨: [Open-Meteo](https://open-meteo.com/)
 - 지도: 카카오맵
