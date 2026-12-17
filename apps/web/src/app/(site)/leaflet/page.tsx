@@ -16,7 +16,7 @@ const files = [
 export default function LeafletPage() {
   return (
     <>
-      <PageHeader title="리플렛" description="공원 안내 리플렛을 네 가지 언어로 받아 보세요." crumbs={[{ label: "자료실" }, { label: "리플렛" }]} />
+      <PageHeader title="리플렛" description="공원 안내 리플렛을 네 가지 언어로 받아 보세요." crumbs={[{ label: "공원소개" }, { label: "리플렛" }]} />
       <PageBody>
         <div className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
           <Image src="/images/leaflet_bg.jpg" alt="문화비축기지 리플렛 표지" width={700} height={488} className="w-full rounded-2xl border shadow-pop" />

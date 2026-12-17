@@ -45,7 +45,6 @@ export default function GuidePage() {
             <TabsTrigger value="visit">이용 가이드</TabsTrigger>
             <TabsTrigger value="rental">장소사용</TabsTrigger>
             <TabsTrigger value="filming">촬영</TabsTrigger>
-            <TabsTrigger value="volunteer">자원활동가</TabsTrigger>
           </TabsList>
 
           <TabsContent value="visit" className="grid gap-5 pt-8 md:grid-cols-2">
@@ -113,19 +112,6 @@ export default function GuidePage() {
               <RuleList ok={false} items={["사전에 협의하지 않은 촬영", "시민 이용에 불편을 주는 촬영", "운영 방향에 맞지 않는 촬영", "자연재해 등 부득이한 사유"]} />
             </section>
             <p className="text-sm text-muted-foreground">변경·취소는 예약일 하루 전까지 가능합니다.</p>
-          </TabsContent>
-
-          <TabsContent value="volunteer" className="grid gap-5 pt-8 md:grid-cols-2">
-            <InfoCard title="시민자원활동가 tankU">
-              <p>분야별로 모집해 1년 동안 꾸준히 활동합니다.</p>
-              <p>활동: 공간 안내, 전시 해설, 행사 지원, 재능 기부</p>
-              <p>혜택: 역량 강화 교육·워크숍, 수료증</p>
-            </InfoCard>
-            <InfoCard title="일반 자원봉사">
-              <p>행사마다 필요할 때 모집하는 짧은 봉사활동입니다.</p>
-              <p>활동: 공원 환경 정비, 물품 정리, 행사 운영</p>
-              <p>신청: 1365 자원봉사포털</p>
-            </InfoCard>
           </TabsContent>
         </Tabs>
       </PageBody>

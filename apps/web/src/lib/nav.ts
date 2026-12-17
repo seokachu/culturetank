@@ -5,7 +5,9 @@ export const siteNav = [
     items: [
       { href: "/about", label: "문화비축기지란" },
       { href: "/park-info", label: "공원안내" },
+      { href: "/gallery", label: "공원전경" },
       { href: "/directions", label: "오시는길" },
+      { href: "/leaflet", label: "리플렛" },
     ],
   },
   {
@@ -21,13 +23,6 @@ export const siteNav = [
       { href: "/notice", label: "공지사항" },
       { href: "/faq", label: "자주하는 질문" },
       { href: "/inquiry/new", label: "문의하기" },
-    ],
-  },
-  {
-    label: "자료실",
-    items: [
-      { href: "/leaflet", label: "리플렛" },
-      { href: "/gallery", label: "공원전경" },
     ],
   },
 ] as const;
