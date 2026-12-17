@@ -1,7 +1,8 @@
-import type { CSSProperties } from "react";
+import { Suspense, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { PopBand, PopTankPicker } from "@/components/home/pop-home";
+import { TodayPark, TodayParkSkeleton } from "@/components/home/today-park";
 import { PinBadge } from "@/components/common/pin-badge";
 import { EventCard } from "@/components/event/event-card";
 import { EmptyState } from "@/components/common/empty-state";
@@ -22,7 +23,7 @@ const visit = [
   { title: "걸어서 10분", text: "6호선 월드컵경기장역 2·3번 출구", href: "/directions" },
 ];
 
-// SCR-001 메인 (FN-010, FN-011). 메인에만 쓰는 팝 테마는 home.css (ADR-0013)
+// SCR-001 메인 (FN-010, FN-011, FN-012). 메인에만 쓰는 팝 테마는 home.css (ADR-0013)
 export default async function HomePage() {
   const [upcoming, { items: latestNotices }] = await Promise.all([listEvents("active", 3), listNotices({ pageSize: 5 })]);
 
@@ -30,12 +31,17 @@ export default async function HomePage() {
     <div className="pop">
       <section className="hero">
         <div className="wrap">
-          <h1 className="han">
-            <span className="sr-only">문화비축기지, </span>
-            오늘은 <em>탱크</em>에서
-            <br />
-            놀아 볼까?
-          </h1>
+          <div className="hero-top">
+            <h1 className="han">
+              <span className="sr-only">문화비축기지, </span>
+              오늘은 <em>탱크</em>에서
+              <br />
+              놀아 볼까?
+            </h1>
+            <Suspense fallback={<TodayParkSkeleton />}>
+              <TodayPark />
+            </Suspense>
+          </div>
           <ul className="panels">
             {panels.map((p) => (
               <li key={p.code}>

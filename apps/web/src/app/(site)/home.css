@@ -41,8 +41,15 @@
 .pop .hero {
   padding-block: 54px 56px;
 }
-.pop h1 {
+.pop .hero-top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 500px);
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
   margin-bottom: 88px;
+}
+.pop h1 {
   font-size: clamp(50px, 8.6vw, 128px);
   line-height: 1.16;
 }
@@ -60,6 +67,86 @@
   line-height: 0.84;
   transform: rotate(-3deg);
 }
+
+/* 오늘의 공원 일력 (FN-012) */
+.pop .today {
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  min-height: 232px;
+  border: 3px solid var(--border);
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: 6px 6px 0 var(--border);
+}
+.pop .today-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  border-right: 3px solid var(--border);
+  border-radius: 20px 0 0 20px;
+  background: var(--pop-yellow);
+  font-weight: 800;
+}
+.pop .today-month {
+  width: 100%;
+  padding-block: 7px;
+  background: #111;
+  color: var(--pop-yellow);
+  text-align: center;
+}
+.pop .today-date {
+  margin-top: auto;
+  /* 글꼴이 줄 위쪽에 붙어 그려져서 위 여백을 더한다 */
+  padding-top: 0.12em;
+  font-size: 84px;
+  line-height: 0.95;
+}
+.pop .today-week {
+  margin-bottom: auto;
+}
+.pop .today ul {
+  display: grid;
+  min-width: 0;
+}
+.pop .today li {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 8px 18px;
+}
+.pop .today li + li {
+  border-top: 3px solid var(--border);
+}
+.pop .today-key,
+.pop .today small {
+  color: var(--muted-foreground);
+  font-size: 15px;
+}
+.pop .today-key {
+  font-weight: 800;
+}
+.pop .today :is(b, small) {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.pop .today b {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.pop .today small {
+  font-weight: 600;
+}
+.pop .today a:hover b {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
 .pop .panels {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -343,6 +430,16 @@
   font-size: 19px;
 }
 
+@media (max-width: 1180px) {
+  .pop .hero-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .pop .today {
+    max-width: 560px;
+  }
+}
+
 @media (max-width: 900px) {
   .pop .wrap {
     padding-inline: 18px;
@@ -350,8 +447,22 @@
   .pop .hero {
     padding-top: 32px;
   }
-  .pop h1 {
+  .pop .hero-top {
     margin-bottom: 76px;
+  }
+  .pop .today {
+    grid-template-columns: 100px 1fr;
+  }
+  .pop .today-date {
+    font-size: 64px;
+  }
+  .pop .today li {
+    padding-inline: 14px;
+  }
+  .pop .today b {
+    font-size: 17px;
+  }
+  .pop h1 {
     font-size: clamp(38px, 13.2vw, 110px);
   }
   .pop .panels {
@@ -409,6 +520,15 @@
   }
   .pop .night h2 {
     bottom: 84px;
+  }
+}
+
+@media (max-width: 360px) {
+  .pop .today {
+    grid-template-columns: 78px 1fr;
+  }
+  .pop .today-date {
+    font-size: 52px;
   }
 }
 
