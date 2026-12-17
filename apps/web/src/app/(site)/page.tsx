@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { PopBand, PopTankPicker } from "@/components/home/pop-home";
+import { PinBadge } from "@/components/common/pin-badge";
 import { EventCard } from "@/components/event/event-card";
 import { EmptyState } from "@/components/common/empty-state";
 import { listEvents } from "@/server/services/events";
@@ -138,7 +139,7 @@ export default async function HomePage() {
             {latestNotices.map((n) => (
               <li key={n.id}>
                 <Link href={`/notice/${n.id}`}>
-                  {n.isPinned && <i className="pin">고정</i>}
+                  {n.isPinned && <PinBadge />}
                   {n.isNew && <i>새 글</i>}
                   <span className="truncate">{n.title}</span>
                   <time dateTime={n.date}>{n.date.slice(5).replace("-", ".")}</time>

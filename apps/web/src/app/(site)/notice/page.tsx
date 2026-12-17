@@ -5,6 +5,7 @@ import { Paperclip, Search, SearchX } from "lucide-react";
 import { PageBody, PageHeader } from "@/components/common/page-header";
 import { EmptyState } from "@/components/common/empty-state";
 import { Pagination } from "@/components/common/pagination";
+import { PinBadge } from "@/components/common/pin-badge";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -64,7 +65,7 @@ async function NoticeList({ searchParams }: { searchParams: PageProps<"/notice">
                   className="grid gap-x-6 gap-y-1 border-b px-2 py-5 transition-[background,padding] hover:bg-accent hover:pl-6 hover:text-accent-foreground md:grid-cols-[1fr_auto_6rem] md:items-center"
                 >
                   <span className="flex min-w-0 flex-wrap items-center gap-2 text-lg font-bold md:text-xl">
-                    {n.isPinned && <Badge className="border-[#111] bg-[#ac0b3d] text-white">고정</Badge>}
+                    {n.isPinned && <PinBadge />}
                     {n.isNew && <Badge className="border-[#111] bg-pop-pink text-[#111]">새 글</Badge>}
                     <span className="min-w-0">{n.title}</span>
                     {n.hasFiles && <Paperclip className="size-4 shrink-0" aria-label="첨부파일 있음" />}

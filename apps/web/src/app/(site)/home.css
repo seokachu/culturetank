@@ -305,10 +305,6 @@
   font-style: normal;
   font-weight: 800;
 }
-.pop .news i.pin {
-  background: #ac0b3d;
-  color: #fff;
-}
 .pop .news time {
   flex: none;
   margin-left: auto;
