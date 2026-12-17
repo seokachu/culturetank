@@ -3,10 +3,17 @@ import { Bus, Car, MapPin, Phone, TrainFront } from "lucide-react";
 import { PageBody, PageHeader } from "@/components/common/page-header";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DirectionsSheet } from "@/components/directions/directions-sheet";
+import { SubwayLine } from "@/components/directions/subway-line";
 import { ParkMap } from "@/components/directions/park-map";
 import { busStops, PARK, type BusType } from "@/lib/content";
+import { pageMetadata, placeJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/common/json-ld";
 
-export const metadata: Metadata = { title: "오시는길" };
+export const metadata: Metadata = pageMetadata({
+  title: "오시는길",
+  description: "서울 마포구 증산로 87. 6호선 월드컵경기장역에서 걸어서 약 10분, 버스와 주차, 지도 앱 길찾기를 안내합니다.",
+  path: "/directions",
+});
 
 const busColor: Record<BusType, string> = { 간선: "bg-bus-blue", 지선: "bg-bus-green", 광역: "bg-bus-red", 마을: "bg-bus-green" };
 
@@ -14,6 +21,7 @@ const busColor: Record<BusType, string> = { 간선: "bg-bus-blue", 지선: "bg-b
 export default function DirectionsPage() {
   return (
     <>
+      <JsonLd data={placeJsonLd} />
       <PageHeader title="오시는길" crumbs={[{ label: "공원소개" }, { label: "오시는길" }]} />
       <PageBody>
         <div className="grid gap-8 lg:grid-cols-[3fr_2fr]">
@@ -47,11 +55,7 @@ export default function DirectionsPage() {
           </TabsList>
 
           <TabsContent value="subway" className="box mt-8 p-6 md:p-8">
-            <h2 className="text-2xl md:text-3xl">6호선 월드컵경기장역</h2>
-            <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed">
-              <li>2번이나 3번 출구에서 걸어서 약 10분</li>
-              <li>큰 행사가 있는 날은 일부 길이 통제될 수 있어요. 공지사항을 확인해 주세요.</li>
-            </ul>
+            <SubwayLine />
           </TabsContent>
 
           <TabsContent value="bus" className="box mt-8 p-6 md:p-8">

@@ -4,8 +4,9 @@ import { PageBody, PageHeader } from "@/components/common/page-header";
 import { InquiryForm } from "@/components/inquiry/inquiry-form";
 import { Skeleton } from "@/components/ui/skeleton";
 import { pageUser } from "@/server/page-auth";
+import { privateMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "문의하기" };
+export const metadata: Metadata = privateMetadata("문의하기");
 
 async function Gate() {
   await pageUser("/inquiry/new");

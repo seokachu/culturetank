@@ -7,8 +7,9 @@ import type { EventStatus } from "@/lib/dates";
 import { eventStatusLabel } from "@/lib/labels";
 import { pageUser } from "@/server/page-auth";
 import { listMyFavorites } from "@/server/services/me";
+import { privateMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "관심 행사" };
+export const metadata: Metadata = privateMetadata("관심 행사");
 
 // SCR-073 관심 행사 (FN-073)
 export default async function FavoritePage() {

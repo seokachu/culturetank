@@ -1,4 +1,5 @@
 import { Suspense, type CSSProperties } from "react";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PopBand, PopTankPicker } from "@/components/home/pop-home";
@@ -8,6 +9,8 @@ import { EventCard } from "@/components/event/event-card";
 import { EmptyState } from "@/components/common/empty-state";
 import { listEvents } from "@/server/services/events";
 import { listNotices } from "@/server/services/notices";
+import { JsonLd } from "@/components/common/json-ld";
+import { pageMetadata, SITE_DESCRIPTION, siteJsonLd } from "@/lib/seo";
 import "./home.css";
 
 const panels = [
@@ -23,12 +26,15 @@ const visit = [
   { title: "걸어서 10분", text: "6호선 월드컵경기장역 2·3번 출구", href: "/directions" },
 ];
 
+export const metadata: Metadata = pageMetadata({ description: SITE_DESCRIPTION, path: "/" });
+
 // SCR-001 메인 (FN-010, FN-011, FN-012). 메인에만 쓰는 팝 테마는 home.css (ADR-0013)
 export default async function HomePage() {
   const [upcoming, { items: latestNotices }] = await Promise.all([listEvents("active", 3), listNotices({ pageSize: 5 })]);
 
   return (
     <div className="pop">
+      <JsonLd data={siteJsonLd} />
       <section className="hero">
         <div className="wrap">
           <div className="hero-top">

@@ -10,8 +10,13 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { pageEvents } from "@/server/services/events";
 import type { EventStatus } from "@/lib/dates";
 import { cn } from "@/lib/utils";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "행사소식" };
+export const metadata: Metadata = pageMetadata({
+  title: "행사소식",
+  description: "문화비축기지에서 열리는 공연, 전시, 축제, 체험 행사의 일정과 장소를 확인하세요.",
+  path: "/event",
+});
 
 const filters: { value: EventStatus | "all"; label: string }[] = [
   { value: "ongoing", label: "진행 중" },

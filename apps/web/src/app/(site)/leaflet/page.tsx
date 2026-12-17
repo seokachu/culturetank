@@ -2,8 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Download } from "lucide-react";
 import { PageBody, PageHeader } from "@/components/common/page-header";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "리플렛" };
+export const metadata: Metadata = pageMetadata({
+  title: "리플렛",
+  description: "문화비축기지 안내 리플렛을 한국어, 영어, 일본어, 중국어로 소개합니다.",
+  path: "/leaflet",
+});
 
 const files = [
   { lang: "한국어", code: "ko" },

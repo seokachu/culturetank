@@ -8,8 +8,9 @@ import { db } from "@/server/db";
 import { pageUser } from "@/server/page-auth";
 import { logout } from "@/server/actions";
 import { providerLabel } from "@/lib/labels";
+import { privateMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "마이페이지" };
+export const metadata: Metadata = privateMetadata("마이페이지");
 
 // SCR-070 마이페이지 (FN-072 탈퇴)
 export default async function MypagePage() {

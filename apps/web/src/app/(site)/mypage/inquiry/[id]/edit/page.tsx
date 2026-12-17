@@ -4,8 +4,9 @@ import { InquiryForm } from "@/components/inquiry/inquiry-form";
 import { AppError } from "@/server/errors";
 import { pageUser } from "@/server/page-auth";
 import { getMyInquiry } from "@/server/services/inquiries";
+import { privateMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "문의 수정" };
+export const metadata: Metadata = privateMetadata("문의 수정");
 
 export function generateStaticParams() {
   return [{ id: "0" }];

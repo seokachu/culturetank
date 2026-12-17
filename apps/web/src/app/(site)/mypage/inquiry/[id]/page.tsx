@@ -11,8 +11,9 @@ import { cn } from "@/lib/utils";
 import { AppError } from "@/server/errors";
 import { pageUser } from "@/server/page-auth";
 import { getMyInquiry } from "@/server/services/inquiries";
+import { privateMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "내 문의" };
+export const metadata: Metadata = privateMetadata("내 문의");
 
 export function generateStaticParams() {
   return [{ id: "0" }];

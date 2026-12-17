@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import { PageBody, PageHeader } from "@/components/common/page-header";
 import { LEGAL_EFFECTIVE, PrivacyContent } from "@/components/legal/legal-content";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "개인정보 처리방침" };
+export const metadata: Metadata = pageMetadata({
+  title: "개인정보 처리방침",
+  description: "문화비축기지 비공식 리디자인 사이트가 수집하는 개인정보와 이용 목적, 보관 기간을 안내합니다.",
+  path: "/privacy",
+});
 
 // SCR-090 (App Store 심사 필수)
 export default function PrivacyPage() {

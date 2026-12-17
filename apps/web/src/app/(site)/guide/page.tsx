@@ -3,8 +3,13 @@ import Link from "next/link";
 import { Check, X } from "lucide-react";
 import { PageBody, PageHeader } from "@/components/common/page-header";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "이용안내" };
+export const metadata: Metadata = pageMetadata({
+  title: "이용안내",
+  description: "무료 해설 투어와 오디오 가이드, 유아차·휠체어 대여, 카페, 대관과 촬영 신청 방법을 방문 전에 확인하세요.",
+  path: "/guide",
+});
 
 // 항목 이름 + 내용 카드
 function InfoCard({ title, children }: { title: string; children: React.ReactNode }) {

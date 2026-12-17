@@ -12,8 +12,13 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { dotDate } from "@/lib/dates";
 import { listNotices, NOTICE_PAGE_SIZE } from "@/server/services/notices";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "공지사항" };
+export const metadata: Metadata = pageMetadata({
+  title: "공지사항",
+  description: "문화비축기지의 운영 안내와 모집, 시설 이용 소식을 알려 드립니다.",
+  path: "/notice",
+});
 
 
 async function NoticeList({ searchParams }: { searchParams: PageProps<"/notice">["searchParams"] }) {

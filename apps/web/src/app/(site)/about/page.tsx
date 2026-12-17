@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { PageBody, PageHeader } from "@/components/common/page-header";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "문화비축기지란" };
+export const metadata: Metadata = pageMetadata({
+  title: "문화비축기지란",
+  description: "1978년 지은 석유비축기지가 시민의 문화공원이 되기까지, 문화비축기지의 역사와 재생 이야기를 소개합니다.",
+  path: "/about",
+});
 
 const history = [
   { year: "1973", text: "제1차 석유파동으로 에너지 위기를 겪음" },

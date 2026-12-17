@@ -5,8 +5,9 @@ import { Suspense } from "react";
 import { LegalDialog } from "@/components/legal/legal-dialog";
 import { getCurrentUser } from "@/server/session";
 import { agreeTerms } from "@/server/services/me";
+import { privateMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "약관 동의" };
+export const metadata: Metadata = privateMetadata("약관 동의");
 
 async function AgreementForm({ searchParams }: { searchParams: PageProps<"/agreements">["searchParams"] }) {
   await connection();

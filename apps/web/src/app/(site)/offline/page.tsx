@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { WifiOff } from "lucide-react";
 import { RetryButton } from "@/components/common/retry-button";
+import { privateMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "연결 끊김" };
+export const metadata: Metadata = privateMetadata("연결 끊김");
 
 // SCR-093 오프라인 안내 (앱 웹뷰가 연결 실패 시 보여줌)
 export default function OfflinePage() {

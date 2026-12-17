@@ -28,6 +28,10 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // 2021년 버전(v1)은 볼 수 있게 두되, 검색 결과에서 v2 와 겹치지 않게 한다
+  async headers() {
+    return [{ source: "/v1/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }];
+  },
   async redirects() {
     return Object.entries(legacyPages).map(([file, destination]) => ({
       source: `/${file}`,

@@ -1,3 +1,4 @@
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import type { Metadata, Viewport } from "next";
 import { Black_Han_Sans } from "next/font/google";
@@ -23,8 +24,17 @@ const blackHan = Black_Han_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "문화비축기지", template: "%s | 문화비축기지" },
-  description: "석유 대신 문화를 채운 공원, 문화비축기지의 행사·공지·오시는길 안내",
+  title: { default: SITE_TITLE, template: `%s | ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  appleWebApp: { title: SITE_NAME },
+  // 날짜나 숫자가 전화번호 링크로 바뀌지 않게 한다. 전화번호는 직접 링크를 건다
+  formatDetection: { telephone: false },
+  // 구글 서치콘솔·네이버 서치어드바이저 소유 확인 (값이 있을 때만 들어간다)
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NAVER_SITE_VERIFICATION ? { "naver-site-verification": process.env.NAVER_SITE_VERIFICATION } : undefined,
+  },
 };
 
 export const viewport: Viewport = {

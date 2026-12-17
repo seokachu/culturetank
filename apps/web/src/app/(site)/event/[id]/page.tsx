@@ -8,6 +8,8 @@ import { EventImage } from "@/components/event/event-image";
 import { ShareButton } from "@/components/common/share-button";
 import { formatPeriod } from "@/lib/dates";
 import { eventIds, getEvent } from "@/server/services/events";
+import { breadcrumbJsonLd, eventJsonLd, pageMetadata, summarize } from "@/lib/seo";
+import { JsonLd } from "@/components/common/json-ld";
 
 export async function generateStaticParams() {
   const ids = await eventIds();
@@ -18,7 +20,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/event/[id]">): Promise<Metadata> {
   const event = await getEvent(Number((await params).id));
   if (!event) return {};
-  return { title: event.title, description: event.summary, openGraph: { images: [event.image] } };
+  return pageMetadata({ title: event.title, description: summarize([event.title, formatPeriod(event.startDate, event.endDate), event.place, event.summary].filter(Boolean).join(", "), 150), path: `/event/${event.id}`, image: event.image });
 }
 
 // 공공데이터 이용 조건에 따라 표시하는 출처
@@ -43,6 +45,8 @@ export default async function EventDetailPage({ params }: PageProps<"/event/[id]
 
   return (
     <article>
+      <JsonLd data={eventJsonLd(event)} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "행사소식", path: "/event" }, { name: event.title, path: `/event/${event.id}` }])} />
       <div className="surface -mt-24 border-b border-foreground bg-pop-blue pt-24">
         <div className="mx-auto max-w-[1360px] px-[18px] pt-8 pb-12 md:px-6 md:pt-12 md:pb-16">
       <Link href="/event" className="chip mb-6 gap-1">

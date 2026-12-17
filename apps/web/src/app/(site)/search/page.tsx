@@ -8,8 +8,9 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { searchAll } from "@/server/services/search";
 import { dotDate } from "@/lib/dates";
+import { privateMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "검색" };
+export const metadata: Metadata = privateMetadata("검색");
 
 function Highlight({ text, q }: { text: string; q: string }) {
   const parts = text.split(q);

@@ -6,8 +6,9 @@ import { Suspense } from "react";
 import { devLoginEnabled, enabledProviders, signIn } from "@/auth";
 import { LegalDialog } from "@/components/legal/legal-dialog";
 import { getCurrentUser } from "@/server/session";
+import { privateMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "로그인" };
+export const metadata: Metadata = privateMetadata("로그인");
 
 function KakaoIcon() {
   return (

@@ -6,6 +6,8 @@ import { LinkedText } from "@/components/common/linked-text";
 import { NoticeViewCounter } from "@/components/notice/view-counter";
 import { dotDate } from "@/lib/dates";
 import { getNotice, noticeIds } from "@/server/services/notices";
+import { breadcrumbJsonLd, pageMetadata, summarize } from "@/lib/seo";
+import { JsonLd } from "@/components/common/json-ld";
 
 export async function generateStaticParams() {
   const ids = await noticeIds();
@@ -14,7 +16,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/notice/[id]">): Promise<Metadata> {
   const n = await getNotice(Number((await params).id));
-  return n ? { title: n.title, description: n.content.slice(0, 120), openGraph: { title: n.title } } : {};
+  return n ? pageMetadata({ title: n.title, description: summarize(n.content), path: `/notice/${n.id}`, article: { publishedTime: n.date } }) : {};
 }
 
 const formatSize = (b: number) => (b > 1024 * 1024 ? `${(b / 1024 / 1024).toFixed(1)}MB` : `${Math.ceil(b / 1024)}KB`);
@@ -26,6 +28,7 @@ export default async function NoticeDetailPage({ params }: PageProps<"/notice/[i
 
   return (
     <article>
+      <JsonLd data={breadcrumbJsonLd([{ name: "공지사항", path: "/notice" }, { name: notice.title, path: `/notice/${notice.id}` }])} />
       <NoticeViewCounter id={notice.id} />
       <div className="surface -mt-24 border-b border-foreground bg-pop-mint pt-24">
         <div className="mx-auto max-w-[908px] px-[18px] pt-8 pb-10 md:px-6 md:pt-12 md:pb-14">

@@ -10,8 +10,9 @@ import { inquiryCategoryColor, inquiryCategoryLabel } from "@/lib/labels";
 import { cn } from "@/lib/utils";
 import { pageUser } from "@/server/page-auth";
 import { listMyInquiries } from "@/server/services/inquiries";
+import { privateMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "내 문의" };
+export const metadata: Metadata = privateMetadata("내 문의");
 
 // SCR-071 내 문의 목록 (FN-061)
 export default async function MyInquiryPage({ searchParams }: PageProps<"/mypage/inquiry">) {
