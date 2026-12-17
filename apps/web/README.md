@@ -26,6 +26,7 @@ npm run dev                 # http://localhost:3000
 | `npm run build` | 운영 빌드 (DB 필요) |
 | `npm run db:migrate` | 스키마 변경 후 마이그레이션 생성 |
 | `npm run db:reset` | DB 비우고 마이그레이션·시드 다시 |
+| `npm run db:real-events` | 직접 확인한 실제 행사를 기존 데이터에 더하기 |
 | `npm run db:studio` | Prisma Studio |
 
 ## 구조

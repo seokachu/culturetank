@@ -2,6 +2,7 @@
 import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient, type FaqCategory, type InquiryCategory } from "../src/generated/prisma/client";
+import { addRealEvents } from "./real-events";
 import { events, faqs, inquiries, notices } from "./seed-data";
 
 const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }) });
@@ -82,7 +83,8 @@ async function main() {
   for (const t of ["Event", "Notice"]) {
     await db.$executeRawUnsafe(`SELECT setval(pg_get_serial_sequence('"${t}"', 'id'), (SELECT MAX(id) FROM "${t}"))`);
   }
-  console.log(`시드 완료: 행사 ${events.length}, 공지 ${notices.length}, FAQ ${faqs.length}, 문의 ${inquiries.length}`);
+  const real = await addRealEvents(db);
+  console.log(`시드 완료: 행사 ${events.length + real}, 공지 ${notices.length}, FAQ ${faqs.length}, 문의 ${inquiries.length}`);
 }
 
 main()

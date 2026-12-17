@@ -85,7 +85,11 @@ export default async function EventDetailPage({ params }: PageProps<"/event/[id]
             <MapPin className="size-4" /> 오시는길
           </Link>
         </div>
-        {event.isImported && <p className="mt-5 text-sm text-muted-foreground md:col-start-2">출처: 서울특별시 문화행사 정보 (공공누리 제1유형){event.image.startsWith("/images/terrace_") && ", 사진은 공원 전경이에요"}</p>}
+        {event.sourceUrl && (
+          <p className="mt-5 text-sm text-muted-foreground md:col-start-2">
+            {[event.isImported && "출처: 서울특별시 문화행사 정보 (공공누리 제1유형)", event.image.startsWith("/images/terrace_") && "사진은 공원 전경이에요"].filter(Boolean).join(", ")}
+          </p>
+        )}
       </section>
     </article>
   );
