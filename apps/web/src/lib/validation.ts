@@ -56,6 +56,21 @@ export const faqInput = z.object({
   answer: trimmed(2, 2000, "답변"),
 });
 
+// FN-074. 자모만 떨어져 들어오는 입력(macOS)도 완성형으로 합친다
+export const NICKNAME_MAX = 12;
+export const nicknameInput = z.object({
+  name: z
+    .string({ error: "닉네임을 입력해 주세요" })
+    .transform((v) => v.normalize("NFC").trim().replace(/\s+/g, " "))
+    .pipe(
+      z
+        .string()
+        .min(2, "닉네임은 2자 이상 입력해 주세요")
+        .max(NICKNAME_MAX, `닉네임은 ${NICKNAME_MAX}자까지 쓸 수 있어요`)
+        .regex(/^[가-힣a-zA-Z0-9 ]+$/, "한글, 영문, 숫자만 쓸 수 있어요"),
+    ),
+});
+
 export const notificationSettingsInput = z
   .object({ notifyEvent: z.boolean(), notifyInquiry: z.boolean() })
   .partial();

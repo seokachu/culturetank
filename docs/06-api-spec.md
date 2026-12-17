@@ -87,6 +87,7 @@ flowchart LR
 | - | GET·POST | `/api/auth/*` | 로그인·로그아웃·세션 (Auth.js가 만듦) | 전체 | FN-070, FN-071 |
 | API-051 | GET | `/api/me` | 내 정보 (이름, 역할, 약관 동의 여부) | 회원 | FN-001, FN-070 |
 | API-052 | POST | `/api/me/agreements` | 약관·개인정보 처리방침 동의 | 회원 | FN-070 |
+| API-053 | PATCH | `/api/me` | 닉네임 변경 | 회원 | FN-074 |
 | API-050 | DELETE | `/api/me` | 회원 탈퇴 | 회원 | FN-072 |
 | **푸시 알림** | | | | | |
 | API-060 | PUT | `/api/me/devices` | 기기 토큰 등록·갱신 | 회원 | FN-080 |
@@ -372,6 +373,10 @@ sequenceDiagram
 ```
 
 `agreedTermsAt`이 `null`이면 화면이 약관 동의 화면을 띄운다. API-052는 `{ "terms": true, "privacy": true }`를 받아 동의 시각을 저장한다.
+
+### API-053 `PATCH /api/me`
+
+`{ "name": "탱크산책" }`을 받아 저장하고 같은 모양으로 돌려준다. 규칙에 맞지 않으면 400.
 
 ### API-050 `DELETE /api/me`
 

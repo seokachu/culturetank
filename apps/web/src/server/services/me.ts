@@ -2,7 +2,7 @@ import "server-only";
 import { db } from "@/server/db";
 import { AppError } from "@/server/errors";
 import type { CurrentUser } from "@/server/session";
-import { deviceInput, notificationSettingsInput } from "@/lib/validation";
+import { deviceInput, nicknameInput, notificationSettingsInput } from "@/lib/validation";
 import { deleteObject } from "@/server/services/storage";
 import { toEventDTO } from "@/server/services/events";
 
@@ -36,6 +36,13 @@ export async function setFavorite(user: CurrentUser, eventId: number, on: boolea
 /** API-051 */
 export function me(user: CurrentUser) {
   return { id: user.id, name: user.name, email: user.email, role: user.role, agreedTerms: !!user.agreedTermsAt };
+}
+
+/** API-053 / FN-074 */
+export async function updateNickname(user: CurrentUser, raw: unknown) {
+  const { name } = nicknameInput.parse(raw);
+  await db.user.update({ where: { id: user.id }, data: { name } });
+  return { name };
 }
 
 /** API-052 */

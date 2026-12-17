@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { deviceInput, eventInput, inquiryCreateInput, keywordSchema } from "@/lib/validation";
+import { deviceInput, eventInput, inquiryCreateInput, keywordSchema, nicknameInput } from "@/lib/validation";
 
 describe("inquiryCreateInput (FN-060)", () => {
   const ok = { category: "ETC", title: "문의 제목", content: "열 글자 이상인 문의 내용", agreePrivacy: true };
@@ -26,6 +26,21 @@ describe("eventInput", () => {
   });
   it("빈 선택 항목은 null", () => {
     expect(eventInput.parse({ ...base, fee: "" }).fee).toBeNull();
+  });
+});
+
+describe("nicknameInput (FN-074)", () => {
+  const ok = (name: string) => nicknameInput.safeParse({ name });
+  it("공백을 정리하고 자모를 합친다", () => {
+    expect(ok("  탱크   산책 ").data?.name).toBe("탱크 산책");
+    expect(ok("탱크".normalize("NFD")).data?.name).toBe("탱크");
+  });
+  it("길이와 글자 종류", () => {
+    expect(ok("탱").success).toBe(false);
+    expect(ok("가".repeat(12)).success).toBe(true);
+    expect(ok("가".repeat(13)).success).toBe(false);
+    expect(ok("a@b.com").success).toBe(false);
+    expect(ok("   ").success).toBe(false);
   });
 });
 

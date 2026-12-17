@@ -43,6 +43,10 @@ export function useMe() {
   return useSyncExternalStore(subscribe, () => state, () => serverState);
 }
 
+export function setNameLocal(name: string) {
+  if (state.user) set({ user: { ...state.user, name } });
+}
+
 export function setFavoriteLocal(id: number, on: boolean) {
   const next = new Set(state.favoriteIds);
   if (on) next.add(id);

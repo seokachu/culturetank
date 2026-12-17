@@ -2,6 +2,7 @@ import { WebOnly } from "@/components/common/web-only";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight, Heart, MessageSquareText, Shield } from "lucide-react";
+import { NicknameForm } from "@/components/mypage/nickname-form";
 import { AccountActions } from "@/components/mypage/account-actions";
 import { db } from "@/server/db";
 import { pageUser } from "@/server/page-auth";
@@ -27,7 +28,10 @@ export default async function MypagePage() {
           {(user.name ?? "회")[0]}
         </span>
         <div className="min-w-0 flex-1">
-          <h1 className="text-3xl md:text-4xl">{user.name ?? "회원"}님</h1>
+          <div className="flex items-center gap-3">
+            <h1 className="min-w-0 text-3xl break-words md:text-4xl">{user.name ?? "회원"}님</h1>
+            <NicknameForm name={user.name ?? ""} />
+          </div>
           <p className="mt-1 truncate text-sm font-semibold">
             {provider} 로그인{user.email && ` · ${user.email}`}
           </p>
