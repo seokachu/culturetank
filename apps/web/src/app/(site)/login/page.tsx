@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import { Skeleton } from "@/components/ui/skeleton";
 import { devLoginEnabled, enabledProviders, signIn } from "@/auth";
 import { LegalDialog } from "@/components/legal/legal-dialog";
 import { getCurrentUser } from "@/server/session";
@@ -112,6 +113,19 @@ async function LoginButtons({ searchParams }: { searchParams: PageProps<"/login"
   );
 }
 
+// 버튼 수와 높이를 실제와 같게 해서, 버튼이 나올 때 화면이 밀리지 않는다
+function LoginSkeleton() {
+  return (
+    <div className="mt-8 w-full space-y-3" aria-hidden>
+      {enabledProviders
+        .filter((p) => ["kakao", "google", "apple"].includes(p))
+        .map((p) => (
+          <Skeleton key={p} className="h-14 rounded-full" />
+        ))}
+    </div>
+  );
+}
+
 // SCR-060 로그인 (FN-070)
 export default function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
@@ -123,7 +137,7 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
         <br />
         문의 답변을 받아 보세요
       </p>
-      <Suspense fallback={<div className="mt-10 h-48" />}>
+      <Suspense fallback={<LoginSkeleton />}>
         <LoginButtons searchParams={searchParams} />
       </Suspense>
       <p className="mt-8 text-center text-sm leading-relaxed text-muted-foreground">

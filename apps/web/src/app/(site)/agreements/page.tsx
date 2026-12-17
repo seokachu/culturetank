@@ -2,6 +2,7 @@ import { connection } from "next/server";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { Skeleton } from "@/components/ui/skeleton";
 import { LegalDialog } from "@/components/legal/legal-dialog";
 import { getCurrentUser } from "@/server/session";
 import { agreeTerms } from "@/server/services/me";
@@ -58,7 +59,14 @@ export default function AgreementsPage({ searchParams }: PageProps<"/agreements"
       <div className="box mx-auto max-w-[500px] px-6 py-10 md:px-10">
       <h1 className="text-5xl">환영해요!</h1>
       <p className="mt-3 text-lg font-semibold">서비스를 쓰려면 아래 약관에 동의해 주세요.</p>
-      <Suspense>
+      <Suspense
+        fallback={
+          <div className="mt-8 space-y-4" aria-hidden>
+            <Skeleton className="h-[123px] rounded-2xl" />
+            <Skeleton className="h-14 rounded-full" />
+          </div>
+        }
+      >
         <AgreementForm searchParams={searchParams} />
       </Suspense>
       </div>

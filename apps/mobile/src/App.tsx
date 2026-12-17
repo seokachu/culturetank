@@ -1,5 +1,5 @@
 import { type ComponentRef, useCallback, useEffect, useRef, useState } from "react";
-import { ActivityIndicator, AppState, Image, Linking, Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import { Animated, AppState, Image, Linking, Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import NetInfo from "@react-native-community/netinfo";
 import { StatusBar } from "expo-status-bar";
 import * as SplashScreen from "expo-splash-screen";
@@ -159,18 +159,24 @@ function Main() {
   );
 }
 
-/** 새 탭의 응답이 늦을 때만 보이는 표시. 페이지가 보이기 시작하면 웹의 스켈레톤에 맡긴다 */
+/** 새 탭의 첫 응답을 기다리는 동안의 스켈레톤. 페이지가 보이기 시작하면 웹의 스켈레톤이 이어받는다 */
 function Waiting() {
-  const [late, setLate] = useState(false);
+  const pulse = useRef(new Animated.Value(1)).current;
   useEffect(() => {
-    const t = setTimeout(() => setLate(true), 800);
-    return () => clearTimeout(t);
-  }, []);
-  if (!late) return null;
+    const step = (toValue: number) => Animated.timing(pulse, { toValue, duration: 1000, useNativeDriver: true });
+    const loop = Animated.loop(Animated.sequence([step(0.5), step(1)]));
+    loop.start();
+    return () => loop.stop();
+  }, [pulse]);
   return (
-    <View style={[StyleSheet.absoluteFill, styles.offline]} pointerEvents="none" accessibilityRole="progressbar" accessibilityLabel="불러오는 중">
-      <ActivityIndicator size="large" color={colors.fg} />
-    </View>
+    <SafeAreaView edges={["top"]} style={[StyleSheet.absoluteFill, { backgroundColor: colors.bg }]} pointerEvents="none" accessibilityRole="progressbar" accessibilityLabel="불러오는 중">
+      <Animated.View style={[styles.waiting, { opacity: pulse }]}>
+        <View style={[styles.bone, { height: 64, borderRadius: 999 }]} />
+        <View style={[styles.bone, { height: 48, width: "55%", marginTop: 24 }]} />
+        <View style={[styles.bone, { height: 20, width: "80%" }]} />
+        <View style={[styles.bone, { height: 240, borderRadius: 24, marginTop: 16 }]} />
+      </Animated.View>
+    </SafeAreaView>
   );
 }
 
@@ -178,6 +184,8 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   offline: { alignItems: "center", justifyContent: "center", gap: 8, padding: 24 },
   splash: { width: 160, height: 160, resizeMode: "contain" },
+  waiting: { padding: 18, gap: 12 },
+  bone: { backgroundColor: "#e8e2d5", borderRadius: 12 },
   offlineTitle: { fontSize: 18, fontWeight: "700" },
   retry: { marginTop: 12, backgroundColor: BRAND, borderRadius: 999, paddingHorizontal: 20, paddingVertical: 10 },
   retryText: { color: "#fff", fontWeight: "700" },
