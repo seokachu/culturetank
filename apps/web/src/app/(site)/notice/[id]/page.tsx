@@ -29,7 +29,7 @@ export default async function NoticeDetailPage({ params }: PageProps<"/notice/[i
       <Link href="/notice" className="inline-flex min-h-11 items-center text-muted-foreground underline-offset-4 hover:underline">
         공지사항
       </Link>
-      <h1 className="mt-2 font-sans text-[1.75rem] leading-snug font-extrabold md:text-[2.5rem]">{notice.title}</h1>
+      <h1 className="mt-2 font-sans text-2xl leading-snug font-bold md:text-3xl">{notice.title}</h1>
       <p className="mt-3 flex gap-3 border-b pb-5 text-sm text-muted-foreground">
         <time dateTime={notice.date}>{dotDate(notice.date)}</time>
         <span>조회 {notice.viewCount.toLocaleString()}</span>

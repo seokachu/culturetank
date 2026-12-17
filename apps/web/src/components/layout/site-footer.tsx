@@ -5,10 +5,10 @@ const link = "inline-flex min-h-11 items-center underline-offset-4 hover:underli
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto bg-bg-subtle">
+    <footer className="mt-auto border-t bg-muted">
       <div className="mx-auto grid max-w-[1200px] gap-8 px-4 pt-12 pb-24 md:grid-cols-[1fr_auto] md:px-6 md:pt-16">
         <div>
-          <p className="font-heading text-2xl text-title md:text-3xl">문화비축기지</p>
+          <p className="font-heading text-2xl">문화비축기지</p>
           <address className="mt-4 leading-relaxed not-italic">
             {PARK.address}
             <br />

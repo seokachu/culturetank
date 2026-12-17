@@ -42,10 +42,10 @@ export default async function EventDetailPage({ params }: PageProps<"/event/[id]
         <ChevronLeft className="size-4" /> 행사소식
       </Link>
       <div className="grid gap-8 md:grid-cols-2 md:items-center md:gap-16">
-        <EventImage src={event.image} alt="" width={1200} height={800} priority className="mx-auto aspect-square w-full max-w-[520px] rounded-full object-cover" />
+        <EventImage src={event.image} alt="" width={1200} height={800} priority className="aspect-[4/3] w-full rounded-leaf object-cover" />
         <div>
           <StatusBadge status={event.status} />
-          <h1 className="mt-3 text-4xl leading-[1.15] text-title md:text-5xl">{event.title}</h1>
+          <h1 className="mt-3 text-[28px] leading-[1.3] md:text-4xl md:leading-[1.3]">{event.title}</h1>
           <p className="mt-4 text-[17px] leading-relaxed">{event.summary}</p>
           <dl className="mt-6 divide-y border-y text-[15px]">
             {info.map(([k, v]) => (
@@ -63,7 +63,7 @@ export default async function EventDetailPage({ params }: PageProps<"/event/[id]
       </div>
 
       <section className="mt-12 grid gap-x-12 border-t pt-8 md:mt-20 md:grid-cols-[1fr_2fr] md:pt-12" aria-labelledby="event-body">
-        <h2 id="event-body" className="text-3xl md:text-4xl">
+        <h2 id="event-body" className="text-[22px] leading-[1.35] md:text-[28px]">
           행사 소개
         </h2>
         <div className="mt-4 max-w-[40em] space-y-4 text-[17px] md:mt-0 leading-relaxed whitespace-pre-line">

@@ -10,7 +10,8 @@ export function PageHeader({ title, description, crumbs = [] }: { title: string;
   const current = crumbs.at(-1)?.label;
 
   return (
-    <div className="mx-auto max-w-[1200px] px-4 pt-6 md:px-6 md:pt-10">
+    <div className="border-b bg-bg-subtle">
+      <div className="mx-auto max-w-[1200px] px-4 pt-4 pb-8 md:px-6 md:pt-6 md:pb-12">
       {group && (
         <nav aria-label={`${group.label} 메뉴`}>
           <ul className="flex gap-x-6 overflow-x-auto">
@@ -31,8 +32,9 @@ export function PageHeader({ title, description, crumbs = [] }: { title: string;
           </ul>
         </nav>
       )}
-      <h1 className="mt-4 text-[2.5rem] leading-tight text-title md:mt-6 md:text-6xl">{title}</h1>
-      {description && <p className="mt-3 text-[17px] md:mt-5 md:text-xl">{description}</p>}
+      <h1 className="mt-3 text-[28px] leading-[1.3] text-brand md:text-4xl md:leading-[1.3]">{title}</h1>
+      {description && <p className="mt-2 text-muted-foreground md:text-lg">{description}</p>}
+      </div>
     </div>
   );
 }

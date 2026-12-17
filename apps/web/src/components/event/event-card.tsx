@@ -7,7 +7,7 @@ import type { EventDTO } from "@/server/services/events";
 
 type CardEvent = Pick<EventDTO, "id" | "title" | "startDate" | "endDate" | "place" | "image" | "status">;
 
-// 행사 한 줄: 탱크 모양 사진 + 큰 날짜 + 제목
+// 행사 한 줄: 사진 + 기간 + 제목
 export function EventCard({ event }: { event: CardEvent }) {
   const ended = event.status === "ended";
   return (
@@ -15,15 +15,15 @@ export function EventCard({ event }: { event: CardEvent }) {
       <EventImage
         src={event.image}
         alt=""
-        width={400}
+        width={600}
         height={400}
-        sizes="(min-width: 768px) 176px, 96px"
-        className={`size-24 rounded-full object-cover md:size-44 ${ended ? "grayscale" : ""}`}
+        sizes="(min-width: 768px) 240px, 112px"
+        className={`aspect-[3/2] w-28 rounded-lg object-cover md:w-60 md:rounded-leaf ${ended ? "grayscale" : ""}`}
       />
-      <div className={`min-w-0 lg:grid lg:grid-cols-[21rem_1fr] lg:items-center lg:gap-x-10 ${ended ? "" : "pr-11 md:pr-16"}`}>
-        <p className={`font-heading text-xl tabular-nums md:text-3xl ${ended ? "text-muted-foreground" : "text-title"}`}>{formatPeriod(event.startDate, event.endDate)}</p>
+      <div className={`min-w-0 lg:grid lg:grid-cols-[14rem_1fr] lg:items-center lg:gap-x-10 ${ended ? "" : "pr-11 md:pr-16"}`}>
+        <p className={`text-sm font-semibold tabular-nums md:text-lg ${ended ? "text-muted-foreground" : "text-brand"}`}>{formatPeriod(event.startDate, event.endDate)}</p>
         <div>
-        <h3 className="mt-1 font-sans text-lg leading-snug font-bold md:mt-2 md:text-2xl lg:mt-0">
+        <h3 className="mt-1 text-lg leading-[1.4] md:mt-2 md:text-xl lg:mt-0">
           <Link href={`/event/${event.id}`} className="underline-offset-4 group-hover:underline after:absolute after:inset-0">
             {event.title}
           </Link>

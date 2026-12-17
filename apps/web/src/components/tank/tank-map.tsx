@@ -34,7 +34,7 @@ function TankList({ className }: { className?: string }) {
             className="tank group absolute rounded-full outline-none"
             style={{ left: `${((p.x - p.d / 2) / W) * 100}%`, top: `${((p.y - p.d / 2) / H) * 100}%`, width: `${(p.d / W) * 100}%`, height: `${(p.d / H) * 100}%` }}
           >
-            <span className="absolute inset-0 overflow-hidden rounded-full bg-tank">
+            <span className="absolute inset-0 overflow-hidden rounded-full bg-rose">
               <Image src={f.image} alt="" fill sizes="280px" className="object-cover opacity-50 mix-blend-luminosity transition-opacity group-hover:opacity-80" />
               <Image src={f.image} alt="" fill sizes="280px" className="tank-fill object-cover" />
             </span>
@@ -51,9 +51,9 @@ function TankList({ className }: { className?: string }) {
 // SCR-001 첫 화면 (FN-010)
 export function TankHero() {
   return (
-    <Tabs.Root defaultValue="T3" className="bg-field">
+    <Tabs.Root defaultValue="T3" className="border-b bg-bg-subtle">
       <div className="mx-auto grid max-w-[1200px] gap-x-12 px-4 pt-8 pb-10 md:px-6 lg:grid-cols-[minmax(0,9fr)_minmax(0,11fr)] lg:grid-rows-[auto_1fr] lg:pt-12 lg:pb-12">
-        <h1 className="text-title text-[clamp(2.4rem,12vw,5rem)] leading-[1.12] lg:text-[clamp(3.5rem,5.2vw,4.5rem)]">
+        <h1 className="text-[32px] leading-[1.25] text-brand md:text-5xl md:leading-[1.25]">
           <span className="sr-only">문화비축기지, </span>
           석유를 비우고
           <br />
@@ -63,8 +63,8 @@ export function TankHero() {
         <div className="mt-8 min-h-40 lg:self-end">
           {facilities.map((f) => (
             <Tabs.Content key={f.code} value={f.code} className="rounded-sm outline-offset-4 focus-visible:outline-2 focus-visible:outline-brand">
-              <h2 className="font-sans text-2xl font-bold md:text-3xl">{f.name}</h2>
-              <p className="mt-3 max-w-[28em] text-[17px] leading-relaxed">{f.lead}</p>
+              <h2 className="text-[22px] leading-[1.35] md:text-[28px]">{f.name}</h2>
+              <p className="mt-3 max-w-[28em] text-[17px] leading-relaxed md:text-lg">{f.lead}</p>
               <Link
                 href={`/park-info#${f.code}`}
                 className="mt-5 inline-flex h-12 items-center rounded-full bg-primary px-6 font-semibold text-primary-foreground hover:bg-brand-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
@@ -100,13 +100,13 @@ export function TankGuide() {
       }}
       className="grid items-center gap-8 lg:grid-cols-[6fr_5fr] lg:gap-14"
     >
-      <div className="rounded-2xl bg-field p-4 md:p-8">
+      <div className="rounded-leaf bg-bg-subtle p-4 md:p-8">
         <TankList />
       </div>
       <div className="lg:min-h-80">
         {facilities.map((f) => (
           <Tabs.Content key={f.code} value={f.code} className="rounded-sm outline-offset-8 focus-visible:outline-2 focus-visible:outline-brand">
-            <h2 className="font-sans text-3xl leading-tight font-bold md:text-4xl">
+            <h2 className="text-[22px] leading-[1.35] md:text-[28px]">
               {f.code}
               <br />
               {f.name}

@@ -68,7 +68,7 @@ function ListSkeleton() {
     <div className="divide-y border-y">
       {[0, 1, 2].map((i) => (
         <div key={i} className="grid grid-cols-[auto_1fr] items-center gap-4 py-6 md:gap-10">
-          <Skeleton className="size-24 rounded-full md:size-44" />
+          <Skeleton className="aspect-[3/2] w-28 rounded-lg md:w-60 md:rounded-leaf" />
           <Skeleton className="h-16 w-2/3" />
         </div>
       ))}

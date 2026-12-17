@@ -19,7 +19,7 @@ export default function DirectionsPage() {
         <div className="grid gap-8 lg:grid-cols-[3fr_2fr]">
           <ParkMap />
           <div className="space-y-4">
-            <p className="flex items-start gap-2 text-2xl font-bold">
+            <p className="flex items-start gap-2 text-lg">
               <MapPin className="mt-1 size-5 shrink-0 text-brand" aria-hidden />
               {PARK.address}
             </p>
