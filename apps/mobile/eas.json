@@ -16,6 +16,7 @@
   "submit": {
     "production": {
       "ios": {
+        "ascAppId": "6848823794",
         "appName": "탱크산책",
         "language": "ko",
         "sku": "culturetank"
