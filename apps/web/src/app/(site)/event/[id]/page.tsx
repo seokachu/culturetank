@@ -27,6 +27,7 @@ export async function generateMetadata({ params }: PageProps<"/event/[id]">): Pr
 const SOURCE_CREDIT = {
   seoul: "행사 정보와 포스터 출처: 서울특별시 문화행사 정보 (공공누리 제1유형)",
   kopis: "출처: (재)예술경영지원센터 공연예술통합전산망(www.kopis.or.kr)",
+  park: "출처: 서울특별시 서울의 공원 새소식(parks.seoul.go.kr)",
 };
 
 // SCR-022 행사 상세 (FN-041)

@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const event = vi.hoisted(() => ({ findMany: vi.fn(), createMany: vi.fn(), updateMany: vi.fn() }));
 vi.mock("server-only", () => ({}));
 vi.mock("next/cache", () => ({ revalidateTag: vi.fn() }));
-vi.mock("@/server/db", () => ({ db: { event } }));
+vi.mock("@/server/db", () => ({ db: { event, notice: { findMany: async () => [] } } }));
 
 import { syncEvents } from "@/server/services/sync-events";
 
@@ -27,9 +27,10 @@ describe("행사 한꺼번에 가져오기", () => {
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
-  const respond = (seoul: string, kopis: string) =>
-    vi.stubGlobal("fetch", async (url: string) => {
+  const respond = (seoul: string, kopis: string, park = 200) =>
+    vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
       urls.push(url);
+      if (url.includes("parks.seoul")) return new Response(init?.method === "POST" ? `{"commonList":[]}` : `"_csrf" : "t"`, { status: park });
       return new Response(url.includes("kopis") ? kopis : seoul);
     });
   const empty = "<RESULT><CODE>INFO-200</CODE></RESULT>";
@@ -38,7 +39,7 @@ describe("행사 한꺼번에 가져오기", () => {
     respond(empty, list);
     const base = { isEdited: false, deletedAt: null };
     event.findMany.mockImplementation(async ({ where }) =>
-      where.OR[0].sourceId.in.length
+      where.OR?.[0].sourceId.in.length
         ? [
             { ...base, id: 1, sourceId: null, title: "이미 등록한 공연!", startDate: new Date("2099-01-01"), endDate: new Date("2099-01-01") },
             { ...base, id: 2, sourceId: "PF3", title: "끝난 공연", startDate: new Date("2026-01-01"), endDate: new Date("2026-01-01") },
@@ -55,7 +56,7 @@ describe("행사 한꺼번에 가져오기", () => {
   it("한 곳이 실패해도 다른 곳은 저장하고, 모두 실패하면 오류를 낸다", async () => {
     respond("<RESULT><CODE>INFO-100</CODE></RESULT>", list);
     expect(await syncEvents()).toMatchObject({ created: 3, failed: ["서울시 행사"] });
-    respond("<RESULT><CODE>INFO-100</CODE></RESULT>", badKey);
+    respond("<RESULT><CODE>INFO-100</CODE></RESULT>", badKey, 500);
     await expect(syncEvents()).rejects.toThrow("서울시 인증키가 올바르지 않아요");
   });
 

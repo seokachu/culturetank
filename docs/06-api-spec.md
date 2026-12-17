@@ -113,7 +113,7 @@ flowchart LR
 | **예약 작업** | | | | | |
 | API-900 | POST | `/api/cron/event-reminders` | 내일 시작 행사 알림 발송 (매일 10:00 KST) | 시스템 | FN-082 |
 | API-901 | POST | `/api/cron/cleanup-uploads` | 24시간 지난 미연결 파일 삭제 (매일) | 시스템 | FN-060 |
-| API-902 | POST | `/api/cron/sync-events` | 공개 데이터 행사 가져오기 (매일 05:00 KST) | 시스템 | FN-096, 097 |
+| API-902 | POST | `/api/cron/sync-events` | 공개 데이터 행사와 공원 새소식 가져오기 (매일 05:00 KST) | 시스템 | FN-096, 097, 098 |
 
 `/api/admin/*`은 모든 요청에서 `role = ADMIN`을 확인한다(FN-090). `/api/cron/*`은 `Authorization: Bearer {CRON_SECRET}` 헤더가 맞을 때만 실행한다.
 

@@ -105,6 +105,8 @@ model Notice {
   authorId    String?
   author      User?        @relation(fields: [authorId], references: [id], onDelete: SetNull)
   attachments Attachment[]
+  sourceId    String?      @unique // 서울의 공원 새소식 글 번호. 직접 쓴 공지는 null
+  isEdited    Boolean      @default(false) // 관리자가 고쳤거나 직접 다듬은 글이면 다시 덮어쓰지 않는다
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
   deletedAt   DateTime?
@@ -124,7 +126,7 @@ model Event {
   contact    String?
   imageUrl   String?
   content    String
-  sourceId   String?         @unique // 서울시 행사 번호(숫자) 또는 KOPIS 공연 번호(PF+숫자). 직접 등록한 행사는 null
+  sourceId   String?         @unique // 서울시 행사 번호(숫자), KOPIS 공연 번호(PF+숫자), 공원 새소식 번호(PARK+숫자). 직접 등록한 행사는 null
   sourceUrl  String?
   isEdited   Boolean         @default(false) // 가져온 뒤 관리자가 고쳤으면 다시 덮어쓰지 않는다
   favorites  EventFavorite[]
