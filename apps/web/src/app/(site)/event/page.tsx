@@ -31,6 +31,7 @@ async function EventList({ searchParams }: { searchParams: PageProps<"/event">["
           <Link
             key={f.value}
             href={f.value === "ongoing" ? "/event" : `/event?status=${f.value}`}
+            scroll={false}
             aria-current={status === f.value ? "page" : undefined}
             className={cn(
               "chip", status === f.value && "chip-on",
@@ -42,7 +43,7 @@ async function EventList({ searchParams }: { searchParams: PageProps<"/event">["
       </nav>
       {list.length === 0 ? (
         <EmptyState icon={CalendarX} title="해당하는 행사가 없습니다">
-          <Link href="/event?status=all" className="text-brand underline underline-offset-4">
+          <Link href="/event?status=all" scroll={false} className="text-brand underline underline-offset-4">
             전체 행사 보기
           </Link>
         </EmptyState>

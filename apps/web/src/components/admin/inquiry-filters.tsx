@@ -24,14 +24,14 @@ export function InquiryFilters({ status, category }: { status: string; category:
           ["ANSWERED", "답변 완료"],
         ] as const
       ).map(([v, l]) => (
-        <Link key={v} href={href(v, category)} aria-current={status === v ? "page" : undefined} className={chip(status === v)}>
+        <Link key={v} href={href(v, category)} scroll={false} aria-current={status === v ? "page" : undefined} className={chip(status === v)}>
           {l}
         </Link>
       ))}
       <label htmlFor="inq-cat" className="sr-only">
         분류
       </label>
-      <select id="inq-cat" value={category} onChange={(e) => router.push(href(status, e.target.value))} className="ml-auto h-10 rounded-full border border-input bg-background px-4 text-sm">
+      <select id="inq-cat" value={category} onChange={(e) => router.push(href(status, e.target.value), { scroll: false })} className="ml-auto h-10 rounded-full border border-input bg-background px-4 text-sm">
         <option value="ALL">전체 분류</option>
         {inquiryCategoryKeys.map((c) => (
           <option key={c} value={c}>
