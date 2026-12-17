@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "문화비축기지",
+    "name": "탱크산책",
     "slug": "culturetank",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -8,7 +8,7 @@
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.culturetank.app",
+      "bundleIdentifier": "com.seokachu.culturetank",
       "infoPlist": {
         "LSApplicationQueriesSchemes": [
           "kakaomap",
@@ -18,18 +18,6 @@
         "ITSAppUsesNonExemptEncryption": false
       }
     },
-    "android": {
-      "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
-      },
-      "predictiveBackGestureEnabled": false
-    },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    },
     "plugins": [
       "expo-web-browser",
       [
@@ -37,14 +25,35 @@
         {
           "color": "#ac0b3d"
         }
-      ]
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "backgroundColor": "#fffaf0"
+        }
+      ],
+      "expo-font"
     ],
     "scheme": "culturetank",
     "extra": {
-      "webUrl": "http://localhost:3000",
+      "webUrl": "https://culturetank.vercel.app",
       "eas": {
-        "projectId": ""
+        "projectId": "05263027-6e23-49e3-8a48-f9cf4c5fee8e"
       }
-    }
+    },
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "android": {
+      "package": "com.seokachu.culturetank",
+      "adaptiveIcon": {
+        "backgroundColor": "#ac0b3d",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      }
+    },
+    "owner": "seokachu"
   }
 }

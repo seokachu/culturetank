@@ -9,7 +9,7 @@ export async function openMap({ app, name, lat, lng }: MapPayload) {
   const urls = {
     kakao: [`kakaomap://route?ep=${lat},${lng}&by=PUBLICTRANSIT`, `https://map.kakao.com/link/to/${n},${lat},${lng}`],
     naver: [
-      `nmap://route/public?dlat=${lat}&dlng=${lng}&dname=${n}&appname=com.culturetank.app`,
+      `nmap://route/public?dlat=${lat}&dlng=${lng}&dname=${n}&appname=com.seokachu.culturetank`,
       `https://map.naver.com/p/directions/-/${lng},${lat},${n}/-/transit`,
     ],
     tmap: [`tmap://route?goalx=${lng}&goaly=${lat}&goalname=${n}`, `https://www.tmap.co.kr/tmap2/mobile/route.jsp?name=${n}&lat=${lat}&lon=${lng}`],
