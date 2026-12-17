@@ -37,16 +37,16 @@ export default async function EventDetailPage({ params }: PageProps<"/event/[id]
   ].filter(([, v]) => v);
 
   return (
-    <article className="mx-auto max-w-[1000px] px-4 py-6 md:px-6 md:py-10">
+    <article className="mx-auto max-w-[1200px] px-4 pt-6 pb-20 md:px-6 md:pt-10 md:pb-28">
       <Link href="/event" className="mb-4 inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:text-brand">
         <ChevronLeft className="size-4" /> 행사소식
       </Link>
-      <div className="grid gap-8 md:grid-cols-2 md:gap-12">
-        <EventImage src={event.image} alt="" width={1200} height={800} priority className="aspect-[4/3] w-full rounded-[24px_0_24px_24px] object-cover" />
+      <div className="grid gap-8 md:grid-cols-2 md:items-center md:gap-16">
+        <EventImage src={event.image} alt="" width={1200} height={800} priority className="mx-auto aspect-square w-full max-w-[520px] rounded-full object-cover" />
         <div>
           <StatusBadge status={event.status} />
-          <h1 className="mt-2 text-3xl leading-tight md:text-4xl">{event.title}</h1>
-          <p className="mt-3 text-muted-foreground">{event.summary}</p>
+          <h1 className="mt-3 text-4xl leading-[1.15] text-brand md:text-6xl">{event.title}</h1>
+          <p className="mt-4 text-[17px] leading-relaxed">{event.summary}</p>
           <dl className="mt-6 divide-y border-y text-[15px]">
             {info.map(([k, v]) => (
               <div key={k} className="flex gap-4 py-3">
@@ -62,16 +62,16 @@ export default async function EventDetailPage({ params }: PageProps<"/event/[id]
         </div>
       </div>
 
-      <section className="mt-12 border-t pt-8" aria-labelledby="event-body">
-        <h2 id="event-body" className="text-2xl">
+      <section className="mt-12 grid gap-x-12 border-t pt-8 md:mt-20 md:grid-cols-[1fr_2fr] md:pt-12" aria-labelledby="event-body">
+        <h2 id="event-body" className="text-3xl md:text-4xl">
           행사 소개
         </h2>
-        <div className="mt-4 space-y-4 text-[17px] leading-relaxed whitespace-pre-line">
+        <div className="mt-4 max-w-[40em] space-y-4 text-[17px] md:mt-0 leading-relaxed whitespace-pre-line">
           {(event.paragraphs.length > 1 ? event.paragraphs.slice(1) : event.paragraphs).map((p) => (
             <p key={p}>{p}</p>
           ))}
         </div>
-        <Link href="/directions" className="mt-8 inline-flex h-12 items-center gap-2 rounded-full border px-6 hover:border-brand hover:text-brand">
+        <Link href="/directions" className="mt-8 inline-flex h-12 w-fit items-center md:col-start-2 gap-2 rounded-full border px-6 hover:border-brand hover:text-brand">
           <MapPin className="size-4" /> 오시는길
         </Link>
       </section>

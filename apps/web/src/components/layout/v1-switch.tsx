@@ -19,7 +19,9 @@ export function V1Switch() {
       className="fixed bottom-4 left-4 z-30 inline-flex h-11 items-center gap-2 rounded-full border bg-background/95 px-4 text-sm shadow-md backdrop-blur hover:border-brand hover:text-brand"
     >
       <History className="size-4" />
-      v1 보기
+      <span>
+        v1<span className="max-md:sr-only"> 보기</span>
+      </span>
     </Link>
   );
 }

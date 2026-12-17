@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { MapPin } from "lucide-react";
 import { StatusBadge } from "@/components/event/status-badge";
 import { FavoriteButton } from "@/components/event/favorite-button";
 import { EventImage } from "@/components/event/event-image";
@@ -8,32 +7,36 @@ import type { EventDTO } from "@/server/services/events";
 
 type CardEvent = Pick<EventDTO, "id" | "title" | "startDate" | "endDate" | "place" | "image" | "status">;
 
+// 행사 한 줄: 탱크 모양 사진 + 큰 날짜 + 제목
 export function EventCard({ event }: { event: CardEvent }) {
+  const ended = event.status === "ended";
   return (
-    <article className="group relative">
-      <Link href={`/event/${event.id}`} className="block">
-        <div className="overflow-hidden rounded-[24px_0_24px_24px] bg-muted">
-          <EventImage
-            src={event.image}
-            alt=""
-            width={600}
-            height={400}
-            sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
-            className={`aspect-[3/2] w-full object-cover transition-transform duration-300 group-hover:scale-105 ${event.status === "ended" ? "grayscale-[60%]" : ""}`}
-          />
-        </div>
-        <StatusBadge status={event.status} className="mt-3" />
-        <h3 className="mt-1.5 font-sans text-lg font-semibold group-hover:text-brand">{event.title}</h3>
-        <p className="mt-0.5 flex items-center gap-1 text-sm text-muted-foreground">
-          {formatPeriod(event.startDate, event.endDate)}
-          <span aria-hidden>·</span>
-          <MapPin className="size-3.5" aria-hidden />
+    <article className="group relative grid grid-cols-[auto_1fr] items-center gap-4 py-5 md:gap-10 md:py-6">
+      <EventImage
+        src={event.image}
+        alt=""
+        width={400}
+        height={400}
+        sizes="(min-width: 768px) 176px, 96px"
+        className={`size-24 rounded-full object-cover md:size-44 ${ended ? "grayscale" : ""}`}
+      />
+      <div className={`min-w-0 lg:grid lg:grid-cols-[21rem_1fr] lg:items-center lg:gap-x-10 ${ended ? "" : "pr-11 md:pr-16"}`}>
+        <p className={`font-heading text-xl tabular-nums md:text-4xl ${ended ? "text-muted-foreground" : "text-brand"}`}>{formatPeriod(event.startDate, event.endDate)}</p>
+        <div>
+        <h3 className="mt-1 font-sans text-lg leading-snug font-bold md:mt-2 md:text-2xl lg:mt-0">
+          <Link href={`/event/${event.id}`} className="underline-offset-4 group-hover:underline after:absolute after:inset-0">
+            {event.title}
+          </Link>
+        </h3>
+        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground md:text-base">
+          <StatusBadge status={event.status} />
           {event.place}
-        </p>
-      </Link>
+        </div>
+        </div>
+      </div>
       {/* FN-042: 종료된 행사는 관심 버튼을 숨긴다 */}
-      {event.status !== "ended" && (
-        <div className="absolute top-3 right-3">
+      {!ended && (
+        <div className="absolute top-1/2 right-0 -translate-y-1/2">
           <FavoriteButton eventId={event.id} title={event.title} />
         </div>
       )}

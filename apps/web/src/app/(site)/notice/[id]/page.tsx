@@ -24,10 +24,12 @@ export default async function NoticeDetailPage({ params }: PageProps<"/notice/[i
   if (!notice) notFound();
 
   return (
-    <article className="mx-auto max-w-[800px] px-4 py-8 md:px-6 md:py-12">
+    <article className="mx-auto max-w-[800px] px-4 pt-6 pb-20 md:px-6 md:pt-10 md:pb-28">
       <NoticeViewCounter id={notice.id} />
-      <p className="font-heading text-brand">공지사항</p>
-      <h1 className="mt-2 font-sans text-2xl leading-snug font-bold md:text-3xl">{notice.title}</h1>
+      <Link href="/notice" className="inline-flex min-h-11 items-center text-muted-foreground underline-offset-4 hover:underline">
+        공지사항
+      </Link>
+      <h1 className="mt-2 font-sans text-[1.75rem] leading-snug font-extrabold md:text-[2.5rem]">{notice.title}</h1>
       <p className="mt-3 flex gap-3 border-b pb-5 text-sm text-muted-foreground">
         <time dateTime={notice.date}>{dotDate(notice.date)}</time>
         <span>조회 {notice.viewCount.toLocaleString()}</span>

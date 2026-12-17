@@ -23,7 +23,7 @@ export default async function MypagePage() {
 
   return (
     <div className="space-y-8">
-      <section className="flex items-center gap-4 rounded-[24px_0_24px_24px] bg-brand-subtle p-6">
+      <section className="flex items-center gap-4 rounded-2xl bg-brand-subtle p-6">
         <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-primary font-heading text-2xl text-primary-foreground" aria-hidden>
           {(user.name ?? "회")[0]}
         </span>

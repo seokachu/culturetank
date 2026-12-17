@@ -50,7 +50,7 @@ async function EventList({ searchParams }: { searchParams: PageProps<"/event">["
       ) : (
         <>
           <p className="mb-4 text-sm text-muted-foreground">총 {list.length}개</p>
-          <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="divide-y border-y">
             {list.map((e) => (
               <li key={e.id}>
                 <EventCard event={e} />
@@ -65,12 +65,11 @@ async function EventList({ searchParams }: { searchParams: PageProps<"/event">["
 
 function ListSkeleton() {
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="divide-y border-y">
       {[0, 1, 2].map((i) => (
-        <div key={i} className="space-y-3">
-          <Skeleton className="aspect-[3/2] rounded-[24px_0_24px_24px]" />
-          <Skeleton className="h-5 w-2/3" />
-          <Skeleton className="h-4 w-1/2" />
+        <div key={i} className="grid grid-cols-[auto_1fr] items-center gap-4 py-6 md:gap-10">
+          <Skeleton className="size-24 rounded-full md:size-44" />
+          <Skeleton className="h-16 w-2/3" />
         </div>
       ))}
     </div>

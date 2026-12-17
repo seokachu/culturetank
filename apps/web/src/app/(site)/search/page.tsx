@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ChevronRight, Search, SearchX } from "lucide-react";
+import { Search, SearchX } from "lucide-react";
 import { PageBody } from "@/components/common/page-header";
 import { EmptyState } from "@/components/common/empty-state";
 import { Input } from "@/components/ui/input";
@@ -30,11 +30,11 @@ function Group({ title, count, more, children }: { title: string; count: number;
   return (
     <section className="mt-10">
       <div className="mb-3 flex items-end justify-between">
-        <h2 className="text-xl">
+        <h2 className="font-sans text-xl font-bold">
           {title} <span className="font-sans text-base text-brand">{count}</span>
         </h2>
         <Link href={more} className="flex min-h-11 items-center text-sm text-muted-foreground hover:text-brand">
-          더 보기 <ChevronRight className="size-4" />
+          더 보기
         </Link>
       </div>
       <ul className="divide-y border-y">{children}</ul>
@@ -139,7 +139,7 @@ async function SearchResults({ q }: { q: string }) {
 export default function SearchPage({ searchParams }: PageProps<"/search">) {
   return (
     <PageBody narrow>
-      <h1 className="mb-6 text-3xl text-brand">검색</h1>
+      <h1 className="mb-6 text-[2.5rem] leading-tight text-brand md:text-7xl">검색</h1>
       <Suspense>
         <Results searchParams={searchParams} />
       </Suspense>

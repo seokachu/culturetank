@@ -63,7 +63,7 @@ export function ParkMap() {
     <div
       role="img"
       aria-label={`지도: ${PARK.name}, ${PARK.address}`}
-      className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[24px_0_24px_24px] bg-muted lg:aspect-auto lg:min-h-[360px]"
+      className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl bg-muted lg:aspect-auto lg:min-h-[360px]"
     >
       <div ref={ref} className="absolute inset-0" aria-hidden />
       {!ready && (

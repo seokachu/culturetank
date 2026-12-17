@@ -76,7 +76,7 @@ async function NoticeList({ searchParams }: { searchParams: PageProps<"/notice">
                     <Link href={`/notice/${n.id}`} className="inline-flex items-center gap-2 hover:text-brand">
                       {n.title}
                       {n.hasFiles && <Paperclip className="size-4 text-muted-foreground" aria-label="첨부파일 있음" />}
-                      {n.isNew && <span className="text-xs font-semibold text-rose-text">N</span>}
+                      {n.isNew && <span className="shrink-0 text-sm font-semibold text-brand">새 글</span>}
                     </Link>
                   </td>
                   <td className="py-4 text-center text-sm text-muted-foreground tabular-nums">{dotDate(n.date)}</td>
@@ -94,7 +94,7 @@ async function NoticeList({ searchParams }: { searchParams: PageProps<"/notice">
                   <p className="flex items-center gap-1.5 font-medium">
                     {n.isPinned && <Pin className="size-4 shrink-0 text-brand" aria-label="고정" />}
                     <span className="line-clamp-2">{n.title}</span>
-                    {n.isNew && <span className="text-xs font-semibold text-rose-text">N</span>}
+                    {n.isNew && <span className="shrink-0 text-sm font-semibold text-brand">새 글</span>}
                   </p>
                   <p className="mt-1 flex gap-2 text-sm text-muted-foreground">
                     <span>{dotDate(n.date)}</span>

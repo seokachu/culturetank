@@ -1,6 +1,6 @@
 import { SITE_URL } from "@/lib/site";
 import type { Metadata, Viewport } from "next";
-import { Jua } from "next/font/google";
+import { Gasoek_One } from "next/font/google";
 import localFont from "next/font/local";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
@@ -13,8 +13,8 @@ const pretendard = localFont({
   display: "swap",
 });
 
-const jua = Jua({
-  variable: "--font-jua",
+const gasoek = Gasoek_One({
+  variable: "--font-gasoek",
   weight: "400",
   subsets: ["latin"],
   display: "swap",
@@ -36,7 +36,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" suppressHydrationWarning className={`${pretendard.variable} ${jua.variable} h-full antialiased`}>
+    <html lang="ko" suppressHydrationWarning className={`${pretendard.variable} ${gasoek.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <ThemeProvider>
           {children}

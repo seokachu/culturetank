@@ -24,12 +24,12 @@ export function MobileMenu() {
       </SheetTrigger>
       <SheetContent side="right" className="w-[85%] overflow-y-auto">
         <SheetHeader>
-          <SheetTitle className="font-heading text-xl font-normal text-brand">전체 메뉴</SheetTitle>
+          <SheetTitle className="text-xl">전체 메뉴</SheetTitle>
         </SheetHeader>
         <nav aria-label="전체 메뉴" className="px-4">
           {siteNav.map((group) => (
             <section key={group.label} className="border-b py-4 last:border-0">
-              <h2 className="mb-2 font-heading text-base text-muted-foreground">{group.label}</h2>
+              <h2 className="mb-2 font-sans text-sm text-muted-foreground">{group.label}</h2>
               <ul>
                 {group.items.map((item) => {
                   const active = pathname.startsWith(item.href);

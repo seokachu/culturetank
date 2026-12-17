@@ -38,7 +38,7 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b bg-background/95 px-4 backdrop-blur">
           <AdminMobileNav />
-          <span className="font-heading text-lg text-brand lg:hidden">관리자</span>
+          <span className="text-lg font-bold text-brand lg:hidden">관리자</span>
           <div className="ml-auto flex items-center gap-2">
             <ThemeToggle />
             <Suspense>

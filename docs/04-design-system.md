@@ -1,9 +1,9 @@
 # 04. 디자인 시스템
 
 - 상태: 초안
-- 최종 수정일: 2026-12-15
+- 최종 수정일: 2026-12-17
 - Figma: [문화비축기지 v2 디자인](https://www.figma.com/design/wGivc0ethx988cCP2IDtSM) (변수·글자 스타일·컴포넌트·화면 1차)
-- 관련 문서: [01 현황 분석](01-as-is.md), [03 IA](03-ia.md), [ADR-0004](adr/0004-keep-v1-design-concept.md)
+- 관련 문서: [01 현황 분석](01-as-is.md), [03 IA](03-ia.md), [ADR-0004](adr/0004-keep-v1-design-concept.md), [ADR-0012](adr/0012-tank-map-redesign.md)
 
 > v1 CSS(`css/*.css`)에서 실제로 쓴 값을 뽑아 출발점으로 삼았습니다. `[확인 필요]`는 제안 값입니다.
 > 명도 대비는 WCAG 2.1 공식으로 계산했고, 본문 글자는 4.5:1, 큰 글자(24px 이상 또는 18.66px 이상 굵게)와 아이콘은 3:1이 기준입니다.
@@ -12,7 +12,7 @@
 
 | 항목 | v1 | v2 |
 | --- | --- | --- |
-| 콘셉트 키워드 | 어두운 핑크, 둥글둥글한 느낌 | 유지 ([ADR-0004](adr/0004-keep-v1-design-concept.md)) |
+| 콘셉트 키워드 | 어두운 핑크, 둥글둥글한 느낌 | 유지하되 자홍은 넓은 면으로, 둥근 모양은 위에서 본 탱크(원)로 표현 ([ADR-0012](adr/0012-tank-map-redesign.md)) |
 | 다듬는 점 | - | 다크 모드 추가, 값을 토큰으로 묶기, 명도 대비 맞추기, 글꼴 3종 → 2종, 아이콘 2종 → 1종, 모바일 레이아웃 |
 | 참고 사이트(벤치마킹) | 인천의 공원, 서울의 공원 | v1과 같음 + 공공기관 앱 하단 탭 바 사례 `[확인 필요]` |
 | 무드보드 | - | `docs/assets/moodboard/` |
@@ -41,11 +41,14 @@
 | `--color-secondary` | `#BD7070` | 장식, 큰 제목, 테두리, 아이콘 | `#BD7070` | 3.67:1 (큰 글자·아이콘만) |
 | `--color-secondary-text` | `#A35A5A` `[확인 필요]` | secondary 색으로 쓰는 본문 크기 글자 | `#BD7070` | 5.04:1 |
 | `--color-bg` | `#FFFFFF` | 페이지 배경 | `#FFFFFF` | - |
-| `--color-bg-subtle` | `#FFF8E0` | 콘텐츠 구역 배경(크림색) | `#FFF8E0` | - |
-| `--color-bg-muted` | `#F4F4F4` | 표 머리, 비활성 영역 | `#F4F4F4` | - |
-| `--color-text` | `#333333` | 본문 | `#333333` | 12.63:1 |
-| `--color-text-muted` | `#6B6B6B` | 날짜, 보조 설명 | `#999999` | 5.33:1 (v1은 2.85:1) |
-| `--color-border` | `#EEEEEE` | 카드·구분선 | `#EEEEEE` | 장식용 |
+| `--field` | `#AC0B3D` (다크 `#7A0A2D`) | 첫 화면·지도 배경 | - | 흰 글자 7.32:1 |
+| `--wine` | `#4B0A20` (다크 `#35081A`) | 빈 탱크, 푸터 | - | 배경용 |
+| `--signal` | `#FFC94D` | 선택 표시 전용 | - | 배경용 |
+| `--color-bg-subtle` | `#ECEEED` | 콘텐츠 구역 배경(콘크리트) | `#FFF8E0` | - |
+| `--color-bg-muted` | `#ECEEED` | 표 머리, 비활성 영역 | `#F4F4F4` | - |
+| `--color-text` | `#2A1A20` | 본문 | `#333333` | 16.57:1 |
+| `--color-text-muted` | `#665A5F` | 날짜, 보조 설명 | `#999999` | 6.58:1 (v1은 2.85:1) |
+| `--color-border` | `#DCDFDE` | 카드·구분선 | `#EEEEEE` | 장식용 |
 | `--color-border-strong` | `#CCCCCC` | 표 테두리 | `#CCCCCC` | 장식용 |
 | `--color-input-border` | `#8C8C8C` | 입력칸 테두리 | - | 3.36:1 (폼 테두리는 3:1 필요) |
 | `--color-error` | `#C62828` | 에러 메시지, 필수 표시 | `#FF0012` | 5.62:1 |
@@ -78,11 +81,11 @@
 | `--color-secondary` | `#BD7070` | `#D99A9A` | 7.86:1 |
 | `--color-secondary-text` | `#A35A5A` | `#D99A9A` | 7.86:1 |
 | `--color-bg` | `#FFFFFF` | `#181415` | - |
-| `--color-bg-subtle` (크림 구역) | `#FFF8E0` | `#2A2320` | 본문 대비 12.57:1 |
-| `--color-bg-muted` / 카드 | `#F4F4F4` | `#221C1E` | - |
-| `--color-text` | `#333333` | `#EDE6E8` | 14.86:1 |
-| `--color-text-muted` | `#6B6B6B` | `#A89FA2` | 7.09:1 (크림 구역 5.99:1) |
-| `--color-border` | `#EEEEEE` | `#3A3033` | 장식용 |
+| `--color-bg-subtle` | `#ECEEED` | `#261D20` | 본문 대비 13.36:1 |
+| `--color-bg-muted` / 카드 | `#ECEEED` | `#221C1E` | - |
+| `--color-text` | `#2A1A20` | `#EDE6E8` | 14.86:1 |
+| `--color-text-muted` | `#665A5F` | `#A89FA2` | 7.09:1 (구역 배경 6.37:1) |
+| `--color-border` | `#DCDFDE` | `#3A3033` | 장식용 |
 | `--color-input-border` | `#8C8C8C` | `#7D7175` | 3.91:1 |
 | `--color-error` | `#C62828` | `#FF8A80` | 8.00:1 |
 | `--color-success` | `#2E7D32` | `#81C784` | 9.08:1 |
@@ -99,7 +102,7 @@
 
 | 역할 | v2 서체 | v1 서체 | 이유 |
 | --- | --- | --- | --- |
-| 제목(display) | Jua | Jua | "둥글둥글한 느낌"을 가장 잘 보여주는 요소라 유지. 큰 제목에만 씀 |
+| 제목(display) | Gasoek One | Jua | 철판처럼 네모 칸을 꽉 채운 글자. 24px 이상 h1·h2와 날짜·연도에만 씀 |
 | 본문·UI·숫자 | Pretendard (확정) | Noto Sans KR, Titillium Web | 한 서체로 한글·영문·숫자를 모두 처리해 2종을 1종으로 줄임. 가변 폰트·부분 글꼴로 용량을 줄일 수 있음 |
 
 Next.js의 `next/font`로 불러와 글꼴이 늦게 떠서 화면이 흔들리는 문제를 막는다.
@@ -108,9 +111,9 @@ Next.js의 `next/font`로 불러와 글꼴이 늦게 떠서 화면이 흔들리�
 
 | 토큰 | 데스크톱 | 모바일 | 줄 높이 | 굵기 | 서체 | 용도 |
 | --- | --- | --- | --- | --- | --- | --- |
-| `--text-display` | 48px | 32px | 1.25 | 400 | Jua | 메인 비주얼 문구 |
-| `--text-h1` | 36px | 28px | 1.3 | 400 | Jua | 페이지 제목 |
-| `--text-h2` | 28px | 22px | 1.35 | 700 | Pretendard | 섹션 제목 |
+| `--text-display` | 72px | 47px (폭에 따라 조절) | 1.12 | 400 | Gasoek One | 메인 비주얼 문구 |
+| `--text-h1` | 72px | 40px | 1.25 | 400 | Gasoek One | 페이지 제목 |
+| `--text-h2` | 48px | 30px | 1.25 | 400 | Gasoek One | 섹션 제목 |
 | `--text-h3` | 20px | 18px | 1.4 | 700 | Pretendard | 카드 제목 |
 | `--text-body-lg` | 18px | 17px | 1.6 | 400 | Pretendard | 소개 글 |
 | `--text-body` | 16px | 16px | 1.6 | 400 | Pretendard | 본문 (iOS 입력칸 자동 확대를 막으려면 입력칸은 16px 이상) |
@@ -124,11 +127,10 @@ v1에서 쓴 15가지 크기를 8단계로 줄였다. (v1의 54·45·40px 제목
 | 토큰 | 값 | 비고 |
 | --- | --- | --- |
 | `--space-1` ~ `--space-8` | 4, 8, 12, 16, 24, 32, 48, 64px | 4의 배수 |
-| `--radius-sm` | 8px | 입력칸, 태그 |
-| `--radius-md` | 16px | 카드, 버튼 (v1 15px을 4의 배수로 맞춤) |
-| `--radius-lg` | 24px | 큰 배너, 모달 (v1 25px) |
-| `--radius-leaf` | 24px 0 24px 24px | v1 메인 배너의 한쪽 모서리만 각진 모양. 콘셉트를 상징하는 모양이라 유지 |
-| `--radius-full` | 9999px | 알약형 버튼, 아바타 |
+| `--radius-sm` | 6px | 작은 요소 |
+| `--radius-md` | 8px | 입력칸 |
+| `--radius-2xl` | 12px | 사진, 구역 상자 |
+| `--radius-full` | 9999px | 탱크, 행사 사진, 알약형 버튼, 아바타 |
 | `--shadow-sm` | 0 1px 3px rgba(0,0,0,.12) | 카드 기본 |
 | `--shadow-md` | 0 4px 12px rgba(51,51,51,.16) | 카드 hover, 드롭다운 (v1 `4px 4px 4px rgba(51,51,51,.25)`를 부드럽게) |
 | 브레이크포인트 | 모바일 ~767 / 태블릿 768~1023 / 데스크톱 1024~ | 360px부터 깨지지 않게 확인 |
@@ -140,11 +142,11 @@ v1에서 쓴 15가지 크기를 8단계로 줄였다. (v1의 54·45·40px 제목
 | 항목 | v2 | v1 |
 | --- | --- | --- |
 | 아이콘 | Lucide 한 세트만 사용 ([ADR-0005](adr/0005-tailwind-lucide-shadcn.md)), 둥근 선 끝으로 콘셉트에 맞음 | Font Awesome + Material Icons |
-| 모션 | 150~250ms, `ease-out`. 사용자가 "동작 줄이기"를 켜면(`prefers-reduced-motion`) 슬라이드 자동 재생과 전환 효과를 끔 | 기준 없음 |
+| 모션 | 150~250ms, `ease-out`. 사용자가 "동작 줄이기"를 켜면(`prefers-reduced-motion`) 탱크가 차오르는 효과(900ms)와 전환 효과를 끔 | 기준 없음 |
 
 ## 4. 컴포넌트
 
-shadcn/ui를 기본으로 쓰고 우리 토큰으로 스타일을 고친다. ([ADR-0005](adr/0005-tailwind-lucide-shadcn.md)) shadcn/ui에 없는 BottomTabBar, 메인 비주얼 Slider, EmptyState는 직접 만든다.
+shadcn/ui를 기본으로 쓰고 우리 토큰으로 스타일을 고친다. ([ADR-0005](adr/0005-tailwind-lucide-shadcn.md)) shadcn/ui에 없는 BottomTabBar, TankMap, EmptyState는 직접 만든다.
 
 | 컴포넌트 | 변형(variant) | 상태 | 접근성 체크 | 쓰이는 화면 |
 | --- | --- | --- | --- | --- |
@@ -152,9 +154,9 @@ shadcn/ui를 기본으로 쓰고 우리 토큰으로 스타일을 고친다. ([A
 | Header | 데스크톱(대메뉴+드롭다운), 모바일(햄버거) | 스크롤 시 그림자 | 드롭다운 키보드 열기·닫기(Esc), 햄버거 `aria-expanded` | 전체 |
 | BottomTabBar | 앱 전용 4탭 | 선택됨 | `aria-current="page"` | 앱 |
 | Footer | 기본, 앱(최소화) | - | 링크 목록 `nav`로 묶기 | 전체 |
-| Card | 행사(이미지+기간+상태 태그), 공지(제목+날짜), 시설(T0~T6) | hover, focus | 카드 전체가 링크일 때 제목 하나만 링크로 | 메인, 행사, 공원안내 |
+| Card | 행사(한 줄: 원형 사진+큰 날짜+제목+상태 태그), 공지(제목+날짜), 시설(T0~T6) | hover, focus | 카드 전체가 링크일 때 제목 하나만 링크로 | 메인, 행사, 공원안내 |
 | Tag | 진행 중(primary), 예정(secondary), 종료(muted) | - | 색과 글자로 함께 표시 | 행사 |
-| Slider | 메인 비주얼, 배너 | 자동 재생, 정지 | 정지·재생 버튼, 이전·다음 버튼, 슬라이드 위치 읽어주기 | 메인 |
+| TankMap | 첫 화면, 공원안내 | 선택됨(천연색+노랑 테두리) | `role="tablist"`, 화살표 키 이동, 원마다 "T3 탱크원형" 이름 | 메인, 공원안내 |
 | Tabs | 기본 | 선택됨 | `role="tablist"`, 화살표 키 이동 | 오시는길(교통수단), 이용안내 |
 | Accordion | FAQ | 열림, 닫힘 | `aria-expanded`, `aria-controls` | FAQ |
 | SearchBar | 헤더, 페이지 내 | 입력 중, 결과 없음 | `role="search"`, 라벨 | 헤더, 공지, FAQ, 검색 |

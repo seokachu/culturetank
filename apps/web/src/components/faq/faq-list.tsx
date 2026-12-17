@@ -75,7 +75,7 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
               <AccordionItem key={f.id} value={`faq-${f.id}`} id={`faq-${f.id}`} className="border-b">
                 <AccordionTrigger className="py-5 text-base hover:no-underline">
                   <span className="flex gap-3">
-                    <span className="font-heading text-lg text-brand" aria-hidden>
+                    <span className="font-bold text-brand" aria-hidden>
                       Q
                     </span>
                     <span>
@@ -85,7 +85,7 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
                   </span>
                 </AccordionTrigger>
                 <AccordionContent className="flex gap-3 rounded-2xl bg-muted p-5 text-[15px] leading-relaxed">
-                  <span className="font-heading text-lg text-rose-text" aria-hidden>
+                  <span className="font-bold text-brand" aria-hidden>
                     A
                   </span>
                   <p>{f.answer}</p>

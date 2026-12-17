@@ -18,36 +18,29 @@ export default function AboutPage() {
     <>
       <PageHeader title="문화비축기지란" description="석유에서 문화로(Oil to Culture)" crumbs={[{ label: "공원소개" }, { label: "문화비축기지란" }]} />
       <PageBody>
-        <section className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
-          <div>
-            <h2 className="text-2xl leading-snug md:text-3xl">
-              40년 동안 닫혀 있던 석유비축기지가
-              <br />
-              <span className="text-brand">시민의 문화공원</span>이 되었습니다
-            </h2>
-            <p className="mt-4 leading-relaxed text-muted-foreground">
-              2017년, 월드컵공원 옆에서 오랫동안 베일에 싸여 있던 마포석유비축기지가 문화비축기지라는 이름으로 시민에게 문을 열었습니다.
-            </p>
-          </div>
-          <Image src="/images/terrace_6_big.jpg" alt="문화비축기지 전경" width={1200} height={900} className="rounded-[24px_0_24px_24px] object-cover" />
+        <Image src="/images/terrace_2_big.jpg" alt="색이 다른 철판을 이어 붙인 T6 커뮤니티센터" width={1200} height={772} priority className="aspect-[4/3] w-full rounded-2xl object-cover md:aspect-[21/9]" />
+        <section className="mt-10 grid gap-x-12 gap-y-4 md:mt-16 md:grid-cols-2">
+          <h2 className="text-3xl leading-snug md:text-[2.75rem]">40년 동안 닫혀 있던 석유비축기지가 시민의 공원이 되었습니다</h2>
+          <p className="text-[17px] leading-relaxed md:pt-2">
+            2017년, 월드컵공원 옆에서 오랫동안 베일에 싸여 있던 마포석유비축기지가 문화비축기지라는 이름으로 시민에게 문을 열었습니다.
+          </p>
         </section>
 
-        <section className="mt-16" aria-labelledby="history">
-          <h2 id="history" className="text-2xl md:text-3xl">
+        <section className="mt-16 md:mt-24" aria-labelledby="history">
+          <h2 id="history" className="text-3xl md:text-5xl">
             걸어온 길
           </h2>
-          <ol className="mt-6 border-l-2 border-brand/30 pl-6">
+          <ol className="mt-6 divide-y border-y">
             {history.map((h) => (
-              <li key={h.year} className="relative pb-8 last:pb-0">
-                <span className="absolute top-1.5 -left-[31px] size-3 rounded-full bg-primary ring-4 ring-background" aria-hidden />
-                <p className="font-heading text-xl text-brand">{h.year}</p>
-                <p className="mt-1">{h.text}</p>
+              <li key={h.year} className="grid gap-x-10 gap-y-1 py-5 md:grid-cols-[14rem_1fr] md:items-center md:py-6">
+                <p className="font-heading text-4xl text-brand md:text-6xl">{h.year}</p>
+                <p className="text-[17px] leading-relaxed">{h.text}</p>
               </li>
             ))}
           </ol>
         </section>
 
-        <section className="mt-16 rounded-[24px_0_24px_24px] bg-bg-subtle p-6 md:p-10" aria-labelledby="eco">
+        <section className="mt-16 rounded-2xl bg-bg-subtle p-6 md:p-10" aria-labelledby="eco">
           <h2 id="eco" className="text-2xl md:text-3xl">
             시민을 위한 친환경 복합문화공간
           </h2>

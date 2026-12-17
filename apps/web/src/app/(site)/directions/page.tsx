@@ -19,7 +19,7 @@ export default function DirectionsPage() {
         <div className="grid gap-8 lg:grid-cols-[3fr_2fr]">
           <ParkMap />
           <div className="space-y-4">
-            <p className="flex items-start gap-2 text-lg">
+            <p className="flex items-start gap-2 text-2xl font-bold">
               <MapPin className="mt-1 size-5 shrink-0 text-brand" aria-hidden />
               {PARK.address}
             </p>
@@ -34,7 +34,7 @@ export default function DirectionsPage() {
         </div>
 
         <Tabs defaultValue="subway" className="mt-12">
-          <TabsList variant="line" className="h-12 w-full justify-start border-b">
+          <TabsList variant="line" className="h-12! p-0 w-full justify-start border-b">
             <TabsTrigger value="subway" className="h-12 flex-none px-4 text-base">
               <TrainFront /> 지하철
             </TabsTrigger>
@@ -56,9 +56,9 @@ export default function DirectionsPage() {
 
           <TabsContent value="bus" className="pt-6">
             <p className="mb-4">정류장: 월드컵경기장서측.문화비축기지</p>
-            <ul className="divide-y rounded-2xl border">
+            <ul className="divide-y border-y">
               {buses.map((b) => (
-                <li key={b.no} className="flex items-center gap-3 p-4">
+                <li key={b.no} className="flex items-center gap-3 py-4">
                   <span className={`inline-flex min-w-16 justify-center rounded-full px-3 py-1 font-semibold text-white ${busColor[b.type]}`}>{b.no}</span>
                   <span className="w-10 shrink-0 text-sm text-muted-foreground">{b.type}</span>
                   <span className="text-[15px]">{b.route}</span>
@@ -67,17 +67,17 @@ export default function DirectionsPage() {
             </ul>
           </TabsContent>
 
-          <TabsContent value="car" className="pt-6">
-            <dl className="grid gap-4 sm:grid-cols-2">
+          <TabsContent value="car" className="pt-2">
+            <dl className="divide-y border-b">
               {[
                 ["운영시간", "24시간, 요금은 09:00~22:00에만 받음 (연중무휴)"],
                 ["주차면수", "총 42면 (장애인 2, 임산부 1, 여성우선 4, 전기차 1 포함)"],
                 ["요금", "승용차 5분당 150원, 중형차(11인승) 5분당 300원"],
                 ["할인", "장애인·국가유공자 80%, 경차·저공해차 50%, 다둥이 30~50%"],
               ].map(([k, v]) => (
-                <div key={k} className="rounded-2xl bg-muted p-5">
-                  <dt className="font-semibold">{k}</dt>
-                  <dd className="mt-1 text-muted-foreground">{v}</dd>
+                <div key={k} className="grid gap-x-10 gap-y-1 py-5 md:grid-cols-[10rem_1fr]">
+                  <dt className="font-bold">{k}</dt>
+                  <dd>{v}</dd>
                 </div>
               ))}
             </dl>

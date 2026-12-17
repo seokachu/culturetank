@@ -1,35 +1,40 @@
 import Link from "next/link";
 import { PARK } from "@/lib/content";
 
+const link = "inline-flex min-h-11 items-center underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-white";
+
 export function SiteFooter() {
   return (
-    <footer className="mt-20 border-t bg-muted">
-      <div className="mx-auto grid max-w-[1200px] gap-6 px-4 py-10 text-sm text-muted-foreground md:grid-cols-[1fr_auto] md:px-6">
-        <div className="space-y-1.5">
-          <p className="font-heading text-lg text-foreground">문화비축기지</p>
-          <p>
-            {PARK.address} · {PARK.phone}
-          </p>
-          <p>야외 공원 24시간 · 실내 시설 화~일 10:00~18:00 (월요일 휴관)</p>
-          <p className="pt-2 text-xs">개인 포트폴리오로 만든 비공식 리디자인 사이트이며, 실제 공원 운영과 관계없습니다.</p>
+    <footer className="mt-auto bg-wine text-white">
+      <div className="mx-auto grid max-w-[1200px] gap-8 px-4 pt-12 pb-24 md:grid-cols-[1fr_auto] md:px-6 md:pt-16">
+        <div>
+          <p className="font-heading text-3xl md:text-4xl">문화비축기지</p>
+          <address className="mt-4 leading-relaxed not-italic">
+            {PARK.address}
+            <br />
+            <a href={`tel:${PARK.phone}`} className={link}>
+              {PARK.phone}
+            </a>
+          </address>
         </div>
-        <ul className="flex flex-wrap items-start gap-x-4 gap-y-1">
+        <ul className="md:text-right">
           <li>
-            <Link href="/privacy" className="inline-flex min-h-11 items-center font-semibold text-foreground hover:text-brand">
+            <Link href="/privacy" className={`${link} font-bold`}>
               개인정보 처리방침
             </Link>
           </li>
           <li>
-            <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-brand">
+            <Link href="/terms" className={link}>
               이용약관
             </Link>
           </li>
           <li>
-            <Link href="/v1/index.html" className="inline-flex min-h-11 items-center hover:text-brand">
-              v1 (2021) 보기
+            <Link href="/v1/index.html" className={link}>
+              2021년 버전(v1) 보기
             </Link>
           </li>
         </ul>
+        <p className="text-sm text-white/80 md:col-span-2">개인 포트폴리오로 만든 비공식 리디자인 사이트이며, 실제 공원 운영과 관계없습니다.</p>
       </div>
     </footer>
   );

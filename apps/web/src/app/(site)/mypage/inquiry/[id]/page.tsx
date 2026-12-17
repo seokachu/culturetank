@@ -51,8 +51,8 @@ export default async function MyInquiryDetailPage({ params }: PageProps<"/mypage
       )}
 
       {q.answer ? (
-        <section aria-labelledby="answer" className="mt-8 rounded-[24px_0_24px_24px] bg-brand-subtle p-6">
-          <h2 id="answer" className="text-xl text-brand">
+        <section aria-labelledby="answer" className="mt-8 rounded-2xl bg-brand-subtle p-6">
+          <h2 id="answer" className="font-sans text-xl font-bold text-brand">
             답변
           </h2>
           <p className="mt-3 leading-relaxed whitespace-pre-line">{q.answer.content}</p>

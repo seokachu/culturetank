@@ -24,7 +24,7 @@ export function DirectionsSheet() {
       </SheetTrigger>
       <SheetContent side="bottom" className="mx-auto max-w-lg rounded-t-3xl pb-[max(1.5rem,env(safe-area-inset-bottom))]">
         <SheetHeader>
-          <SheetTitle className="font-heading text-xl font-normal">어떤 지도로 열까요?</SheetTitle>
+          <SheetTitle className="text-xl">어떤 지도로 열까요?</SheetTitle>
           <SheetDescription>도착지가 문화비축기지로 채워져 열려요. 출발지는 지도 앱의 현재 위치를 써요.</SheetDescription>
         </SheetHeader>
         <ul className="grid gap-2 px-4">
