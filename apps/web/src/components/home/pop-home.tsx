@@ -92,7 +92,8 @@ export function PopTankPicker() {
         {facilities.map((f, i) => (
           <Tabs.Content key={f.code} value={f.code} data-code={f.code} forceMount className="show" style={{ background: `var(--pop-${colors[i]})` }}>
             <div className="show-pic">
-              <Image src={f.image} alt="" fill sizes="(min-width: 900px) 660px, 90vw" className="object-cover" />
+              {/* 숨어 있는 탱크 사진도 미리 받아 두어, 동그라미를 누르면 바로 바뀌게 한다 */}
+              <Image src={f.image} alt="" fill loading="eager" sizes="(min-width: 900px) 660px, 90vw" className="object-cover" />
             </div>
             <div className="show-text">
               <h3 className="han">
