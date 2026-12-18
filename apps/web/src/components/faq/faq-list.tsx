@@ -72,9 +72,9 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
             {list.map((f) => (
               <AccordionItem key={f.id} value={`faq-${f.id}`} id={`faq-${f.id}`} className="box overflow-hidden border-b has-[[data-slot=accordion-trigger]:focus-visible]:focus-pop">
                 <AccordionTrigger className="rounded-none px-5 py-5 text-lg font-bold hover:bg-accent hover:text-accent-foreground hover:no-underline">
-                  {/* 모바일: 분류 배지를 위에 두고 Q를 질문 첫 줄에 맞춘다. sm 이상: Q·배지·질문 한 줄 */}
+                  {/* 모바일: 분류 배지를 위에 Q와 같은 왼쪽 선에 두고, Q를 질문 첫 줄에 맞춘다. sm 이상: Q·배지·질문 한 줄 */}
                   <span className="grid grid-cols-[auto_1fr] items-start gap-x-3 gap-y-2 text-left sm:flex sm:items-center">
-                    <Badge className={cn("col-start-2 border-[#111] text-[#111] sm:order-2", faqCategoryColor[f.category])}>{faqCategoryLabel[f.category]}</Badge>
+                    <Badge className={cn("col-span-2 justify-self-start border-[#111] text-[#111] sm:order-2", faqCategoryColor[f.category])}>{faqCategoryLabel[f.category]}</Badge>
                     <span className="row-start-2 flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-[#111] bg-pop-yellow font-heading font-normal text-[#111] sm:order-1" aria-hidden>
                       Q
                     </span>
