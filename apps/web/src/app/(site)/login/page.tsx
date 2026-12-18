@@ -9,6 +9,7 @@ import { AppleAppLogin } from "@/components/auth/apple-app-login";
 import { devLoginEnabled, enabledProviders, signIn } from "@/auth";
 import { LegalDialog } from "@/components/legal/legal-dialog";
 import { getCurrentUser } from "@/server/session";
+import { safeNext } from "@/lib/safe-next";
 import { privateMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = privateMetadata("로그인");
@@ -43,11 +44,6 @@ const providerStyles = {
   google: { label: "Google로 계속하기", icon: GoogleIcon, className: "bg-white text-[#1f1f1f] hover:bg-neutral-50" },
   apple: { label: "Apple로 계속하기", icon: AppleIcon, className: "bg-black text-white hover:bg-neutral-800" },
 } as const;
-
-/** next 는 우리 사이트 안의 주소만 허용 (FN-070 처리 흐름 3) */
-function safeNext(v: unknown) {
-  return typeof v === "string" && v.startsWith("/") && !v.startsWith("//") ? v : null;
-}
 
 /** 가려던 곳이 없을 때: 관리자는 관리자 화면, 회원은 마이페이지. 앱에서는 관리자 화면을 쓰지 않는다 (FN-090) */
 async function homeFor(role: string) {

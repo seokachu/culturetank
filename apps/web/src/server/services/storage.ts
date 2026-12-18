@@ -1,5 +1,5 @@
 import "server-only";
-import { mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 /**
@@ -13,10 +13,10 @@ const LOCAL_DIR = path.join(process.cwd(), ".uploads");
 
 export type Bucket = "public" | "private";
 
-export async function createUploadUrl(key: string, mimeType: string): Promise<string> {
+export async function createUploadUrl(key: string, mimeType: string, size: number): Promise<string> {
   if (storageMode === "r2") {
     const { r2PresignPut } = await import("@/server/services/r2");
-    return r2PresignPut(key, mimeType);
+    return r2PresignPut(key, mimeType, size);
   }
   return `/api/uploads/local/${encodeURIComponent(key)}`;
 }
@@ -42,6 +42,16 @@ export async function inspectObject(key: string): Promise<{ size: number; head: 
   } catch {
     return null;
   }
+}
+
+/** 검사를 마친 파일을 새 위치로 복사한다 (API-046) */
+export async function copyObject(from: string, to: string, mimeType: string) {
+  if (storageMode === "r2") {
+    const { r2Copy } = await import("@/server/services/r2");
+    return r2Copy(from, to, mimeType);
+  }
+  await mkdir(path.dirname(localPath(to)), { recursive: true });
+  await copyFile(localPath(from), localPath(to));
 }
 
 export async function deleteObject(key: string) {

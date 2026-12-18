@@ -38,7 +38,7 @@ export async function createInquiry(user: CurrentUser, raw: unknown, idempotency
   if (cacheKey && recentKeys.has(cacheKey)) return { id: recentKeys.get(cacheKey)! };
 
   const input = inquiryCreateInput.parse(raw);
-  rateLimit(`inquiry:${user.id}`, 10, 60 * 60);
+  await rateLimit(`inquiry:${user.id}`, (since) => db.inquiry.count({ where: { userId: user.id, createdAt: { gte: since } } }));
   const attachmentIds = await claimAttachments(user.id, input.attachmentIds);
   const q = await db.inquiry.create({
     data: {

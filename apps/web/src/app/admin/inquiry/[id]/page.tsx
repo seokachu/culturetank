@@ -6,7 +6,7 @@ import { AnswerForm } from "@/components/admin/answer-form";
 import { InquiryStatusBadge } from "@/components/mypage/inquiry-status-badge";
 import { dotDate } from "@/lib/dates";
 import { inquiryCategoryLabel } from "@/lib/labels";
-import { maskName, maskText } from "@/lib/demo";
+import { demoGetInquiry } from "@/lib/demo";
 import { AppError } from "@/server/errors";
 import { pageAdmin } from "@/server/page-auth";
 import { adminGetInquiry } from "@/server/services/inquiries";
@@ -21,12 +21,15 @@ export function generateStaticParams() {
 export default async function AdminInquiryDetailPage({ params }: PageProps<"/admin/inquiry/[id]">) {
   const admin = await pageAdmin();
   if (!admin) return null;
-  const raw = await adminGetInquiry(Number((await params).id)).catch((e) => {
-    if (e instanceof AppError) notFound();
-    throw e;
-  });
-  // FN-099 체험 계정에는 문의한 분의 개인정보를 가려서 보여 준다
-  const q = admin.demo ? { ...raw, author: maskName(raw.author), title: maskText(raw.title), content: maskText(raw.content), answer: raw.answer && { ...raw.answer, content: maskText(raw.answer.content) } } : raw;
+  const id = Number((await params).id);
+  // FN-099 체험 계정에는 실제 문의 대신 예시 문의를 보여 준다
+  const q = admin.demo
+    ? demoGetInquiry(id)
+    : await adminGetInquiry(id).catch((e) => {
+        if (e instanceof AppError) notFound();
+        throw e;
+      });
+  if (!q) notFound();
 
   return (
     <div className="max-w-3xl">

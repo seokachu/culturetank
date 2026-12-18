@@ -6,6 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { LegalDialog } from "@/components/legal/legal-dialog";
 import { getCurrentUser } from "@/server/session";
 import { agreeTerms } from "@/server/services/me";
+import { safeNext } from "@/lib/safe-next";
 import { privateMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = privateMetadata("약관 동의");
@@ -13,7 +14,7 @@ export const metadata: Metadata = privateMetadata("약관 동의");
 async function AgreementForm({ searchParams }: { searchParams: PageProps<"/agreements">["searchParams"] }) {
   await connection();
   const sp = await searchParams;
-  const next = typeof sp.next === "string" && sp.next.startsWith("/") && !sp.next.startsWith("//") ? sp.next : "/mypage";
+  const next = safeNext(sp.next) ?? "/mypage";
   const user = await getCurrentUser();
   if (!user) redirect(`/login?next=${encodeURIComponent(next)}`);
   if (user.agreedTermsAt) redirect(next);
