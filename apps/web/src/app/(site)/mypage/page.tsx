@@ -8,6 +8,7 @@ import { db } from "@/server/db";
 import { pageUser } from "@/server/page-auth";
 import { logout } from "@/server/actions";
 import { providerLabel } from "@/lib/labels";
+import { isDemo } from "@/server/session";
 import { privateMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = privateMetadata("마이페이지");
@@ -37,7 +38,7 @@ export default async function MypagePage() {
             {provider} 로그인{user.email && ` · ${user.email}`}
           </p>
         </div>
-        {user.role === "ADMIN" && (
+        {(user.role === "ADMIN" || isDemo(user)) && (
           <WebOnly>
           <Link href="/admin" className="inline-flex h-11 shrink-0 items-center gap-1 rounded-full border border-[#111] bg-white px-4 text-sm font-bold hover:bg-pop-yellow">
             <Shield className="size-4" /> 관리자

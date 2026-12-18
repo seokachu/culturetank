@@ -6,6 +6,7 @@ import Google from "next-auth/providers/google";
 import Kakao from "next-auth/providers/kakao";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import { db } from "@/server/db";
+import { DEMO_EMAIL } from "@/lib/demo";
 
 // ADR-0003 소셜 로그인. 키가 설정된 제공자만 켠다.
 const providers: Provider[] = [];
@@ -33,6 +34,22 @@ if (devLoginEnabled) {
     }),
   );
 }
+
+/** 포트폴리오 방문자용 관리자 체험 (FN-099). 일반 회원 권한이고, 관리자 화면 보기만 따로 허용한다 */
+providers.push(
+  Credentials({
+    id: "demo-admin",
+    name: "관리자 체험",
+    credentials: {},
+    async authorize() {
+      return db.user.upsert({
+        where: { email: DEMO_EMAIL },
+        update: {},
+        create: { email: DEMO_EMAIL, name: "체험 관리자", role: "USER", agreedTermsAt: new Date() },
+      });
+    },
+  }),
+);
 
 export const enabledProviders = providers.map((p) => (typeof p === "function" ? p().id : p.id));
 

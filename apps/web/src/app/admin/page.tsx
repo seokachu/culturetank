@@ -3,12 +3,14 @@ import { CalendarCheck, CalendarClock, MessageSquareWarning, Users } from "lucid
 import { InquiryStatusBadge } from "@/components/mypage/inquiry-status-badge";
 import { dotDate } from "@/lib/dates";
 import { pageAdmin } from "@/server/page-auth";
+import { maskText } from "@/lib/demo";
 import { dashboard } from "@/server/services/admin";
 import { adminListInquiries } from "@/server/services/inquiries";
 
 // SCR-080 대시보드 (FN-095, API-130)
 export default async function AdminDashboardPage() {
-  if (!(await pageAdmin())) return null;
+  const admin = await pageAdmin();
+  if (!admin) return null;
   const [stats, pending] = await Promise.all([dashboard(), adminListInquiries({ status: "RECEIVED", pageSize: 5 })]);
   const cards = [
     { label: "미답변 문의", value: stats.unansweredInquiries, href: "/admin/inquiry", icon: MessageSquareWarning, highlight: true },
@@ -53,7 +55,7 @@ export default async function AdminDashboardPage() {
               <li key={q.id}>
                 <Link href={`/admin/inquiry/${q.id}`} className="flex items-center gap-3 p-4 hover:bg-muted focus-visible:focus-inset">
                   <InquiryStatusBadge status={q.status} />
-                  <span className="flex-1 truncate">{q.title}</span>
+                  <span className="flex-1 truncate">{admin.demo ? maskText(q.title) : q.title}</span>
                   <span className="text-sm text-muted-foreground">{dotDate(q.date)}</span>
                 </Link>
               </li>

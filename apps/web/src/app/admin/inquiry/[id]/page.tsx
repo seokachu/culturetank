@@ -6,6 +6,7 @@ import { AnswerForm } from "@/components/admin/answer-form";
 import { InquiryStatusBadge } from "@/components/mypage/inquiry-status-badge";
 import { dotDate } from "@/lib/dates";
 import { inquiryCategoryLabel } from "@/lib/labels";
+import { maskName, maskText } from "@/lib/demo";
 import { AppError } from "@/server/errors";
 import { pageAdmin } from "@/server/page-auth";
 import { adminGetInquiry } from "@/server/services/inquiries";
@@ -18,11 +19,14 @@ export function generateStaticParams() {
 
 // SCR-084 문의 상세·답변 (API-105, API-104)
 export default async function AdminInquiryDetailPage({ params }: PageProps<"/admin/inquiry/[id]">) {
-  if (!(await pageAdmin())) return null;
-  const q = await adminGetInquiry(Number((await params).id)).catch((e) => {
+  const admin = await pageAdmin();
+  if (!admin) return null;
+  const raw = await adminGetInquiry(Number((await params).id)).catch((e) => {
     if (e instanceof AppError) notFound();
     throw e;
   });
+  // FN-099 체험 계정에는 문의한 분의 개인정보를 가려서 보여 준다
+  const q = admin.demo ? { ...raw, author: maskName(raw.author), title: maskText(raw.title), content: maskText(raw.content), answer: raw.answer && { ...raw.answer, content: maskText(raw.answer.content) } } : raw;
 
   return (
     <div className="max-w-3xl">
@@ -43,9 +47,15 @@ export default async function AdminInquiryDetailPage({ params }: PageProps<"/adm
           <ul className="mt-4 space-y-1">
             {q.files.map((f) => (
               <li key={f.id}>
-                <a href={`/api/files/${f.id}`} className="inline-flex min-h-11 items-center gap-2 text-sm hover:text-brand">
-                  <Download className="size-4" aria-hidden /> {f.fileName}
-                </a>
+                {admin.demo ? (
+                  <span className="inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground">
+                    <Download className="size-4" aria-hidden /> 첨부파일 (체험 모드에서는 내려받을 수 없어요)
+                  </span>
+                ) : (
+                  <a href={`/api/files/${f.id}`} className="inline-flex min-h-11 items-center gap-2 text-sm hover:text-brand">
+                    <Download className="size-4" aria-hidden /> {f.fileName}
+                  </a>
+                )}
               </li>
             ))}
           </ul>
