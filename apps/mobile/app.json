@@ -16,6 +16,9 @@
           "tmap"
         ],
         "ITSAppUsesNonExemptEncryption": false
+      },
+      "config": {
+        "usesNonExemptEncryption": false
       }
     },
     "plugins": [
