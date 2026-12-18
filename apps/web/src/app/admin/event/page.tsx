@@ -35,7 +35,7 @@ export default async function AdminEventPage({ searchParams }: PageProps<"/admin
                   </div>
                   <p className="mt-1 text-sm text-muted-foreground">
                     {formatPeriod(e.startDate, e.endDate)} · {e.place}
-                    {e.source && ` · ${e.source === "kopis" ? "공연예술통합전산망" : "서울시"}에서 가져옴`}
+                    {e.source && ` · ${{ kopis: "공연예술통합전산망", park: "서울의 공원", seoul: "서울시" }[e.source]}에서 가져옴`}
                   </p>
                 </div>
                 <span className="hidden text-sm text-muted-foreground sm:block">관심 {e.favoriteCount}</span>

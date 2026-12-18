@@ -35,7 +35,7 @@ export async function updateNotice(admin: CurrentUser, id: number, raw: unknown)
   const ids = input.attachmentIds ? await claimAttachments(admin.id, input.attachmentIds) : [];
   await db.notice.update({
     where: { id },
-    data: { title: input.title, content: input.content, isPinned: input.isPinned, attachments: { connect: ids.map((x) => ({ id: x })) } },
+    data: { title: input.title, content: input.content, isPinned: input.isPinned, ...((input.title !== undefined || input.content !== undefined) && { isEdited: true }), attachments: { connect: ids.map((x) => ({ id: x })) } },
   });
   expire("notices", `notice-${id}`);
   return { id };

@@ -56,6 +56,8 @@ erDiagram
         boolean isPinned
         int viewCount
         string authorId FK "nullable"
+        string sourceId UK "nullable, 공원 새소식 글 번호"
+        boolean isEdited "직접 고친 글"
         datetime createdAt
         datetime deletedAt "소프트 삭제"
     }
@@ -142,7 +144,7 @@ Auth.js가 쓰는 `Account`, `Session`, `VerificationToken`은 [Prisma 어댑터
 | Account | 소셜 계정 연결 (Auth.js) | FN-070 | (`provider`, `providerAccountId`) unique |
 | Session | 로그인 세션 (Auth.js) | FN-070, 071 | `sessionToken` unique |
 | Notice | 공지사항 | FN-030, 031, 091 | 고정 공지 3개 제한은 API에서 확인 |
-| Event | 행사 | FN-040, 041, 092 | `endDate >= startDate`. 상태 컬럼 없음(날짜로 계산). `sourceId`가 숫자면 서울시(FN-096), `PF`로 시작하면 공연예술통합전산망(FN-097)에서 온 행사 |
+| Event | 행사 | FN-040, 041, 092 | `endDate >= startDate`. 상태 컬럼 없음(날짜로 계산). `sourceId`가 숫자면 서울시(FN-096), `PF`로 시작하면 공연예술통합전산망(FN-097), `PARK`로 시작하면 공원 새소식(FN-098)에서 온 행사 |
 | EventFavorite | 회원 ↔ 행사 관심 등록 | FN-042, 073 | (`userId`, `eventId`) 복합 PK → 중복 등록 불가 |
 | Faq | 자주하는 질문 | FN-050, 093 | (`category`, `sortOrder`)로 정렬 |
 | Inquiry | 1:1 문의 | FN-060~062 | 답변이 있으면 수정·삭제 불가(API에서 확인) |

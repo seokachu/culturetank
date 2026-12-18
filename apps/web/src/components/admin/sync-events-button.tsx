@@ -18,7 +18,7 @@ export function SyncEventsButton() {
     setBusy(true);
     try {
       const r = await api<Result>("/api/admin/events/sync", { method: "POST" });
-      toast.success(r.created || r.updated ? `새 행사 ${r.created}개, 바뀐 행사 ${r.updated}개를 가져왔어요` : "새로 가져올 행사가 없어요", {
+      toast.success(r.created || r.updated ? `새 소식 ${r.created}개, 바뀐 소식 ${r.updated}개를 가져왔어요` : "새로 가져올 행사·공지가 없어요", {
         description: r.failed.length
           ? `${r.failed.join(", ")}은 받지 못했어요. 잠시 후 다시 시도해 주세요`
           : r.limited
@@ -35,7 +35,7 @@ export function SyncEventsButton() {
 
   return (
     <Button type="button" variant="outline" disabled={busy} onClick={onClick} className="h-10 rounded-full px-4">
-      <RefreshCw className={busy ? "animate-spin" : undefined} /> {busy ? "가져오는 중" : "행사 가져오기"}
+      <RefreshCw className={busy ? "animate-spin" : undefined} /> {busy ? "가져오는 중" : "행사·공지 가져오기"}
     </Button>
   );
 }
