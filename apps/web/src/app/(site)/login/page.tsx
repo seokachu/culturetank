@@ -119,8 +119,8 @@ function LoginSkeleton() {
     <div className="mt-8 w-full space-y-3" aria-hidden>
       {enabledProviders
         .filter((p) => ["kakao", "google", "apple"].includes(p))
-        .map((p) => (
-          <Skeleton key={p} className="h-14 rounded-full" />
+        .map((p, i) => (
+          <Skeleton key={p} delay={(i % 3) as 0 | 1 | 2} className="h-14" />
         ))}
     </div>
   );

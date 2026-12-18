@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
+import { BoxSkeleton } from "@/components/common/skeletons";
 import { Search, SearchX } from "lucide-react";
 import { PageBody } from "@/components/common/page-header";
 import { EmptyState } from "@/components/common/empty-state";
@@ -145,8 +146,8 @@ export default function SearchPage({ searchParams }: PageProps<"/search">) {
       <Suspense
         fallback={
           <div className="space-y-8" aria-hidden>
-            <Skeleton className="h-14 rounded-full" />
-            <Skeleton className="h-64 rounded-2xl" />
+            <Skeleton className="h-14" />
+            <BoxSkeleton lines={3} />
           </div>
         }
       >

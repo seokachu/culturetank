@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { MypageNav } from "@/components/mypage/mypage-nav";
-import { Skeleton } from "@/components/ui/skeleton";
+import { BoxSkeleton } from "@/components/common/skeletons";
 
 // 회원 영역 공통 레이아웃. 각 화면이 pageUser()로 로그인을 확인한다 (IA 5장).
 export default function MypageLayout({ children }: LayoutProps<"/mypage">) {
@@ -11,7 +11,7 @@ export default function MypageLayout({ children }: LayoutProps<"/mypage">) {
         <MypageNav />
       </aside>
       <div className="min-w-0">
-        <Suspense fallback={<Skeleton className="h-64 w-full rounded-2xl" />}>{children}</Suspense>
+        <Suspense fallback={<BoxSkeleton />}>{children}</Suspense>
       </div>
     </div>
   );

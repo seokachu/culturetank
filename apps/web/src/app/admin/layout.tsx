@@ -4,7 +4,7 @@ import { ExternalLink } from "lucide-react";
 import { AdminNav } from "@/components/admin/admin-nav";
 import { AdminMobileNav } from "@/components/admin/admin-mobile-nav";
 import { Suspense } from "react";
-import { Skeleton } from "@/components/ui/skeleton";
+import { BoxSkeleton } from "@/components/common/skeletons";
 import { Forbidden } from "@/components/common/forbidden";
 import { pageAdmin } from "@/server/page-auth";
 
@@ -45,7 +45,7 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
           </div>
         </header>
         <main className="flex-1 p-4 md:p-8">
-          <Suspense fallback={<Skeleton className="h-64 w-full rounded-2xl" />}>
+          <Suspense fallback={<BoxSkeleton />}>
             <AdminGate>{children}</AdminGate>
           </Suspense>
         </main>

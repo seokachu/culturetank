@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageBody, PageHeader } from "@/components/common/page-header";
 import { InquiryForm } from "@/components/inquiry/inquiry-form";
-import { Skeleton } from "@/components/ui/skeleton";
+import { BoxSkeleton } from "@/components/common/skeletons";
 import { pageUser } from "@/server/page-auth";
 import { privateMetadata } from "@/lib/seo";
 
@@ -19,7 +19,7 @@ export default function InquiryNewPage() {
     <>
       <PageHeader title="문의하기" description="답변이 등록되면 앱 알림과 마이페이지에서 확인할 수 있어요." crumbs={[{ label: "알림마당" }, { label: "문의하기" }]} />
       <PageBody narrow>
-        <Suspense fallback={<Skeleton className="h-96 w-full rounded-2xl" />}>
+        <Suspense fallback={<BoxSkeleton lines={6} />}>
           <Gate />
         </Suspense>
       </PageBody>

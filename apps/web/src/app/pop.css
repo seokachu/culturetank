@@ -352,3 +352,44 @@ a:hover > .sticker {
     transform: translate(-8px, 1px);
   }
 }
+
+/* 스켈레톤 뼈대 (components/ui/skeleton.tsx, components/common/skeletons.tsx) */
+/* 레이어 안에 두어 bg-pop-yellow 같은 유틸리티로 색을 덮어쓸 수 있게 한다 */
+@layer components {
+.bone {
+  position: relative;
+  overflow: hidden;
+  border: 2.5px solid #111;
+  background: #f1e9d8;
+}
+.bone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(100deg, transparent 20%, rgb(255 216 61 / 0.95) 45%, rgb(255 255 255 / 0.9) 52%, transparent 75%);
+  animation: bone-sweep 1.4s cubic-bezier(0.5, 0, 0.3, 1) infinite;
+}
+.bone-d1::after { animation-delay: 0.12s; }
+.bone-d2::after { animation-delay: 0.24s; }
+.bone-d3::after { animation-delay: 0.36s; }
+.bone-on-color { background: rgb(255 255 255 / 0.55); }
+@keyframes bone-sweep {
+  to { transform: translateX(100%); }
+}
+@keyframes bone-roll {
+  to { background-position: 40px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bone::after { display: none; }
+}
+}
+/* 행사 카드 포스터 자리 줄무늬. .ev-pic 배경보다 앞서도록 레이어 밖에 둔다 */
+.ev-pic.bone-stripe {
+  background: repeating-linear-gradient(-45deg, #fffaf0 0 14px, #f1e9d8 14px 28px);
+  background-size: 40px 40px;
+  animation: bone-roll 1.2s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ev-pic.bone-stripe { animation: none; }
+}
