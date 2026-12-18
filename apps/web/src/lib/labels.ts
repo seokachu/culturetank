@@ -30,4 +30,4 @@ export const inquiryCategoryColor: Record<InquiryCategoryKey, string> = {
 export const inquiryStatusLabel = { RECEIVED: "접수", ANSWERED: "답변 완료" } as const;
 export type InquiryStatusKey = keyof typeof inquiryStatusLabel;
 
-export const providerLabel: Record<string, string> = { kakao: "카카오", google: "Google", apple: "Apple", "dev-login": "테스트 계정", "demo-admin": "관리자 체험" };
+export const providerLabel: Record<string, string> = { kakao: "카카오", google: "Google", apple: "Apple", "dev-login": "테스트 계정", "demo-admin": "관리자 체험", "apple-app": "Apple" };

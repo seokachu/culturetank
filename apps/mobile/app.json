@@ -19,7 +19,8 @@
       },
       "config": {
         "usesNonExemptEncryption": false
-      }
+      },
+      "usesAppleSignIn": true
     },
     "plugins": [
       "expo-web-browser",
@@ -37,7 +38,8 @@
           "backgroundColor": "#fffaf0"
         }
       ],
-      "expo-font"
+      "expo-font",
+      "expo-apple-authentication"
     ],
     "scheme": "culturetank",
     "extra": {

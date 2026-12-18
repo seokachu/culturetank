@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { WebOnly } from "@/components/common/web-only";
+import { AppleAppLogin } from "@/components/auth/apple-app-login";
 import { devLoginEnabled, enabledProviders, signIn } from "@/auth";
 import { LegalDialog } from "@/components/legal/legal-dialog";
 import { getCurrentUser } from "@/server/session";
@@ -86,6 +87,17 @@ async function LoginButtons({ searchParams }: { searchParams: PageProps<"/login"
             </li>
           );
         })}
+        {!social.includes("apple") && (
+          <AppleAppLogin
+            login={async (identityToken: string, name: string) => {
+              "use server";
+              await signIn("apple-app", { identityToken, name, redirectTo });
+            }}
+          >
+            <AppleIcon />
+            Apple로 계속하기
+          </AppleAppLogin>
+        )}
       </ul>
       {/* FN-099 포트폴리오 방문자용. 앱에서는 숨긴다 */}
       <WebOnly>

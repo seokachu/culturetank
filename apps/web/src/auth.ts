@@ -7,6 +7,7 @@ import Kakao from "next-auth/providers/kakao";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import { db } from "@/server/db";
 import { DEMO_EMAIL } from "@/lib/demo";
+import { upsertAppleUser, verifyAppleToken } from "@/server/apple";
 
 // ADR-0003 소셜 로그인. 키가 설정된 제공자만 켠다.
 const providers: Provider[] = [];
@@ -47,6 +48,20 @@ providers.push(
         update: {},
         create: { email: DEMO_EMAIL, name: "체험 관리자", role: "USER", agreedTermsAt: new Date() },
       });
+    },
+  }),
+);
+
+/** iOS 앱의 Apple 로그인 (FN-070, App Store 가이드라인 4.8). 앱이 받은 신분 토큰을 확인한다 */
+providers.push(
+  Credentials({
+    id: "apple-app",
+    name: "Apple",
+    credentials: { identityToken: {}, name: {} },
+    async authorize(credentials) {
+      const token = credentials?.identityToken;
+      const identity = typeof token === "string" ? await verifyAppleToken(token) : null;
+      return identity ? upsertAppleUser(identity, credentials?.name) : null;
     },
   }),
 );

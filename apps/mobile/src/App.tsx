@@ -8,6 +8,7 @@ import { WebView, type WebViewNavigation } from "react-native-webview";
 import { appStateScript, pageScript, pageShownScript, parseMessage, registerDeviceScript } from "./bridge";
 import { APP_UA, BRAND, TABS, WEB_URL, colors, opensInApp, tabForPath, type TabKey } from "./config";
 import { openMap } from "./maps";
+import { appleLoginScript } from "./apple";
 import { Shell } from "./Shell";
 import { getPushToken, onNotificationOpen, pushPermission, type PushPermission } from "./push";
 
@@ -92,6 +93,7 @@ function Main() {
     if (msg.type === "OVERLAY") setOverlays((o) => ({ ...o, [key]: msg.payload.open }));
     if (msg.type === "SWITCH_TAB") go(tabForPath(msg.payload.path), msg.payload.path);
     if (msg.type === "OPEN_MAP") await openMap(msg.payload);
+    if (msg.type === "APPLE_LOGIN") views.current[key]?.injectJavaScript(await appleLoginScript());
     if (msg.type === "OPEN_SETTINGS") await Linking.openSettings();
     if (msg.type === "OPEN_EXTERNAL" && /^https?:/.test(msg.payload.url)) await Linking.openURL(msg.payload.url);
     if (msg.type === "REQUEST_PUSH") {
