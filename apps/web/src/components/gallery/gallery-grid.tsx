@@ -63,8 +63,9 @@ export function GalleryGrid() {
           {open !== null && (
             <>
               <DialogTitle className="sr-only">{gallery[open].alt}</DialogTitle>
+              {/* 사진마다 높이가 조금씩 달라 넘길 때 아래 버튼이 들썩이지 않도록, 같은 크기의 틀에 맞춘다 */}
               <div
-                className="touch-pan-y select-none"
+                className="relative aspect-[3/2] w-[min(1100px,95vw,calc(78vh*1.5))] touch-pan-y overflow-hidden rounded-2xl bg-[#111] select-none"
                 onPointerDown={onPointerDown}
                 onPointerMove={onPointerMove}
                 onPointerUp={onPointerEnd}
@@ -75,15 +76,15 @@ export function GalleryGrid() {
                   key={open}
                   src={gallery[open].src}
                   alt={gallery[open].alt}
-                  width={1200}
-                  height={800}
+                  fill
+                  sizes="(min-width: 1100px) 1100px, 95vw"
                   draggable={false}
-                  className={cn("pointer-events-none max-h-[78vh] w-auto max-w-full rounded-2xl", dir > 0 && "animate-in fade-in-50 slide-in-from-right-10", dir < 0 && "animate-in fade-in-50 slide-in-from-left-10")}
+                  className={cn("pointer-events-none object-cover", dir > 0 && "animate-in slide-in-from-right-10", dir < 0 && "animate-in slide-in-from-left-10")}
                 />
               </div>
               {/* 넘기자마자 보이도록 앞뒤 사진을 미리 받아 둔다 */}
               {[-1, 1].map((d) => (
-                <Image key={d} src={gallery[at(d)].src} alt="" width={1200} height={800} loading="eager" className="hidden" aria-hidden />
+                <Image key={d} src={gallery[at(d)].src} alt="" fill sizes="(min-width: 1100px) 1100px, 95vw" loading="eager" className="hidden" aria-hidden />
               ))}
               <div className="flex items-center justify-center gap-3">
                 <button type="button" onClick={() => go(-1)} aria-label="이전 사진" className="inline-flex size-11 items-center justify-center rounded-full border border-[#111] bg-pop-yellow text-[#111]">
