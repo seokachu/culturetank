@@ -15,8 +15,14 @@ export function EventCard({ event, index = 0 }: { event: CardEvent; index?: numb
   const ended = event.status === "ended";
   return (
     <article className={cn("ev", ended ? "bg-[#e4dfd3]" : colors[index % colors.length])}>
-      <div className="ev-pic">
+      {/* 모바일에서는 카드 아래 글이 화면 밖일 때가 많아, 포스터 쪽에서도 끝난 행사임을 알 수 있게 한다 */}
+      <div className={cn("ev-pic", ended && "ev-pic-ended")}>
         <EventPoster event={event} />
+        {ended && (
+          <span className="ev-ended-stamp font-heading" aria-hidden>
+            종료된 행사
+          </span>
+        )}
       </div>
       <div className="ev-text">
         <StatusBadge status={event.status} className="mb-3" />
