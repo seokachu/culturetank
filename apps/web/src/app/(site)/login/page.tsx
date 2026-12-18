@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
+import { WebOnly } from "@/components/common/web-only";
 import { devLoginEnabled, enabledProviders, signIn } from "@/auth";
 import { LegalDialog } from "@/components/legal/legal-dialog";
 import { getCurrentUser } from "@/server/session";
@@ -86,6 +87,23 @@ async function LoginButtons({ searchParams }: { searchParams: PageProps<"/login"
           );
         })}
       </ul>
+      {/* FN-099 포트폴리오 방문자용. 앱에서는 숨긴다 */}
+      <WebOnly>
+        <div className="mt-6 w-full border-t border-dashed pt-6 text-center">
+          <p className="mb-3 text-sm font-semibold text-muted-foreground">포트폴리오를 보러 오셨나요?</p>
+          <form
+            action={async () => {
+              "use server";
+              await signIn("demo-admin", { redirectTo: "/admin" });
+            }}
+          >
+            <button type="submit" className="flex h-14 w-full items-center justify-center gap-2 rounded-full border border-[#111] bg-pop-yellow text-base font-bold text-[#111] shadow-[4px_4px_0_#111] transition-transform hover:-translate-y-0.5">
+              관리자 화면 체험하기
+            </button>
+          </form>
+          <p className="mt-2 text-sm text-muted-foreground">둘러볼 수만 있고, 저장은 되지 않아요.</p>
+        </div>
+      </WebOnly>
       {social.length === 0 && (
         <p className="mt-6 w-full rounded-2xl bg-muted p-4 text-center text-sm text-muted-foreground">소셜 로그인 키가 아직 설정되지 않았어요. (.env 의 AUTH_KAKAO_ID 등)</p>
       )}

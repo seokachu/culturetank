@@ -3,6 +3,7 @@ import { connection, NextResponse, type NextRequest } from "next/server";
 import { unstable_rethrow } from "next/navigation";
 import { toErrorBody } from "@/server/errors";
 import { AppError } from "@/server/errors";
+import { DEMO_MESSAGE, isDemoEmail } from "@/lib/demo";
 
 type Ctx<P> = { params: Promise<P> };
 
@@ -15,7 +16,12 @@ export function handle<P = Record<string, string>>(fn: (req: NextRequest, params
   return async (req: NextRequest, ctx: Ctx<P>) => {
     await connection(); // API는 항상 요청마다 실행 (빌드 때 미리 만들지 않음)
     try {
-      if (req.method !== "GET" && req.method !== "HEAD") checkOrigin(req);
+      if (req.method !== "GET" && req.method !== "HEAD") {
+        checkOrigin(req);
+        // 관리자 체험 계정은 관심 행사·문의·탈퇴 같은 회원 기능도 바꾸지 못한다 (FN-099)
+        const { auth } = await import("@/auth"); // 정적으로 불러오면 모듈이 서로 물려 handle이 비어 버린다
+        if (isDemoEmail((await auth())?.user?.email)) throw new AppError("FORBIDDEN", DEMO_MESSAGE);
+      }
       const result = await fn(req, await ctx.params);
       if (result instanceof Response) return result;
       if (result === undefined) return new NextResponse(null, { status: 204 });

@@ -7,13 +7,15 @@ import { Pagination } from "@/components/common/pagination";
 import { dotDate } from "@/lib/dates";
 import { inquiryCategoryKeys, inquiryCategoryLabel, type InquiryCategoryKey, type InquiryStatusKey } from "@/lib/labels";
 import { pageAdmin } from "@/server/page-auth";
+import { maskName, maskText } from "@/lib/demo";
 import { adminListInquiries } from "@/server/services/inquiries";
 
 export const metadata: Metadata = { title: "문의 관리" };
 
 // SCR-084 문의 관리 목록 (FN-094: 상태·분류 필터, 오래된 미답변 순)
 export default async function AdminInquiryPage({ searchParams }: PageProps<"/admin/inquiry">) {
-  if (!(await pageAdmin())) return null;
+  const admin = await pageAdmin();
+  if (!admin) return null;
   const sp = await searchParams;
   const status = sp.status === "RECEIVED" || sp.status === "ANSWERED" ? (sp.status as InquiryStatusKey) : undefined;
   const category = inquiryCategoryKeys.includes(sp.category as InquiryCategoryKey) ? (sp.category as InquiryCategoryKey) : undefined;
@@ -45,10 +47,10 @@ export default async function AdminInquiryPage({ searchParams }: PageProps<"/adm
                 <td className="p-3 text-muted-foreground">{inquiryCategoryLabel[q.category]}</td>
                 <td className="p-3">
                   <Link href={`/admin/inquiry/${q.id}`} className="hover:text-brand">
-                    {q.title}
+                    {admin.demo ? maskText(q.title) : q.title}
                   </Link>
                 </td>
-                <td className="truncate p-3">{q.author}</td>
+                <td className="truncate p-3">{admin.demo ? maskName(q.author) : q.author}</td>
                 <td className="p-3 tabular-nums">{dotDate(q.date)}</td>
               </tr>
             ))}
