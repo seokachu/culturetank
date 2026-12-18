@@ -1,21 +1,50 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { gallery } from "@/lib/content";
+import { cn } from "@/lib/utils";
+
+// 손가락으로 이만큼 넘기면 다음(이전) 사진으로 바뀐다
+const SWIPE_PX = 50;
 
 export function GalleryGrid() {
   const [open, setOpen] = useState<number | null>(null);
-  const go = (d: number) => setOpen((i) => (i === null ? i : (i + d + gallery.length) % gallery.length));
+  const [dir, setDir] = useState(0);
+  const [drag, setDrag] = useState(0);
+  const start = useRef<{ x: number; y: number } | null>(null);
+  const go = (d: number) => {
+    setDir(d);
+    setOpen((i) => (i === null ? i : (i + d + gallery.length) % gallery.length));
+  };
+  const at = (d: number) => (open === null ? 0 : (open + d + gallery.length) % gallery.length);
+
+  // 모바일: 사진을 손가락으로 끄는 동안 따라 움직이고, 충분히 넘기면 다음 사진으로
+  const onPointerDown = (e: React.PointerEvent) => {
+    if (e.pointerType === "mouse") return;
+    start.current = { x: e.clientX, y: e.clientY };
+  };
+  const onPointerMove = (e: React.PointerEvent) => {
+    if (!start.current) return;
+    const dx = e.clientX - start.current.x;
+    if (Math.abs(dx) > Math.abs(e.clientY - start.current.y)) setDrag(dx);
+  };
+  const onPointerEnd = () => {
+    if (!start.current) return;
+    start.current = null;
+    if (drag <= -SWIPE_PX) go(1);
+    else if (drag >= SWIPE_PX) go(-1);
+    setDrag(0);
+  };
 
   return (
     <>
       <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
         {gallery.map((g, i) => (
           <li key={g.src} className={i === 0 ? "col-span-2 row-span-2" : ""}>
-            <button type="button" onClick={() => setOpen(i)} className="group block size-full overflow-hidden rounded-2xl border shadow-pop transition-transform hover:-rotate-1" aria-label={`${g.alt} 크게 보기`}>
+            <button type="button" onClick={() => (setDir(0), setOpen(i))} className="group block size-full overflow-hidden rounded-2xl border shadow-pop transition-transform hover:-rotate-1" aria-label={`${g.alt} 크게 보기`}>
               <Image src={g.src} alt={g.alt} width={1200} height={800} className="size-full object-cover transition-transform duration-300 group-hover:scale-105" />
             </button>
           </li>
@@ -34,7 +63,28 @@ export function GalleryGrid() {
           {open !== null && (
             <>
               <DialogTitle className="sr-only">{gallery[open].alt}</DialogTitle>
-              <Image src={gallery[open].src} alt={gallery[open].alt} width={1200} height={800} className="max-h-[78vh] w-auto max-w-full rounded-2xl" />
+              <div
+                className="touch-pan-y select-none"
+                onPointerDown={onPointerDown}
+                onPointerMove={onPointerMove}
+                onPointerUp={onPointerEnd}
+                onPointerCancel={onPointerEnd}
+                style={{ transform: drag ? `translateX(${drag}px) rotate(${drag / 60}deg)` : undefined, transition: drag ? "none" : "transform 0.2s" }}
+              >
+                <Image
+                  key={open}
+                  src={gallery[open].src}
+                  alt={gallery[open].alt}
+                  width={1200}
+                  height={800}
+                  draggable={false}
+                  className={cn("pointer-events-none max-h-[78vh] w-auto max-w-full rounded-2xl", dir > 0 && "animate-in fade-in-50 slide-in-from-right-10", dir < 0 && "animate-in fade-in-50 slide-in-from-left-10")}
+                />
+              </div>
+              {/* 넘기자마자 보이도록 앞뒤 사진을 미리 받아 둔다 */}
+              {[-1, 1].map((d) => (
+                <Image key={d} src={gallery[at(d)].src} alt="" width={1200} height={800} loading="eager" className="hidden" aria-hidden />
+              ))}
               <div className="flex items-center justify-center gap-3">
                 <button type="button" onClick={() => go(-1)} aria-label="이전 사진" className="inline-flex size-11 items-center justify-center rounded-full border border-[#111] bg-pop-yellow text-[#111]">
                   <ChevronLeft />
