@@ -15,7 +15,7 @@ export const mypageLinks = [
 export function MypageNav() {
   const pathname = usePathname();
   return (
-    <nav aria-label="마이페이지 메뉴" className="-mx-[18px] overflow-x-auto px-[18px] md:mx-0 md:px-0">
+    <nav aria-label="마이페이지 메뉴" className="-mx-[18px] overflow-x-auto px-[18px] [scrollbar-width:none] md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden">
       <ul className="flex gap-2 md:flex-col md:gap-2">
         {mypageLinks.map(({ href, label, icon: Icon }) => {
           const active = href === "/mypage" ? pathname === href : pathname.startsWith(href);
