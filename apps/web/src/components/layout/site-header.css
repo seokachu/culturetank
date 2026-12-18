@@ -21,8 +21,26 @@
   box-shadow: 5px 5px 0 var(--line);
   color: var(--text);
 }
-[data-site-header] [data-logo] {
+[data-site-header] [data-start] {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   justify-self: start;
+  min-width: 0;
+}
+/* 앱 전용 뒤로가기 (components/layout/app-back.tsx) */
+[data-site-header] [data-back] {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -6px 0 -6px -14px;
+  border-radius: 999px;
+}
+[data-site-header] [data-back]:is(:hover, :active) {
+  background: var(--yellow);
+}
+[data-site-header] [data-logo] {
   color: var(--brand);
   font-family: var(--font-black-han), var(--font-pretendard), sans-serif;
   font-size: 24px;
