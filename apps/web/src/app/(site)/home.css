@@ -330,7 +330,8 @@
   box-shadow: 6px 6px 0 var(--border);
   color: #111;
 }
-.pop .show[hidden] {
+/* 데스크톱은 고른 카드 하나만. 모바일은 아래 미디어 쿼리에서 옆으로 넘기는 띠로 바꾼다 */
+.pop .show[data-state="inactive"] {
   display: none;
 }
 .pop .show-pic {
@@ -525,6 +526,29 @@
     margin-inline: -18px;
     padding: 10px 18px 14px;
     overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .pop .pick::-webkit-scrollbar,
+  .pop .show-track::-webkit-scrollbar {
+    display: none;
+  }
+  /* 카드를 손으로 넘기는 띠. 옆 카드가 살짝 보여 넘길 수 있다는 걸 알려 준다 */
+  .pop .show-track {
+    display: flex;
+    gap: 14px;
+    margin: 18px -18px 0;
+    padding: 0 18px 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 18px;
+    scrollbar-width: none;
+  }
+  .pop .show-track .show,
+  .pop .show-track .show[data-state="inactive"] {
+    display: grid;
+    flex: 0 0 calc(100% - 28px);
+    margin-top: 0;
+    scroll-snap-align: center;
   }
   .pop .pick button {
     flex: 0 0 104px;
@@ -532,9 +556,6 @@
   .pop .show,
   .pop .events {
     grid-template-columns: 1fr;
-  }
-  .pop .show {
-    margin-top: 18px;
   }
   .pop .show-pic {
     min-height: 240px;

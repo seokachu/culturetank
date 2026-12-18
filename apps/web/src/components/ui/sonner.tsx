@@ -1,12 +1,17 @@
 "use client"
 
 import { Toaster as Sonner, type ToasterProps } from "sonner"
+import { useIsApp } from "@/hooks/use-is-app"
 import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
 
 const Toaster = ({ ...props }: ToasterProps) => {
+  // 앱은 화면 아래 약 100px을 네이티브 탭 바가 덮어서, 알림을 탭 바 위로 올린다
+  const isApp = useIsApp()
   return (
     <Sonner
       theme="light"
+      position={isApp ? "bottom-center" : "bottom-right"}
+      mobileOffset={isApp ? { bottom: 116 } : undefined}
       className="toaster group"
       icons={{
         success: (
