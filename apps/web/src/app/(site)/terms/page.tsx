@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AppBackLink } from "@/components/common/app-back-link";
 import { PageBody, PageHeader } from "@/components/common/page-header";
 import { LEGAL_EFFECTIVE, TermsContent } from "@/components/legal/legal-content";
 import { pageMetadata } from "@/lib/seo";
@@ -18,6 +19,7 @@ export default function TermsPage() {
         <div className="box space-y-8 p-6 md:p-10">
           <TermsContent />
         </div>
+        <AppBackLink />
       </PageBody>
     </>
   );

@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { ApiError, api } from "@/lib/api-client";
+import { useIsApp } from "@/hooks/use-is-app";
 
 // FN-071 로그아웃, FN-072 회원 탈퇴 (App Store 5.1.1(v))
 export function AccountActions({ logout }: { logout: () => Promise<void> }) {
@@ -37,13 +38,46 @@ export function AccountActions({ logout }: { logout: () => Promise<void> }) {
     }
   }
 
-  const finish = () => start(() => logout());
+  const isApp = useIsApp();
+
+  // 화면을 통째로 새로 불러와 이전 이름·메뉴가 남지 않게 하고, 뒤로 가기로 마이페이지에 돌아오지 않게 한다.
+  // 앱은 마이 탭 안이라 로그인 화면으로, 웹은 처음 화면으로 간다
+  const leave = (flash?: string) =>
+    start(async () => {
+      await logout();
+      if (flash) sessionStorage.setItem("flash", flash);
+      window.location.replace(isApp ? "/login" : "/");
+    });
+  // "탈퇴되었습니다" 창이 닫히면(확인·Esc) 로그아웃한다
+  const finish = () => leave();
 
   return (
     <div className="flex items-center justify-between">
-      <Button variant="outline" className="h-11 rounded-full px-5" disabled={pending} onClick={() => start(() => logout())}>
-        로그아웃
-      </Button>
+      <AlertDialog>
+        <AlertDialogTrigger asChild>
+          <Button variant="outline" className="h-11 rounded-full px-5" disabled={pending}>
+            로그아웃
+          </Button>
+        </AlertDialogTrigger>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>로그아웃하시겠습니까?</AlertDialogTitle>
+            <AlertDialogDescription>관심 행사와 문의 내역은 다시 로그인하면 그대로 볼 수 있어요.</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={pending}>취소</AlertDialogCancel>
+            <AlertDialogAction
+              disabled={pending}
+              onClick={(e) => {
+                e.preventDefault();
+                leave("로그아웃되었습니다");
+              }}
+            >
+              {pending ? "로그아웃하는 중…" : "로그아웃"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       <AlertDialog open={open} onOpenChange={(v) => (done && !v ? finish() : setOpen(v))}>
         <AlertDialogTrigger asChild>
           <Button variant="link" className="h-11 text-muted-foreground">
@@ -58,7 +92,7 @@ export function AccountActions({ logout }: { logout: () => Promise<void> }) {
                 <AlertDialogDescription>그동안 이용해 주셔서 고마워요. 확인을 누르면 처음 화면으로 돌아가요.</AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogAction disabled={pending} onClick={finish}>
+                <AlertDialogAction disabled={pending}>
                   확인
                 </AlertDialogAction>
               </AlertDialogFooter>
