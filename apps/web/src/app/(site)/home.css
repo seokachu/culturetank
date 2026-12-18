@@ -524,9 +524,15 @@
   .pop .pick {
     display: flex;
     margin-inline: -18px;
-    padding: 10px 18px 14px;
+    padding: 10px 0 14px 18px;
     overflow-x: auto;
     scrollbar-width: none;
+  }
+  /* iOS Safari는 옆으로 넘기는 칸의 오른쪽 안쪽 여백을 무시해서, 끝에 빈 칸(4px + 간격 14px = 18px)을 둔다 */
+  .pop .pick::after,
+  .pop .show-track::after {
+    content: "";
+    flex: 0 0 4px;
   }
   .pop .pick::-webkit-scrollbar,
   .pop .show-track::-webkit-scrollbar {
@@ -537,7 +543,7 @@
     display: flex;
     gap: 14px;
     margin: 18px -18px 0;
-    padding: 0 18px 10px;
+    padding: 0 0 10px 18px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: 18px;

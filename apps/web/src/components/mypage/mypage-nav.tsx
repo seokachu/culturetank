@@ -15,8 +15,9 @@ export const mypageLinks = [
 export function MypageNav() {
   const pathname = usePathname();
   return (
-    <nav aria-label="마이페이지 메뉴" className="-mx-[18px] overflow-x-auto px-[18px] [scrollbar-width:none] md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden">
-      <ul className="flex gap-2 md:flex-col md:gap-2">
+    <nav aria-label="마이페이지 메뉴" className="-mx-[18px] overflow-x-auto pl-[18px] [scrollbar-width:none] md:mx-0 md:pl-0 [&::-webkit-scrollbar]:hidden">
+      {/* iOS Safari는 옆으로 넘기는 칸의 오른쪽 안쪽 여백을 무시해서, 끝에 빈 칸(10px + 간격 8px = 18px)을 둔다 */}
+      <ul className="flex gap-2 after:w-2.5 after:shrink-0 after:content-[''] md:flex-col md:gap-2 md:after:hidden">
         {mypageLinks.map(({ href, label, icon: Icon }) => {
           const active = href === "/mypage" ? pathname === href : pathname.startsWith(href);
           return (
