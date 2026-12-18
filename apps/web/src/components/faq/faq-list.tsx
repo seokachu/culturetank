@@ -72,21 +72,20 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
             {list.map((f) => (
               <AccordionItem key={f.id} value={`faq-${f.id}`} id={`faq-${f.id}`} className="box overflow-hidden border-b has-[[data-slot=accordion-trigger]:focus-visible]:focus-pop">
                 <AccordionTrigger className="rounded-none px-5 py-5 text-lg font-bold hover:bg-accent hover:text-accent-foreground hover:no-underline">
-                  <span className="flex items-center gap-3">
-                    <span className="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-[#111] bg-pop-yellow font-heading font-normal text-[#111]" aria-hidden>
+                  {/* 모바일: 분류 배지를 위에 두고 Q를 질문 첫 줄에 맞춘다. sm 이상: Q·배지·질문 한 줄 */}
+                  <span className="grid grid-cols-[auto_1fr] items-start gap-x-3 gap-y-2 text-left sm:flex sm:items-center">
+                    <Badge className={cn("col-start-2 border-[#111] text-[#111] sm:order-2", faqCategoryColor[f.category])}>{faqCategoryLabel[f.category]}</Badge>
+                    <span className="row-start-2 flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-[#111] bg-pop-yellow font-heading font-normal text-[#111] sm:order-1" aria-hidden>
                       Q
                     </span>
-                    <span className="flex flex-col items-start gap-1.5 sm:flex-row sm:items-center sm:gap-3">
-                      <Badge className={cn("border-[#111] text-[#111]", faqCategoryColor[f.category])}>{faqCategoryLabel[f.category]}</Badge>
-                      <span>{f.question}</span>
-                    </span>
+                    <span className="row-start-2 mt-1 leading-snug sm:order-3 sm:mt-0">{f.question}</span>
                   </span>
                 </AccordionTrigger>
                 <AccordionContent className="flex gap-3 border-t p-5 text-base leading-relaxed">
                   <span className="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-[#111] bg-pop-pink font-heading text-[#111]" aria-hidden>
                     A
                   </span>
-                  <p>{f.answer}</p>
+                  <p className="mt-[3px]">{f.answer}</p>
                 </AccordionContent>
               </AccordionItem>
             ))}
