@@ -33,6 +33,11 @@ function subscribe(cb: () => void) {
   if (!started) {
     started = true;
     void load();
+    // 다른 창(앱의 다른 탭)에서 로그인·로그아웃했을 수 있으니, 화면이 다시 보이면 새로 확인한다
+    const again = () => document.visibilityState === "visible" && void load();
+    window.addEventListener("focus", again);
+    window.addEventListener("pageshow", again);
+    document.addEventListener("visibilitychange", again);
   }
   return () => listeners.delete(cb);
 }
