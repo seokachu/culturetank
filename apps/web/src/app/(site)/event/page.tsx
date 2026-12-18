@@ -6,7 +6,7 @@ import { PageBody, PageHeader } from "@/components/common/page-header";
 import { Pagination } from "@/components/common/pagination";
 import { EmptyState } from "@/components/common/empty-state";
 import { EventCard } from "@/components/event/event-card";
-import { Skeleton } from "@/components/ui/skeleton";
+import { EventListSkeleton } from "@/components/common/skeletons";
 import { pageEvents } from "@/server/services/events";
 import type { EventStatus } from "@/lib/dates";
 import { cn } from "@/lib/utils";
@@ -73,23 +73,13 @@ async function EventList({ searchParams }: { searchParams: PageProps<"/event">["
   );
 }
 
-function ListSkeleton() {
-  return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {[0, 1, 2].map((i) => (
-        <Skeleton key={i} className="h-[480px] rounded-3xl border" />
-      ))}
-    </div>
-  );
-}
-
 // SCR-021 행사소식 목록 (FN-040)
 export default function EventPage({ searchParams }: PageProps<"/event">) {
   return (
     <>
       <PageHeader title="행사소식" description="문화비축기지에서 열리는 공연·전시·장터를 확인하세요." crumbs={[{ label: "공원소식" }, { label: "행사소식" }]} />
       <PageBody>
-        <Suspense fallback={<ListSkeleton />}>
+        <Suspense fallback={<EventListSkeleton />}>
           <EventList searchParams={searchParams} />
         </Suspense>
       </PageBody>

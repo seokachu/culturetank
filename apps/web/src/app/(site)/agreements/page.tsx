@@ -63,7 +63,7 @@ export default function AgreementsPage({ searchParams }: PageProps<"/agreements"
         fallback={
           <div className="mt-8 space-y-4" aria-hidden>
             <Skeleton className="h-[123px] rounded-2xl" />
-            <Skeleton className="h-14 rounded-full" />
+            <Skeleton delay={2} className="h-14 bg-pop-yellow" />
           </div>
         }
       >

@@ -9,7 +9,7 @@ import { PinBadge } from "@/components/common/pin-badge";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
+import { NoticeListSkeleton } from "@/components/common/skeletons";
 import { dotDate } from "@/lib/dates";
 import { listNotices, NOTICE_PAGE_SIZE } from "@/server/services/notices";
 import { pageMetadata } from "@/lib/seo";
@@ -96,7 +96,7 @@ export default function NoticePage({ searchParams }: PageProps<"/notice">) {
     <>
       <PageHeader title="공지사항" crumbs={[{ label: "알림마당" }, { label: "공지사항" }]} />
       <PageBody>
-        <Suspense fallback={<Skeleton className="h-80 w-full" />}>
+        <Suspense fallback={<NoticeListSkeleton />}>
           <NoticeList searchParams={searchParams} />
         </Suspense>
       </PageBody>

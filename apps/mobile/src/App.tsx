@@ -1,5 +1,5 @@
 import { type ComponentRef, useCallback, useEffect, useRef, useState } from "react";
-import { Animated, AppState, Image, Linking, Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import { AccessibilityInfo, Animated, AppState, Easing, Image, Linking, Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import NetInfo from "@react-native-community/netinfo";
 import { StatusBar } from "expo-status-bar";
 import * as SplashScreen from "expo-splash-screen";
@@ -159,24 +159,74 @@ function Main() {
   );
 }
 
-/** 새 탭의 첫 응답을 기다리는 동안의 스켈레톤. 페이지가 보이기 시작하면 웹의 스켈레톤이 이어받는다 */
+/** 새 탭의 첫 응답을 기다리는 동안의 팝 스켈레톤(웹 pop.css .bone과 같은 모양). 페이지가 보이면 웹 스켈레톤이 이어받는다 */
 function Waiting() {
-  const pulse = useRef(new Animated.Value(1)).current;
+  const sweep = useRef(new Animated.Value(0)).current;
+  const bob = useRef(new Animated.Value(0)).current;
   useEffect(() => {
-    const step = (toValue: number) => Animated.timing(pulse, { toValue, duration: 1000, useNativeDriver: true });
-    const loop = Animated.loop(Animated.sequence([step(0.5), step(1)]));
-    loop.start();
-    return () => loop.stop();
-  }, [pulse]);
+    let loops: Animated.CompositeAnimation[] = [];
+    AccessibilityInfo.isReduceMotionEnabled().then((reduce) => {
+      if (reduce) return;
+      loops = [
+        Animated.loop(Animated.timing(sweep, { toValue: 1, duration: 1400, easing: Easing.bezier(0.5, 0, 0.3, 1), useNativeDriver: true })),
+        Animated.loop(
+          Animated.sequence([
+            Animated.timing(bob, { toValue: 1, duration: 500, easing: Easing.inOut(Easing.quad), useNativeDriver: true }),
+            Animated.timing(bob, { toValue: 0, duration: 500, easing: Easing.inOut(Easing.quad), useNativeDriver: true }),
+          ]),
+        ),
+      ];
+      loops.forEach((l) => l.start());
+    });
+    return () => loops.forEach((l) => l.stop());
+  }, [sweep, bob]);
+  const bone = (style: object, bg?: string) => <Bone sweep={sweep} style={style} bg={bg} />;
   return (
     <SafeAreaView edges={["top"]} style={[StyleSheet.absoluteFill, { backgroundColor: colors.bg }]} pointerEvents="none" accessibilityRole="progressbar" accessibilityLabel="불러오는 중">
-      <Animated.View style={[styles.waiting, { opacity: pulse }]}>
-        <View style={[styles.bone, { height: 64, borderRadius: 999 }]} />
-        <View style={[styles.bone, { height: 48, width: "55%", marginTop: 24 }]} />
-        <View style={[styles.bone, { height: 20, width: "80%" }]} />
-        <View style={[styles.bone, { height: 240, borderRadius: 24, marginTop: 16 }]} />
-      </Animated.View>
+      <View style={styles.waiting}>
+        <View style={styles.waitTop}>
+          {bone({ height: 30, width: 140 })}
+          <Animated.View
+            style={[
+              styles.tank,
+              { transform: [{ translateY: bob.interpolate({ inputRange: [0, 1], outputRange: [0, -6] }) }, { rotate: bob.interpolate({ inputRange: [0, 1], outputRange: ["0deg", "-6deg"] }) }] },
+            ]}
+          >
+            <View style={styles.tankBar} />
+          </Animated.View>
+        </View>
+        <View style={styles.hero}>
+          {bone({ height: 30, width: "70%" }, ON_COLOR)}
+          {bone({ height: 18, width: "90%" }, ON_COLOR)}
+          {bone({ height: 18, width: "60%" }, ON_COLOR)}
+        </View>
+        {bone({ height: 18 })}
+        {bone({ height: 18, width: "75%" })}
+        <View style={styles.chips}>
+          {bone({ flex: 1, height: 34 }, "#2fc9ae")}
+          {bone({ flex: 1, height: 34 }, "#ffd83d")}
+          {bone({ flex: 1, height: 34 }, "#5b8cff")}
+        </View>
+      </View>
     </SafeAreaView>
+  );
+}
+
+const ON_COLOR = "rgba(255,255,255,0.55)";
+const SWEEP_W = 160;
+
+/** 검정 테두리 알약 위로 노란 빛이 지나간다 */
+function Bone({ sweep, style, bg = "#f1e9d8" }: { sweep: Animated.Value; style: object; bg?: string }) {
+  const [w, setW] = useState(0);
+  return (
+    <View style={[styles.bone, { backgroundColor: bg }, style]} onLayout={(e) => setW(e.nativeEvent.layout.width)}>
+      {w > 0 && (
+        <Animated.View style={[styles.sweep, { transform: [{ translateX: sweep.interpolate({ inputRange: [0, 1], outputRange: [-SWEEP_W, w] }) }] }]}>
+          <View style={{ flex: 3, backgroundColor: "rgba(255,216,61,0.9)" }} />
+          <View style={{ flex: 1, backgroundColor: "rgba(255,255,255,0.85)" }} />
+        </Animated.View>
+      )}
+    </View>
   );
 }
 
@@ -185,7 +235,13 @@ const styles = StyleSheet.create({
   offline: { alignItems: "center", justifyContent: "center", gap: 8, padding: 24 },
   splash: { width: 160, height: 160, resizeMode: "contain" },
   waiting: { padding: 18, gap: 12 },
-  bone: { backgroundColor: "#e8e2d5", borderRadius: 12 },
+  waitTop: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 8 },
+  tank: { width: 50, height: 50, borderRadius: 25, borderWidth: 3, borderColor: "#111", backgroundColor: "#ffd83d", shadowColor: "#111", shadowOffset: { width: 3, height: 3 }, shadowOpacity: 1, shadowRadius: 0, elevation: 3 },
+  tankBar: { position: "absolute", left: 8, right: 8, top: 10, height: 7, borderRadius: 4, backgroundColor: "#111" },
+  hero: { gap: 10, padding: 18, marginBottom: 6, borderWidth: 3, borderColor: "#111", borderRadius: 24, backgroundColor: "#ff6f9c", shadowColor: "#111", shadowOffset: { width: 5, height: 5 }, shadowOpacity: 1, shadowRadius: 0, elevation: 4 },
+  chips: { flexDirection: "row", gap: 8, marginTop: 8 },
+  bone: { overflow: "hidden", borderWidth: 2.5, borderColor: "#111", borderRadius: 999 },
+  sweep: { position: "absolute", top: 0, bottom: 0, left: 0, width: SWEEP_W, flexDirection: "row", opacity: 0.9 },
   offlineTitle: { fontSize: 18, fontWeight: "700" },
   retry: { marginTop: 12, backgroundColor: BRAND, borderRadius: 999, paddingHorizontal: 20, paddingVertical: 10 },
   retryText: { color: "#fff", fontWeight: "700" },
