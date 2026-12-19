@@ -70,4 +70,4 @@ App Store Connect(앱 ID 6848823794)에 그대로 옮겨 적는 값들. 실제 �
 - [x] Apple 로그인이 들어간 빌드 5를 TestFlight에서 확인 (로그인·로그아웃·탈퇴, 2026-12-20)
 - [x] 스크린샷 5장
 - [ ] App Store Connect에 위 값 입력 후 심사 제출 (사용자)
-- [ ] Apple 로그인 회원 탈퇴 때 Apple 토큰 해지 (Apple 키 발급 필요, FN-072)
+- [ ] Apple 로그인 회원 탈퇴 때 Apple 연결 해지: 코드는 완성. `APPLE_KEY_ID`·`APPLE_PRIVATE_KEY`를 Vercel에 넣고 새 빌드(빌드 6)로 확인 (FN-072)

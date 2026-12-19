@@ -1,4 +1,5 @@
 import "server-only";
+import { revokeAppleToken } from "@/server/apple";
 import { db } from "@/server/db";
 import { AppError } from "@/server/errors";
 import type { CurrentUser } from "@/server/session";
@@ -75,7 +76,7 @@ export async function deleteAccount(user: CurrentUser) {
     if (admins <= 1) throw new AppError("CONFLICT", "마지막 관리자는 탈퇴할 수 없어요");
   }
   const files = await db.attachment.findMany({ where: { OR: [{ inquiry: { userId: user.id } }, { uploaderId: user.id, noticeId: null }] }, select: { storageKey: true } });
+  const apple = await db.account.findFirst({ where: { userId: user.id, provider: "apple" }, select: { refresh_token: true } });
   await db.user.delete({ where: { id: user.id } }); // Account·Session·관심·기기·문의는 Cascade
-  await Promise.all(files.map((f) => deleteObject(f.storageKey).catch(() => {})));
-  // TODO(FN-072-3): Apple 로그인 회원은 Apple 토큰 해지 API 호출 (Apple 키 발급 후)
+  await Promise.all([...files.map((f) => deleteObject(f.storageKey).catch(() => {})), apple?.refresh_token ? revokeAppleToken(apple.refresh_token) : null]);
 }

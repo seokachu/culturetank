@@ -4,6 +4,7 @@
 
 ## 2026-12-20
 
+- 앱: Apple로 로그인한 회원이 탈퇴하면 Apple 연결도 끊음 (App Store 가이드라인 5.1.1(v))
 - App Store 스크린샷 5장 ([app-store.md](app-store.md#5-스크린샷))
 
 ## 2026-12-19

@@ -5,12 +5,12 @@ import { postToApp } from "@/lib/app-bridge";
 
 // iOS 앱 안에서만 보이는 Apple 로그인 (FN-070). 버튼을 누르면 앱이 iOS의 Apple 로그인 창을 띄우고,
 // 받은 신분 토큰을 "tank:apple" 이벤트로 돌려준다 (apps/mobile src/App.tsx)
-type AppleResult = { identityToken?: string; name?: string; error?: "canceled" | "failed" };
+type AppleResult = { identityToken?: string; name?: string; authorizationCode?: string; error?: "canceled" | "failed" };
 
 const subscribe = () => () => {};
 const inIosApp = () => /CultureTankApp/.test(navigator.userAgent) && /iPhone|iPad/.test(navigator.userAgent);
 
-export function AppleAppLogin({ login, children }: { login: (identityToken: string, name: string) => Promise<void>; children: React.ReactNode }) {
+export function AppleAppLogin({ login, children }: { login: (identityToken: string, name: string, authorizationCode: string) => Promise<void>; children: React.ReactNode }) {
   const show = useSyncExternalStore(subscribe, inIosApp, () => false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -24,7 +24,7 @@ export function AppleAppLogin({ login, children }: { login: (identityToken: stri
         return;
       }
       try {
-        await login(r.identityToken, r.name ?? "");
+        await login(r.identityToken, r.name ?? "", r.authorizationCode ?? "");
       } catch (err) {
         // 로그인에 성공하면 서버가 다음 화면으로 보내며 이 오류(NEXT_REDIRECT)를 던진다
         if (err instanceof Error && err.message.includes("NEXT_REDIRECT")) throw err;

@@ -85,9 +85,9 @@ async function LoginButtons({ searchParams }: { searchParams: PageProps<"/login"
         })}
         {!social.includes("apple") && (
           <AppleAppLogin
-            login={async (identityToken: string, name: string) => {
+            login={async (identityToken: string, name: string, authorizationCode: string) => {
               "use server";
-              await signIn("apple-app", { identityToken, name, redirectTo });
+              await signIn("apple-app", { identityToken, name, authorizationCode, redirectTo });
             }}
           >
             <AppleIcon />
