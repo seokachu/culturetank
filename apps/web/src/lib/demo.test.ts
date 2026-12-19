@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isDemoEmail, maskName, maskText, DEMO_EMAIL } from "./demo";
+import { DEMO_EMAIL, demoGetInquiry, demoListInquiries, isDemoEmail } from "./demo";
 
 describe("관리자 체험 (FN-099)", () => {
   it("체험 계정 이메일만 알아본다", () => {
@@ -7,14 +7,13 @@ describe("관리자 체험 (FN-099)", () => {
     expect(isDemoEmail("someone@example.com")).toBe(false);
     expect(isDemoEmail(null)).toBe(false);
   });
-  it("이름은 첫 글자만 남긴다", () => {
-    expect(maskName("박서영")).toBe("박**");
-    expect(maskName("seo")).toBe("s**");
+  it("예시 문의를 상태·분류로 거른다", () => {
+    expect(demoListInquiries().total).toBe(3);
+    expect(demoListInquiries({ status: "RECEIVED" }).items.every((q) => q.status === "RECEIVED")).toBe(true);
+    expect(demoListInquiries({ status: "RECEIVED", category: "FACILITY" }).items).toEqual([]);
   });
-  it("글 속 이메일과 전화번호를 가린다", () => {
-    expect(maskText("연락은 hong.gil@example.co.kr 로")).toBe("연락은 ***@*** 로");
-    expect(maskText("010-1234-5678로 전화")).toBe("010-****-****로 전화");
-    expect(maskText("02 376 8420")).toBe("02-****-****");
-    expect(maskText("2026년 12월 행사")).toBe("2026년 12월 행사");
+  it("없는 예시 문의는 null", () => {
+    expect(demoGetInquiry(1)?.id).toBe(1);
+    expect(demoGetInquiry(999)).toBeNull();
   });
 });

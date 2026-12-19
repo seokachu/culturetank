@@ -28,7 +28,7 @@ async function DemoBanner() {
   if (!admin?.demo) return null;
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-[#111] bg-pop-yellow px-4 py-3 text-[#111]">
-      <p className="flex-1 font-bold">관리자 화면 체험 중이에요. 마음껏 눌러 보세요, 저장은 되지 않아요. 문의한 분의 개인정보는 가려서 보여 드려요.</p>
+      <p className="flex-1 font-bold">관리자 화면 체험 중이에요. 마음껏 눌러 보세요, 저장은 되지 않아요. 문의는 지어낸 예시예요.</p>
       <DemoExit />
     </div>
   );

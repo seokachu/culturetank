@@ -7,7 +7,7 @@ import { Pagination } from "@/components/common/pagination";
 import { dotDate } from "@/lib/dates";
 import { inquiryCategoryKeys, inquiryCategoryLabel, type InquiryCategoryKey, type InquiryStatusKey } from "@/lib/labels";
 import { pageAdmin } from "@/server/page-auth";
-import { maskName, maskText } from "@/lib/demo";
+import { demoListInquiries } from "@/lib/demo";
 import { adminListInquiries } from "@/server/services/inquiries";
 
 export const metadata: Metadata = { title: "문의 관리" };
@@ -20,7 +20,8 @@ export default async function AdminInquiryPage({ searchParams }: PageProps<"/adm
   const status = sp.status === "RECEIVED" || sp.status === "ANSWERED" ? (sp.status as InquiryStatusKey) : undefined;
   const category = inquiryCategoryKeys.includes(sp.category as InquiryCategoryKey) ? (sp.category as InquiryCategoryKey) : undefined;
   const page = Math.max(1, Number(sp.page) || 1);
-  const { items, total, pageSize } = await adminListInquiries({ status, category, page });
+  // FN-099 체험 계정에는 실제 문의 대신 예시 문의를 보여 준다
+  const { items, total, pageSize } = admin.demo ? demoListInquiries({ status, category }) : await adminListInquiries({ status, category, page });
   const qs = (p: number) => `/admin/inquiry?${new URLSearchParams({ ...(status && { status }), ...(category && { category }), page: String(p) })}`;
 
   return (
@@ -47,10 +48,10 @@ export default async function AdminInquiryPage({ searchParams }: PageProps<"/adm
                 <td className="p-3 text-muted-foreground">{inquiryCategoryLabel[q.category]}</td>
                 <td className="p-3">
                   <Link href={`/admin/inquiry/${q.id}`} className="hover:text-brand">
-                    {admin.demo ? maskText(q.title) : q.title}
+                    {q.title}
                   </Link>
                 </td>
-                <td className="truncate p-3">{admin.demo ? maskName(q.author) : q.author}</td>
+                <td className="truncate p-3">{q.author}</td>
                 <td className="p-3 tabular-nums">{dotDate(q.date)}</td>
               </tr>
             ))}
