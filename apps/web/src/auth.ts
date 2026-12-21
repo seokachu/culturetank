@@ -7,7 +7,7 @@ import Kakao from "next-auth/providers/kakao";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import { db } from "@/server/db";
 import { DEMO_EMAIL } from "@/lib/demo";
-import { upsertAppleUser, verifyAppleToken } from "@/server/apple";
+import { exchangeAppleCode, upsertAppleUser, verifyAppleToken } from "@/server/apple";
 
 // ADR-0003 소셜 로그인. 키가 설정된 제공자만 켠다.
 const providers: Provider[] = [];
@@ -57,11 +57,12 @@ providers.push(
   Credentials({
     id: "apple-app",
     name: "Apple",
-    credentials: { identityToken: {}, name: {} },
+    credentials: { identityToken: {}, name: {}, authorizationCode: {} },
     async authorize(credentials) {
       const token = credentials?.identityToken;
       const identity = typeof token === "string" ? await verifyAppleToken(token) : null;
-      return identity ? upsertAppleUser(identity, credentials?.name) : null;
+      if (!identity) return null;
+      return upsertAppleUser(identity, credentials?.name, await exchangeAppleCode(credentials?.authorizationCode, identity.sub));
     },
   }),
 );
