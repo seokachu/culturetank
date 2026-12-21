@@ -15,7 +15,7 @@ import "./home.css";
 
 const panels = [
   { code: "T0", name: "문화마당", image: "/images/tank_t0.svg", bg: "pink", lid: "yellow", out: "축제 한가득!", sticker: ["장터도", "열려요"] },
-  { code: "T3", name: "탱크원형", image: "/images/info_4.jpg", bg: "mint", lid: "orange", out: "석유는 이제 없어요", sticker: ["옛날", "그대로"] },
+  { code: "T3", name: "탱크원형", image: "/images/tank_t3.svg", bg: "mint", lid: "orange", out: "석유는 이제 없어요", sticker: ["옛날", "그대로"] },
   { code: "T6", name: "커뮤니티센터", image: "/images/terrace_2_big.jpg", bg: "blue", lid: "pink", out: "커피 한 잔 어때요", sticker: ["카페", "있어요"] },
 ];
 
