@@ -10,13 +10,13 @@ import { facilities } from "@/lib/content";
 
 // 바탕 그림과 같은 좌표: x·y는 원의 중심, d는 지름
 const layout: Record<string, { x: number; y: number; d: number }> = {
-  T0: { x: 364, y: 284, d: 86 },
-  T1: { x: 192, y: 196, d: 60 },
-  T2: { x: 240, y: 141, d: 64 },
-  T3: { x: 312, y: 119, d: 62 },
-  T4: { x: 381, y: 139, d: 62 },
-  T5: { x: 449, y: 152, d: 62 },
-  T6: { x: 285, y: 211, d: 64 },
+  T0: { x: 370, y: 278, d: 86 },
+  T1: { x: 188, y: 214, d: 62 },
+  T2: { x: 232, y: 142, d: 62 },
+  T3: { x: 308, y: 112, d: 62 },
+  T4: { x: 386, y: 116, d: 62 },
+  T5: { x: 456, y: 160, d: 62 },
+  T6: { x: 276, y: 236, d: 64 },
 };
 const { x: X, y: Y, w: W, h: H } = PARK_VIEW;
 

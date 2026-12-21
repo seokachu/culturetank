@@ -7,7 +7,7 @@ type Crumb = { label: string; href?: string };
 
 // 대메뉴마다 면 색과 탱크 사진이 다르다 (docs/04 1장)
 const look: Record<string, { bg: string; lid: string; image: string }> = {
-  공원소개: { bg: "bg-pop-pink", lid: "yellow", image: "/images/terrace_1_big.jpg" },
+  공원소개: { bg: "bg-pop-pink", lid: "yellow", image: "/images/tank_t2.jpg" },
   공원소식: { bg: "bg-pop-blue", lid: "orange", image: "/images/tank_t6_wall.jpg" },
   알림마당: { bg: "bg-pop-mint", lid: "pink", image: "/images/terrace_6_big.jpg" },
 };
