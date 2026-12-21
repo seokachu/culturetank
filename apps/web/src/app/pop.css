@@ -367,12 +367,8 @@ a:hover > .sticker {
   .park-ground .minor {
     display: none;
   }
-  .park-ground .gate rect {
-    x: 254px;
-    width: 84px;
-  }
   .park-ground .gate text {
-    transform: translate(-8px, 1px);
+    transform: translateY(1px);
   }
 }
 

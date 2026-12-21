@@ -62,10 +62,10 @@ export const siteJsonLd = {
   description: SITE_DESCRIPTION,
   url: abs("/"),
   inLanguage: "ko",
-  about: { ...place, isAccessibleForFree: true, image: abs("/images/info_1.jpg") },
+  about: { ...place, isAccessibleForFree: true, image: abs("/images/terrace_2_big.jpg") },
 };
 
-export const placeJsonLd = { "@context": "https://schema.org", ...place, isAccessibleForFree: true, image: abs("/images/info_1.jpg") };
+export const placeJsonLd = { "@context": "https://schema.org", ...place, isAccessibleForFree: true, image: abs("/images/terrace_2_big.jpg") };
 
 export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
   return {

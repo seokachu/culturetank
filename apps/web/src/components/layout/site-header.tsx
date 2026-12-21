@@ -3,6 +3,7 @@ import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DesktopNav } from "@/components/layout/desktop-nav";
 import { MobileMenu } from "@/components/layout/mobile-menu";
+import { SiteName } from "@/components/layout/site-name";
 import { UserNav } from "@/components/layout/user-nav";
 import "./site-header.css";
 
@@ -11,7 +12,7 @@ export function SiteHeader() {
   return (
     <header data-site-header>
       <Link href="/" data-logo>
-        문화비축기지
+        <SiteName />
       </Link>
       <DesktopNav />
       <div data-tools>
