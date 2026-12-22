@@ -4,6 +4,6 @@
 **/.next
 **/.git
 .vercel
-docs
+/docs
 apps/mobile
 apps/web/public/v1

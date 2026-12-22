@@ -1,0 +1,441 @@
+/* 문화비축기지 기능명세서 — 사이트와 같은 팝 테마 (docs/04-design-system.md). 다크 모드는 쓰지 않는다 */
+
+:root {
+  color-scheme: only light;
+  --pop-yellow: #ffd83d;
+  --pop-pink: #ff6f9c;
+  --pop-blue: #5b8cff;
+  --pop-mint: #2fc9ae;
+  --pop-orange: #ff8a3d;
+  --bg: #fffaf0;
+  --card: #ffffff;
+  --cream: #fff1c9;
+  --ink: #111111;
+  --muted: #5c564c;
+  --brand: #ac0b3d;
+  --line: #111111;
+  --soft-line: #e6dcc6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--pop-yellow);
+}
+
+.wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+}
+
+/* ---------- 상단 ---------- */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 18px 0;
+  margin-bottom: 44px;
+  border-bottom: 3px solid var(--line);
+}
+.top .brand {
+  font-family: "Black Han Sans", sans-serif;
+  font-size: 20px;
+  color: var(--brand);
+  text-decoration: none;
+}
+.top nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.top nav a {
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  padding: 3px 12px;
+}
+.top nav a:hover {
+  background: var(--pop-yellow);
+}
+
+/* ---------- 헤더 ---------- */
+header.doc h1 {
+  font-family: "Black Han Sans", sans-serif;
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.25;
+}
+header.doc h1 mark {
+  background: var(--pop-yellow);
+  border: 3px solid var(--line);
+  border-radius: 8px;
+  padding: 0 8px;
+}
+header.doc .sub {
+  display: inline-block;
+  margin-top: 14px;
+  font-weight: 700;
+  font-size: 14px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--pop-mint);
+  padding: 2px 12px;
+}
+header.doc .desc {
+  color: var(--muted);
+  margin-top: 14px;
+  max-width: 660px;
+}
+
+/* ---------- 메타 ---------- */
+.meta {
+  margin-top: 28px;
+  border: 3px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 5px 5px 0 var(--line);
+  padding: 16px 20px;
+  font-size: 14.5px;
+}
+.meta div {
+  display: flex;
+  gap: 12px;
+  padding: 3px 0;
+}
+.meta dt {
+  color: var(--muted);
+  min-width: 80px;
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+/* ---------- 카드 ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-top: 36px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 3px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 5px 5px 0 var(--line);
+  padding: 22px;
+  text-decoration: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+a.card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--line);
+}
+.card.yellow { background: var(--pop-yellow); }
+.card h2 {
+  font-size: 20px;
+  line-height: 1.4;
+}
+.card p {
+  font-size: 14.5px;
+  flex: 1;
+}
+.card .labels {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.card .more {
+  font-weight: 700;
+  font-size: 14.5px;
+}
+.card .links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.card .links a {
+  text-decoration: none;
+}
+.card .links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- 배지 ---------- */
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.6;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  padding: 0 9px;
+  white-space: nowrap;
+}
+.badge.current { background: var(--pop-mint); }
+.badge.pink { background: var(--pop-pink); }
+.badge.blue { background: var(--pop-blue); }
+.badge.orange { background: var(--pop-orange); }
+.badge.yellow { background: var(--pop-yellow); }
+
+/* ---------- 목차 ---------- */
+.toc {
+  margin-top: 32px;
+  border: 3px solid var(--line);
+  border-radius: 16px;
+  background: var(--cream);
+  padding: 18px 24px;
+}
+.toc strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+.toc ol {
+  padding-left: 22px;
+  columns: 2;
+  column-gap: 40px;
+}
+.toc li {
+  margin: 3px 0;
+  break-inside: avoid;
+}
+.toc a {
+  text-decoration: none;
+}
+.toc a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- 본문 ---------- */
+section {
+  margin-top: 60px;
+  scroll-margin-top: 16px;
+}
+section > h2 {
+  font-family: "Black Han Sans", sans-serif;
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.35;
+  margin-bottom: 18px;
+}
+section > h2 .no {
+  display: inline-block;
+  min-width: 36px;
+  margin-right: 10px;
+  text-align: center;
+  border: 3px solid var(--line);
+  border-radius: 8px;
+  background: var(--pop-yellow);
+  font-size: 20px;
+  line-height: 1.5;
+}
+section h3 {
+  font-size: 18px;
+  margin: 30px 0 10px;
+}
+section p {
+  margin: 10px 0;
+}
+section ul,
+section ol {
+  padding-left: 22px;
+  margin: 10px 0;
+}
+section li {
+  margin: 4px 0;
+}
+.muted {
+  color: var(--muted);
+}
+
+/* ---------- 표 ---------- */
+.tablewrap {
+  overflow-x: auto;
+  margin: 14px 0;
+  border: 3px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  min-width: 540px;
+}
+th,
+td {
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--soft-line);
+  vertical-align: top;
+}
+th {
+  background: var(--cream);
+  border-bottom: 2px solid var(--line);
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+tr:last-child td {
+  border-bottom: none;
+}
+td.num,
+th.num {
+  white-space: nowrap;
+}
+
+/* ---------- 기능 항목 ---------- */
+.fr {
+  border: 3px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  padding: 16px 20px;
+  margin: 14px 0;
+}
+.fr h4 {
+  font-size: 16.5px;
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+.fr-id {
+  display: inline-block;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  border: 2px solid var(--line);
+  border-radius: 6px;
+  background: var(--pop-yellow);
+  padding: 0 7px;
+  margin-right: 8px;
+  vertical-align: 2px;
+}
+.fr .who {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-left: 4px;
+}
+.fr ul {
+  margin: 0;
+}
+
+/* ---------- 코드 · 흐름 ---------- */
+code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.86em;
+  background: var(--cream);
+  border: 1px solid var(--soft-line);
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+.fr-id code,
+th code {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+pre.flow {
+  border: 3px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  padding: 18px 22px;
+  overflow-x: auto;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13.5px;
+  line-height: 1.85;
+  margin: 14px 0;
+}
+
+/* ---------- 안내 ---------- */
+.note {
+  border: 3px solid var(--line);
+  border-radius: 16px;
+  background: var(--cream);
+  padding: 14px 18px;
+  margin: 16px 0;
+  font-size: 14.5px;
+}
+
+/* ---------- 푸터 ---------- */
+footer.doc {
+  margin-top: 72px;
+  padding-top: 18px;
+  border-top: 3px solid var(--line);
+  color: var(--muted);
+  font-size: 13.5px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+footer.doc a {
+  color: var(--brand);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 640px) {
+  header.doc h1 {
+    font-size: 31px;
+  }
+  section > h2 {
+    font-size: 22px;
+  }
+  .toc ol {
+    columns: 1;
+  }
+  .fr {
+    padding: 14px 16px;
+  }
+  /* 좁은 화면에서는 표를 옆으로 밀지 않고 칸 안에서 줄을 바꾼다 */
+  table {
+    min-width: 0;
+    font-size: 14px;
+  }
+  th,
+  td {
+    padding: 9px 10px;
+  }
+  td code {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .card { transition: none; }
+}

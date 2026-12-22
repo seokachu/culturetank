@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
   // 왼쪽 아래는 "v1 보기" 버튼 자리 (FN-003)
   devIndicators: { position: "bottom-right" },
   partialPrefetching: true,
+  // /docs 라우트가 다시 만들어질 때 읽는 HTML (src/app/docs/route.ts)
+  outputFileTracingIncludes: { "/docs": ["./src/app/docs/index.html"] },
   turbopack: {
     rules: {
       "*.css": {
