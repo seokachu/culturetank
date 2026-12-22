@@ -32,6 +32,13 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/v1/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }];
   },
+  // 기능명세서(public/docs)를 /docs 로 연다
+  async rewrites() {
+    return [
+      { source: "/docs", destination: "/docs/index.html" },
+      { source: "/docs/", destination: "/docs/index.html" },
+    ];
+  },
   async redirects() {
     return Object.entries(legacyPages).map(([file, destination]) => ({
       source: `/${file}`,

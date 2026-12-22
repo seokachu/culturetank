@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>문화비축기지 기능명세서 v2 (현행)</title>
+  <meta name="description" content="문화비축기지 리뉴얼 v2의 화면별 기능, 권한, 예외 처리, API, 데이터 구조" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap" />
+  <link rel="stylesheet" href="/docs/docs.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="/docs">문화비축기지 Docs</a>
+      <nav>
+        <a href="/docs">← 문서 목록</a>
+        <a href="/">서비스로 이동</a>
+      </nav>
+    </div>
+
+    <header class="doc">
+      <h1>기능명세서 <mark>v2</mark></h1>
+      <p class="sub">현행 · 배포된 화면 기준</p>
+      <p class="desc">
+        문화비축기지 리뉴얼 v2의 화면별 기능, 권한, 예외 처리를 정리했습니다.
+        기능 ID(<code>FN-</code>)는 저장소의 기획 문서와 같은 번호를 씁니다.
+      </p>
+
+      <dl class="meta">
+        <div><dt>문서 버전</dt><dd>v2 (현행)</dd></div>
+        <div><dt>기준일</dt><dd>2026-12-22</dd></div>
+        <div><dt>범위</dt><dd>웹 <code>apps/web</code> · iOS 앱 <code>apps/mobile</code></dd></div>
+        <div><dt>원본 문서</dt><dd><code>docs/02-prd.md</code> · <code>03-ia.md</code> · <code>05-feature-spec.md</code> · <code>06-api-spec.md</code> · <code>07-erd.md</code></dd></div>
+      </dl>
+    </header>
+
+    <nav class="toc" aria-label="목차">
+      <strong>목차</strong>
+      <ol>
+        <li><a href="#s1">배경과 목표</a></li>
+        <li><a href="#s2">시스템 구성과 기술 스택</a></li>
+        <li><a href="#s3">권한과 공통 규칙</a></li>
+        <li><a href="#s4">화면 구성</a></li>
+        <li><a href="#s5">기능 명세</a></li>
+        <li><a href="#s6">API</a></li>
+        <li><a href="#s7">데이터</a></li>
+        <li><a href="#s8">범위 제외</a></li>
+      </ol>
+    </nav>
+
+    <main>
+
+      <section id="s1">
+        <h2><span class="no">1</span>배경과 목표</h2>
+        <p>
+          v1(2021)은 원본 사이트의 정보 구조와 디자인을 다시 짰지만, 모바일에서 볼 수 없었고
+          검색·공지·문의는 화면만 있었습니다. v2는 Next.js와 직접 만든 백엔드로 다시 만들어
+          모바일에서 실제로 쓸 수 있는 공원 안내 서비스로 바꿨습니다.
+        </p>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr><th>목표</th><th>기준</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>모바일에서 모든 페이지 이용</td><td>360px~1440px에서 가로 스크롤 없음</td></tr>
+              <tr><td>화면만 있던 기능을 실제로 동작</td><td>공지·행사·FAQ 조회와 검색, 문의 등록과 답변이 DB와 연결</td></tr>
+              <tr><td>누구나 쓸 수 있는 화면</td><td>키보드만으로 모든 메뉴와 폼 사용</td></tr>
+              <tr><td>코드 수정 없이 콘텐츠 운영</td><td>공지·행사·FAQ를 관리자 화면에서 등록·수정·삭제</td></tr>
+              <tr><td>웹과 앱에서 같은 경험</td><td>iOS 웹뷰 앱에서 로그인 유지, 주요 화면 동작</td></tr>
+              <tr><td>과정을 남기기</td><td>v1 ↔ v2 전환 버튼, 결정 기록(ADR)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="s2">
+        <h2><span class="no">2</span>시스템 구성과 기술 스택</h2>
+        <h3>2.1 저장소 구조</h3>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr><th>폴더</th><th>역할</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>apps/web</code></td><td>웹 화면과 API (Next.js). Vercel 배포</td></tr>
+              <tr><td><code>apps/mobile</code></td><td>iOS 웹뷰 앱 "탱크산책" (Expo)</td></tr>
+              <tr><td><code>v1/</code></td><td>2021년 v1. 고치지 않고 <code>/v1/</code> 주소로 보관</td></tr>
+              <tr><td><code>docs/</code></td><td>PRD, IA, 디자인 시스템, 기능명세서, API 명세, ERD, ADR</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2.2 기술 스택</h3>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr><th>영역</th><th>사용</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>프론트엔드</td><td>Next.js 16 (App Router) · React 19 · TypeScript</td></tr>
+              <tr><td>스타일</td><td>Tailwind CSS v4 · shadcn/ui · Lucide 아이콘</td></tr>
+              <tr><td>백엔드</td><td>Next.js Route Handler + Prisma · PostgreSQL</td></tr>
+              <tr><td>인증</td><td>Auth.js 소셜 로그인 (카카오 · 구글 · 앱에서 Apple)</td></tr>
+              <tr><td>파일</td><td>Cloudflare R2</td></tr>
+              <tr><td>검증</td><td>Zod. 화면과 서버가 같은 스키마 사용</td></tr>
+              <tr><td>앱</td><td>Expo + react-native-webview, EAS 빌드</td></tr>
+              <tr><td>푸시</td><td>Expo 푸시 서비스</td></tr>
+              <tr><td>배포 · 예약 작업</td><td>Vercel · Vercel Cron</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2.3 예약 작업</h3>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr><th class="num">시각 (KST)</th><th>작업</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="num">매일 03:30</td><td>24시간 지나도 글에 연결되지 않은 첨부파일 삭제</td></tr>
+              <tr><td class="num">매일 05:00</td><td>서울시 문화행사 · 공연예술통합전산망 · 서울의 공원 새소식 가져오기</td></tr>
+              <tr><td class="num">매일 10:00</td><td>내일 시작하는 관심 행사 알림 발송</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="s3">
+        <h2><span class="no">3</span>권한과 공통 규칙</h2>
+        <h3>3.1 권한</h3>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr><th>권한</th><th>설명</th><th>구분</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>비회원</td><td>로그인하지 않은 방문자</td><td>세션 없음</td></tr>
+              <tr><td>회원</td><td>소셜 로그인한 사용자</td><td><code>role = USER</code></td></tr>
+              <tr><td>관리자</td><td>콘텐츠 등록·수정·삭제, 문의 답변</td><td><code>role = ADMIN</code>. DB에서 직접 지정</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3.2 공통 규칙</h3>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr><th>항목</th><th>규칙</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>날짜</td><td><code>YYYY.MM.DD</code>, 시간은 <code>HH:mm</code>. 날짜 계산은 모두 한국 시간 기준</td></tr>
+              <tr><td>목록</td><td>한 쪽 10개, 행사는 카드 9개. 쪽 번호는 <code>?page=</code>로 주소에 남김</td></tr>
+              <tr><td>로딩</td><td>목록은 화면 모양을 따라 그린 스켈레톤, 버튼은 로딩 표시와 중복 클릭 막기</td></tr>
+              <tr><td>에러</td><td>400 입력칸 아래 안내 · 401 로그인 화면 · 403 권한 없음 안내 · 404 화면 · 500 "잠시 후 다시 시도해 주세요"</td></tr>
+              <tr><td>요청 제한</td><td>문의 등록과 파일 업로드는 회원당 1시간 10회</td></tr>
+              <tr><td>화면 모드</td><td>밝은 화면 하나만 씀. OS가 다크 모드여도 같음</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="s4">
+        <h2><span class="no">4</span>화면 구성</h2>
+        <pre class="flow">메인 /
+ ├─ 공원소개   문화비축기지란 /about · 공원안내 /park-info · 공원전경 /gallery
+ │            오시는길 /directions · 리플렛 /leaflet
+ ├─ 공원소식   이용안내 /guide · 행사소식 /event → 행사 상세 /event/[id]
+ ├─ 알림마당   공지사항 /notice → 공지 상세 /notice/[id]
+ │            자주하는 질문 /faq · 문의하기 /inquiry/new (회원)
+ ├─ 통합 검색  /search?q=
+ ├─ 회원      로그인 /login → 마이페이지 /mypage
+ │            내 문의 · 관심 행사 · 알림 설정(앱)
+ └─ 관리자    /admin  대시보드 · 공지 · 행사 · FAQ · 문의</pre>
+
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr><th>구분</th><th>화면 수</th><th>화면</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>전체 공개</td><td class="num">18</td><td>메인, 공원소개 5개, 이용안내, 행사 목록·상세, 공지 목록·상세, FAQ, 통합 검색, 로그인, 개인정보 처리방침, 이용약관, 404, 오프라인 안내(앱)</td></tr>
+              <tr><td>회원</td><td class="num">6</td><td>문의하기, 마이페이지, 내 문의 목록·상세, 관심 행사, 알림 설정(앱)</td></tr>
+              <tr><td>관리자</td><td class="num">5</td><td>대시보드, 공지 관리, 행사 관리, FAQ 관리, 문의 관리</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>4.1 접근 흐름</h3>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr><th>상황</th><th>동작</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>비회원이 문의하기·마이페이지에 들어옴</td><td><code>/login?next=원래주소</code>로 보내고, 로그인 후 원래 화면으로 돌아감</td></tr>
+              <tr><td>회원이 관리자 화면에 들어옴</td><td>403 안내</td></tr>
+              <tr><td>비회원이 행사 관심 버튼을 누름</td><td>로그인 안내 후 로그인 화면으로</td></tr>
+              <tr><td>v1 옛 주소(<code>about.html</code> 등)로 들어옴</td><td>v2의 같은 화면으로 영구 이동(308)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="s5">
+        <h2><span class="no">5</span>기능 명세</h2>
+
+        <h3>5.1 공통</h3>
+        <article class="fr">
+          <h4><span class="fr-id">FN-001</span>헤더 · 모바일 메뉴</h4>
+          <ul>
+            <li>데스크톱은 대메뉴 3개에 마우스를 올리거나 포커스 후 ↓ 키로 서브메뉴를 엽니다. Esc로 닫으면 대메뉴로 포커스가 돌아갑니다.</li>
+            <li>대메뉴를 누르면 첫 번째 서브메뉴 화면으로 이동합니다.</li>
+            <li>모바일은 햄버거 버튼으로 전체 메뉴를 열고, 뒤쪽 스크롤을 막습니다.</li>
+            <li>현재 페이지 메뉴에 <code>aria-current="page"</code>를 붙입니다.</li>
+          </ul>
+        </article>
+        <article class="fr">
+          <h4><span class="fr-id">FN-002</span>통합 검색</h4>
+          <ul>
+            <li>공지·행사·FAQ의 제목과 본문에서 찾아 종류별로 최대 5개와 결과 수를 보여줍니다.</li>
+            <li>검색어는 앞뒤 공백을 빼고 2~50자입니다. 1자면 "2자 이상 입력해 주세요"를 보여줍니다.</li>
+            <li>결과가 없으면 자주하는 질문 바로가기를 보여줍니다.</li>
+          </ul>
+        </article>
+        <article class="fr">
+          <h4><span class="fr-id">FN-003</span>v1 보기 버튼</h4>
+          <ul>
+            <li>모든 화면 왼쪽 아래에 고정합니다. 누르면 같은 내용의 v1 페이지로, 없으면 <code>/v1/index.html</code>로 갑니다.</li>
+            <li>앱에서는 보이지 않습니다.</li>
+          </ul>
+        </article>
+
+        <h3>5.2 메인</h3>
+        <article class="fr">
+          <h4><span class="fr-id">FN-010</span>탱크 고르기 (T0~T6)</h4>
+          <ul>
+            <li>대표 탱크 3곳을 크게 보여주고, 아래에서 T0~T6을 고르면 이름·소개·자세히 보기 링크가 바뀝니다.</li>
+            <li>화살표 키로 옮겨 고를 수 있고 <code>role="tab"</code>으로 선택 상태를 읽습니다.</li>
+            <li>자세히 보기를 누르면 공원안내에서 같은 탱크가 열립니다(<code>/park-info#T3</code>).</li>
+            <li>모바일에서 카드를 손으로 넘기면 위 탱크 동그라미도 따라 바뀝니다.</li>
+            <li>동작 줄이기 설정이면 움직임을 끕니다. 흐르는 띠 글자는 버튼으로 멈출 수 있습니다.</li>
+          </ul>
+        </article>
+        <article class="fr">
+          <h4><span class="fr-id">FN-011</span>최신 행사 · 공지</h4>
+          <ul>
+            <li>진행 중·예정 행사 중 시작일이 가까운 3개, 공지는 고정 공지 먼저 최신순 5개를 보여줍니다.</li>
+            <li>없으면 "등록된 행사가 없습니다"를 보여줍니다.</li>
+          </ul>
+        </article>
+        <article class="fr">
+          <h4><span class="fr-id">FN-012</span>오늘의 공원</h4>
+          <ul>
+            <li>오늘 날짜 일력에 오늘 행사, 남은 해설 투어 시각(화·목·금·토 10:00, 15:00), 날씨를 보여줍니다.</li>
+            <li>날짜가 틀리지 않게 요청마다 한국 시각으로 그립니다. 그동안 같은 크기의 빈 일력을 보여줍니다.</li>
+            <li>날씨는 Open-Meteo에서 15분마다 받습니다. 공원 좌표와 날짜만 보내고, 실패하면 날씨 줄만 숨깁니다.</li>
+          </ul>
+        </article>
+
+        <h3>5.3 공원소개</h3>
+        <article class="fr">
+          <h4><span class="fr-id">FN-020</span>문화비축기지란 · 공원안내</h4>
+          <ul>
+            <li>공원안내는 직접 그린 약도 위에 T0~T6을 실제 위치에 가깝게 놓고, 고른 탱크를 사진 카드로 보여줍니다.</li>
+            <li>모바일은 탱크를 누르면 아래에서 창이 올라오고, 옆으로 넘기면 다음 탱크로 바뀝니다.</li>
+          </ul>
+        </article>
+        <article class="fr">
+          <h4><span class="fr-id">FN-021</span>오시는길 지도</h4>
+          <ul>
+            <li>카카오맵에 공원 위치를 표시하고 지하철·버스·자가용 탭으로 안내합니다.</li>
+            <li>지도 오른쪽에 확대·축소 버튼을 두고, 더 바꿀 수 없는 단계에서는 흐리게 표시합니다.</li>
+            <li>지하철은 6호선 색 노선 띠와 출구 번호로, 버스는 노선 종류를 글자로도 표시합니다.</li>
+          </ul>
+        </article>
+        <article class="fr">
+          <h4><span class="fr-id">FN-022</span>지도 앱 길찾기</h4>
+          <ul>
+            <li>길찾기 버튼을 누르면 카카오맵·네이버 지도·티맵을 고르는 창이 열립니다.</li>
+            <li>목적지는 문화비축기지로 채워지고, 출발지는 지도 앱의 현재 위치를 씁니다. 우리 앱은 위치 권한을 묻지 않습니다.</li>
+            <li>티맵은 웹 길찾기가 없어 휴대폰에서만 열립니다.</li>
+          </ul>
+        </article>
+        <article class="fr">
+          <h4><span class="fr-id">FN-100</span>이용안내 · 리플렛 · 공원전경</h4>
+          <ul>
+            <li>리플렛은 공식 누리집과 공원 지도로 안내합니다.</li>
+            <li>공원전경에서 크게 본 사진은 화살표 버튼이나 손가락으로 넘깁니다.</li>
+          </ul>
+        </article>
+
+        <h3>5.4 공지 · 행사 · 자주하는 질문</h3>
+        <article class="fr">
+          <h4><span class="fr-id">FN-030</span>공지 목록 · 검색</h4>
+          <ul>
+            <li>고정 공지(최대 3개)를 먼저, 나머지를 최신순으로 보여줍니다. 3일 안에 올라온 글은 새 글로 표시합니다.</li>
+            <li>검색은 제목과 본문에서 찾고, 고정 공지도 대상에 넣습니다.</li>
+            <li>쪽과 검색어는 주소에 남아 새로고침해도 유지됩니다. 모바일은 표 대신 카드 목록입니다.</li>
+          </ul>
+        </article>
+        <article class="fr">
+          <h4><span class="fr-id">FN-031</span>공지 상세</h4>
+          <ul>
+            <li>제목, 작성일, 조회수, 본문, 첨부파일, 이전 글·다음 글을 보여줍니다.</li>
+            <li>조회수는 같은 브라우저에서 하루 한 번만 올립니다. 없거나 삭제된 글은 404입니다.</li>
+          </ul>
+        </article>
+        <article class="fr">
+          <h4><span class="fr-id">FN-040</span>행사 목록 · 상태 필터</h4>
+          <ul>
+            <li>상태(진행 중 · 예정 · 종료 · 전체)는 저장하지 않고 오늘 날짜와 시작일·종료일로 계산합니다.</li>
+            <li>기본은 진행 중이고, 진행 중인 행사가 없으면 예정부터 보여줍니다.</li>
+            <li>포스터가 없으면 장소별 그림에 제목·기간·장소를 넣은 포스터를 자동으로 그립니다. 같은 행사는 늘 같은 포스터입니다.</li>
+            <li>끝난 행사는 포스터를 흑백으로 바꾸고 "종료된 행사" 도장을 찍습니다.</li>
+          </ul>
+        </article>
+        <article class="fr">
+          <h4><span class="fr-id">FN-041</span>행사 상세</h4>
+          <ul>
+            <li>포스터, 기간, 시간, 장소, 대상, 요금, 문의처, 본문, 관심 버튼, 오시는길 바로가기를 보여줍니다.</li>
+            <li>가져온 행사는 출처와 원래 안내 링크를 함께 표시합니다.</li>
+          </ul>
+        </article>
+        <article class="fr">
+          <h4><span class="fr-id">FN-042</span>행사 관심 등록 · 해제 <span class="who">회원</span></h4>
+          <ul>
+            <li>누르면 화면을 먼저 바꾸고 서버에 보냅니다. 실패하면 되돌리고 알림을 띄웁니다.</li>
+            <li>같은 행사를 두 번 등록해도 하나만 저장합니다. 끝난 행사는 버튼을 숨깁니다.</li>
+            <li>등록 상태를 <code>aria-pressed</code>로 읽습니다.</li>
+          </ul>
+        </article>
+        <article class="fr">
+          <h4><span class="fr-id">FN-050</span>자주하는 질문</h4>
+          <ul>
+            <li>분류(전체 · 이용 · 대관 · 시설 · 기타)와 검색으로 걸러 아코디언으로 보여줍니다. 여러 개를 함께 열 수 있습니다.</li>
+            <li>주소에 <code>#faq-12</code>가 있으면 그 질문을 열고 그 위치로 스크롤합니다.</li>
+            <li>결과가 없으면 1:1 문의하기 버튼을 보여줍니다.</li>
+          </ul>
+        </article>
+
+        <h3>5.5 문의</h3>
+        <article class="fr">
+          <h4><span class="fr-id">FN-060</span>문의 등록 <span class="who">회원</span></h4>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr><th>입력</th><th>규칙</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>분류</td><td>대관, 촬영, 시설 이용, 행사, 기타</td></tr>
+                <tr><td>제목</td><td>2~50자</td></tr>
+                <tr><td>내용</td><td>10~2000자, 남은 글자 수 표시</td></tr>
+                <tr><td>첨부파일</td><td>최대 3개, 각 10MB, jpg · png · pdf</td></tr>
+                <tr><td>개인정보 동의</td><td>필수</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li>파일을 고르면 바로 올리고, 서버는 확장자뿐 아니라 실제 파일 형식도 확인합니다.</li>
+            <li>올리는 중에는 등록 버튼을 막고, 여러 번 눌러도 문의는 하나만 생깁니다.</li>
+            <li>에러는 칸 아래에 쓰고 첫 에러 칸으로 포커스를 옮깁니다.</li>
+            <li>등록하면 "접수" 상태로 시작하고 내 문의 상세로 이동합니다.</li>
+          </ul>
+        </article>
+        <article class="fr">
+          <h4><span class="fr-id">FN-061</span>내 문의 목록 <span class="who">회원</span></h4>
+          <ul>
+            <li>내가 쓴 문의만 최신순 10개씩, 분류·제목·작성일·상태(접수 / 답변 완료)를 보여줍니다.</li>
+          </ul>
+        </article>
+        <article class="fr">
+          <h4><span class="fr-id">FN-062</span>내 문의 상세 · 수정 · 삭제 <span class="who">회원</span></h4>
+          <ul>
+            <li>다른 사람의 문의 주소로 들어오면 404입니다. 문의가 있는지도 알리지 않습니다.</li>
+            <li>"접수" 상태에서만 수정·삭제할 수 있고, 답변이 달리면 서버에서도 막습니다.</li>
+          </ul>
+        </article>
+
+        <h3>5.6 회원</h3>
+        <article class="fr">
+          <h4><span class="fr-id">FN-070</span>소셜 로그인</h4>
+          <ul>
+            <li>웹은 카카오·구글, iOS 앱은 여기에 Apple 로그인을 더합니다.</li>
+            <li>처음 로그인하면 회원을 만들고 약관 동의 화면을 한 번 보여줍니다. 약관은 새 탭 대신 모달로 엽니다.</li>
+            <li>로그인 후 <code>next</code> 주소로 돌아갑니다. <code>next</code>는 우리 사이트 주소만 받습니다.</li>
+            <li><code>next</code>가 없으면 회원은 마이페이지, 관리자는 <code>/admin</code>으로 갑니다. 앱에서는 관리자도 마이페이지로 갑니다.</li>
+            <li>앱에서 구글 로그인은 웹뷰가 아니라 인앱 인증 세션으로 엽니다.</li>
+          </ul>
+        </article>
+        <article class="fr">
+          <h4><span class="fr-id">FN-071</span>로그아웃</h4>
+          <ul>
+            <li>"로그아웃하시겠습니까?"로 묻고, 끝나면 "로그아웃되었습니다"를 띄웁니다. 화면을 새로 불러와 이전 이름이 남지 않게 합니다.</li>
+          </ul>
+        </article>
+        <article class="fr">
+          <h4><span class="fr-id">FN-072</span>회원 탈퇴</h4>
+          <ul>
+            <li>확인 창에서 지워지는 것(관심 행사, 알림 설정, 문의 내역)을 안내합니다.</li>
+            <li>회원 정보, 소셜 연결, 세션, 관심 행사, 기기 토큰, 문의와 첨부파일을 지웁니다.</li>
+            <li>Apple 로그인 회원은 Apple 연결도 끊습니다. 끊기에 실패해도 탈퇴는 끝냅니다.</li>
+            <li>같은 창을 "탈퇴되었습니다"로 바꾸고, 확인을 누르면 메인으로 갑니다.</li>
+          </ul>
+        </article>
+        <article class="fr">
+          <h4><span class="fr-id">FN-073</span>관심 행사 목록</h4>
+          <ul>
+            <li>진행 중 · 예정 · 종료로 나눠 보여주고, 바로 해제할 수 있습니다.</li>
+          </ul>
+        </article>
+        <article class="fr">
+          <h4><span class="fr-id">FN-074</span>닉네임 변경</h4>
+          <ul>
+            <li>처음에는 소셜 계정 이름을 씁니다. 2~12자, 한글·영문·숫자·띄어쓰기. 겹쳐도 됩니다.</li>
+          </ul>
+        </article>
+
+        <h3>5.7 푸시 알림 (앱)</h3>
+        <article class="fr">
+          <h4><span class="fr-id">FN-080</span>알림 권한 · 기기 토큰</h4>
+          <ul>
+            <li>앱 첫 실행 때 바로 묻지 않습니다. 처음 관심 행사를 등록하거나 문의를 남길 때 이유를 먼저 보여주고 묻습니다.</li>
+            <li>허용하면 기기 토큰을 저장하고(회원 1명이 여러 기기 가능), 로그아웃하면 그 기기 토큰을 지웁니다.</li>
+          </ul>
+        </article>
+        <article class="fr">
+          <h4><span class="fr-id">FN-081</span>알림 설정</h4>
+          <ul>
+            <li>관심 행사 알림, 문의 답변 알림을 따로 켜고 끕니다. 기본은 둘 다 켜짐입니다.</li>
+            <li>iOS 알림 권한이 꺼져 있으면 스위치를 막고 iOS 설정으로 안내합니다.</li>
+          </ul>
+        </article>
+        <article class="fr">
+          <h4><span class="fr-id">FN-082</span>관심 행사 시작 전 알림</h4>
+          <ul>
+            <li>매일 10:00에 내일 시작하는 관심 행사를 "내일 시작해요 · {행사명} · {장소}"로 보냅니다.</li>
+            <li>같은 회원·같은 행사로는 한 번만 보냅니다. 누르면 행사 상세가 열립니다.</li>
+          </ul>
+        </article>
+        <article class="fr">
+          <h4><span class="fr-id">FN-083</span>문의 답변 알림</h4>
+          <ul>
+            <li>답변이 처음 등록될 때 "문의에 답변이 등록되었어요"를 보냅니다. 답변 수정 때는 보내지 않습니다.</li>
+            <li>알림이 실패해도 답변 저장은 성공으로 처리합니다.</li>
+          </ul>
+        </article>
+
+        <h3>5.8 관리자</h3>
+        <article class="fr">
+          <h4><span class="fr-id">FN-090</span>접근 제어</h4>
+          <ul>
+            <li>화면과 API 둘 다에서 <code>role = ADMIN</code>을 확인합니다. 비회원은 로그인 화면, 회원은 403입니다.</li>
+          </ul>
+        </article>
+        <article class="fr">
+          <h4><span class="fr-id">FN-091</span>공지 등록 · 수정 · 삭제</h4>
+          <ul>
+            <li>제목 2~100자, 첨부 최대 5개. 고정 공지는 3개까지입니다.</li>
+            <li>삭제는 표시만 하고(소프트 삭제), 저장하면 공지 목록과 메인을 새로 만듭니다.</li>
+          </ul>
+        </article>
+        <article class="fr">
+          <h4><span class="fr-id">FN-092</span>행사 등록 · 수정 · 삭제</h4>
+          <ul>
+            <li>종료일은 시작일보다 앞설 수 없습니다. 대표 이미지는 jpg · png · webp, 5MB까지입니다.</li>
+            <li>시작일을 바꾸면 알림 시점도 새 날짜를 따릅니다.</li>
+          </ul>
+        </article>
+        <article class="fr">
+          <h4><span class="fr-id">FN-093</span>FAQ 관리</h4>
+          <ul>
+            <li>질문 200자, 답변 2000자까지. 순서는 끌어서 놓기 대신 위·아래 버튼으로 바꿔 키보드로도 쓸 수 있습니다.</li>
+          </ul>
+        </article>
+        <article class="fr">
+          <h4><span class="fr-id">FN-094</span>문의 답변</h4>
+          <ul>
+            <li>상태·분류로 거르고, 오래된 미답변부터 보여줍니다.</li>
+            <li>답변은 10~2000자. 등록하면 "답변 완료"로 바뀌고 알림을 보냅니다.</li>
+          </ul>
+        </article>
+        <article class="fr">
+          <h4><span class="fr-id">FN-095</span>대시보드</h4>
+          <ul>
+            <li>미답변 문의 수와 진행 중 행사 수를 보여줍니다.</li>
+          </ul>
+        </article>
+        <article class="fr">
+          <h4><span class="fr-id">FN-099</span>관리자 화면 체험</h4>
+          <ul>
+            <li>웹 로그인 화면의 "관리자 화면 체험하기"로 소셜 로그인 없이 관리자 화면을 둘러봅니다. 앱에서는 숨깁니다.</li>
+            <li>체험 중에는 위쪽에 노란 띠를 두고, 저장 요청은 "체험 모드라 실제로는 저장되지 않아요"로 막습니다.</li>
+            <li>실제 문의 대신 예시 문의를 보여줍니다.</li>
+          </ul>
+        </article>
+
+        <h3>5.9 행사 · 공지 자동 가져오기</h3>
+        <p>매일 05:00에 세 곳에서 가져오고, 관리자는 행사 관리의 "행사 가져오기"로 바로 실행할 수 있습니다.</p>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr><th>기능</th><th>출처</th><th>규칙</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num"><span class="fr-id">FN-096</span></td>
+                <td>서울시 문화행사 정보 (서울 열린데이터광장)</td>
+                <td>장소나 제목에 문화비축기지가 있는 행사만. 포스터도 가져오며, 하나라도 실패하면 이번 회차는 저장하지 않음</td>
+              </tr>
+              <tr>
+                <td class="num"><span class="fr-id">FN-097</span></td>
+                <td>공연예술통합전산망(KOPIS)</td>
+                <td>문화비축기지의 2026년 이후 공연만. 회차별로 등록된 축제는 하나로 합침. 포스터는 쓰지 않고 자동 포스터</td>
+              </tr>
+              <tr>
+                <td class="num"><span class="fr-id">FN-098</span></td>
+                <td>서울의 공원 새소식</td>
+                <td>최근 90일 글. 행사·공연·전시는 행사로, 나머지는 공지로. 공공누리 유형에 따라 본문 또는 링크만 넣음</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>세 곳 모두 원래 번호로 중복을 막고, 관리자가 고치거나 지운 글은 다시 덮어쓰지 않습니다.</p>
+      </section>
+
+      <section id="s6">
+        <h2><span class="no">6</span>API</h2>
+        <p>
+          화면을 그릴 때의 조회는 서버 컴포넌트가 서비스 함수를 직접 부르고, 버튼·폼과 앱의 요청은
+          <code>/api</code> Route Handler를 거칩니다. 권한 확인과 입력 검증은 서비스 함수 안에서 한 번 더 합니다.
+        </p>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr><th>묶음</th><th>주소</th><th>권한</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>공지 · 행사 · FAQ · 검색</td><td><code>/api/notices</code> · <code>/api/events</code> · <code>/api/faqs</code> · <code>/api/search</code></td><td>전체</td></tr>
+              <tr><td>관심 행사</td><td><code>PUT · DELETE /api/events/{id}/favorite</code> · <code>/api/me/favorites</code></td><td>회원</td></tr>
+              <tr><td>문의 · 파일</td><td><code>/api/inquiries</code> · <code>/api/uploads</code></td><td>회원</td></tr>
+              <tr><td>내 정보 · 탈퇴</td><td><code>GET · PATCH · DELETE /api/me</code> · <code>/api/me/agreements</code></td><td>회원</td></tr>
+              <tr><td>기기 · 알림 설정</td><td><code>/api/me/devices</code> · <code>/api/me/notification-settings</code></td><td>회원</td></tr>
+              <tr><td>관리자</td><td><code>/api/admin/notices · events · faqs · inquiries · dashboard</code></td><td>관리자</td></tr>
+              <tr><td>예약 작업</td><td><code>/api/cron/event-reminders · cleanup-uploads · sync-events</code></td><td>시스템</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>6.1 에러 응답</h3>
+        <pre class="flow">{ "error": { "code": "VALIDATION_ERROR", "message": "제목을 2자 이상 입력해 주세요.", "field": "title" } }</pre>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr><th class="num">HTTP</th><th>code</th><th>뜻</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="num">400</td><td><code>VALIDATION_ERROR</code></td><td>입력값 오류. <code>field</code>에 칸 이름</td></tr>
+              <tr><td class="num">401</td><td><code>UNAUTHORIZED</code></td><td>로그인 필요</td></tr>
+              <tr><td class="num">403</td><td><code>FORBIDDEN</code></td><td>권한 없음</td></tr>
+              <tr><td class="num">404</td><td><code>NOT_FOUND</code></td><td>없음, 또는 남의 문의</td></tr>
+              <tr><td class="num">409</td><td><code>CONFLICT</code></td><td>지금 상태에서 할 수 없음 (답변 달린 문의 수정, 고정 공지 3개 초과)</td></tr>
+              <tr><td class="num">413 · 415</td><td><code>PAYLOAD_TOO_LARGE</code> · <code>UNSUPPORTED_MEDIA_TYPE</code></td><td>파일 용량 · 형식</td></tr>
+              <tr><td class="num">429</td><td><code>TOO_MANY_REQUESTS</code></td><td>요청 제한 초과</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted">상태를 바꾸는 요청은 <code>Origin</code> 헤더가 우리 도메인인지 확인합니다.</p>
+      </section>
+
+      <section id="s7">
+        <h2><span class="no">7</span>데이터</h2>
+        <p>PostgreSQL과 Prisma를 씁니다. 실제 기준은 <code>apps/web/prisma/schema.prisma</code>입니다.</p>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr><th>테이블</th><th>내용</th><th>제약</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>User</code></td><td>회원과 알림 설정</td><td><code>role</code> 기본 USER</td></tr>
+              <tr><td><code>Account</code> · <code>Session</code></td><td>소셜 계정 연결, 로그인 세션 (Auth.js)</td><td>(provider, providerAccountId) 유일</td></tr>
+              <tr><td><code>Notice</code></td><td>공지</td><td>소프트 삭제. 가져온 글은 <code>sourceId</code>로 구분</td></tr>
+              <tr><td><code>Event</code></td><td>행사</td><td>상태 컬럼 없음(날짜로 계산). 날짜는 <code>date</code> 타입</td></tr>
+              <tr><td><code>EventFavorite</code></td><td>관심 행사</td><td>(userId, eventId) 복합 키로 중복 등록 막음</td></tr>
+              <tr><td><code>Faq</code></td><td>자주하는 질문</td><td>(category, sortOrder) 순서</td></tr>
+              <tr><td><code>Inquiry</code> · <code>InquiryAnswer</code></td><td>문의와 답변</td><td>문의 1개에 답변 1개</td></tr>
+              <tr><td><code>Attachment</code></td><td>공지·문의 첨부파일 정보 (파일은 R2)</td><td>먼저 올리고 나중에 연결</td></tr>
+              <tr><td><code>DeviceToken</code> · <code>PushLog</code></td><td>푸시 토큰, 보낸 알림 기록</td><td>같은 행사 알림 중복 발송 막음</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>7.1 설계 결정</h3>
+        <ul>
+          <li>행사 상태를 저장하면 매일 고쳐야 해서, 조회할 때 오늘 날짜와 비교해 계산합니다.</li>
+          <li>공지·행사는 되살릴 수 있게 소프트 삭제, 문의·FAQ는 실제로 지웁니다.</li>
+          <li>회원 ID는 추측하기 어려운 문자열, 공지·행사는 <code>/notice/12</code>처럼 짧은 숫자를 씁니다.</li>
+          <li>회원이 탈퇴해도 관리자가 쓴 공지와 답변은 남기고 작성자만 비웁니다.</li>
+        </ul>
+      </section>
+
+      <section id="s8">
+        <h2><span class="no">8</span>범위 제외</h2>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr><th>항목</th><th>이유</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>다국어</td><td>v1에 버튼만 있었음. 다음 버전 후보</td></tr>
+              <tr><td>대관 온라인 예약 · 결제</td><td>1:1 문의로 대신함</td></tr>
+              <tr><td>뉴스레터</td><td>메일 발송 인프라가 필요함</td></tr>
+              <tr><td>이메일 · 비밀번호 가입</td><td>소셜 로그인만 씀</td></tr>
+              <tr><td>다크 모드</td><td>2026-12-17에 뺌. 어두운 바탕에서는 원색과 검정 테두리가 살지 않음</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="doc">
+      <span>문화비축기지 리뉴얼 v2 — 기능명세서</span>
+      <a href="https://github.com/seokachu/culturetank" target="_blank" rel="noopener noreferrer">github.com/seokachu/culturetank</a>
+    </footer>
+  </div>
+</body>
+</html>

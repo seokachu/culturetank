@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>문화비축기지 Docs — 기능명세서</title>
+  <meta name="description" content="문화비축기지 리뉴얼 v2의 기능명세서와 기록" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap" />
+  <link rel="stylesheet" href="/docs/docs.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="/docs">문화비축기지 Docs</a>
+      <nav>
+        <a href="/">서비스로 이동</a>
+        <a href="https://github.com/seokachu/culturetank" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+
+    <header class="doc">
+      <h1>문화비축기지 <mark>Docs</mark></h1>
+      <p class="sub">기능명세서</p>
+      <p class="desc">
+        2021년에 만든 정적 사이트(v1)를 Next.js와 직접 만든 백엔드로 다시 만든
+        문화비축기지 리뉴얼(v2)의 기능명세입니다. 지금 배포된 화면과 코드를 기준으로 적었습니다.
+      </p>
+    </header>
+
+    <div class="cards">
+      <a class="card yellow" href="/docs/spec.html">
+        <div class="labels">
+          <span class="badge current">현행</span>
+          <span class="badge">v2</span>
+        </div>
+        <h2>기능명세서 v2</h2>
+        <p>
+          공원 안내, 공지·행사·자주하는 질문, 1:1 문의, 소셜 로그인, 관리자,
+          iOS 앱 푸시까지 화면별 기능과 규칙을 정리했습니다. API와 데이터 구조도 함께 담았습니다.
+        </p>
+        <span class="more">문서 보기 →</span>
+      </a>
+
+      <a class="card" href="/v1/index.html">
+        <div class="labels">
+          <span class="badge">구버전</span>
+          <span class="badge">2021</span>
+        </div>
+        <h2>v1 사이트</h2>
+        <p>
+          HTML·CSS·JS로 만든 11개 페이지입니다. 모바일 화면이 없고 검색·공지·문의는
+          화면만 있었습니다. 고치지 않고 그대로 보관합니다.
+        </p>
+        <span class="more">v1 보기 →</span>
+      </a>
+    </div>
+
+    <section>
+      <h2>작업 기록</h2>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="num">날짜</th>
+              <th class="num">단계</th>
+              <th>내용</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">2021</td>
+              <td class="num"><span class="badge">v1</span></td>
+              <td>서울의 공원 문화비축기지 페이지 리뉴얼 (HTML·CSS·JS, 11개 페이지)</td>
+            </tr>
+            <tr>
+              <td class="num">2026-12-13</td>
+              <td class="num"><span class="badge">준비</span></td>
+              <td>v1을 <code>/v1/</code>에 동결, v1 ↔ v2 전환 버튼, 현황 분석</td>
+            </tr>
+            <tr>
+              <td class="num">2026-12-15</td>
+              <td class="num"><span class="badge blue">설계·개발</span></td>
+              <td>PRD·IA·기능명세서·API 명세·ERD, 전체 화면 퍼블리싱, Route Handler와 Prisma로 백엔드 연결</td>
+            </tr>
+            <tr>
+              <td class="num">2026-12-17</td>
+              <td class="num"><span class="badge pink">디자인</span></td>
+              <td>모든 화면에 팝 테마 적용, 다크 모드 삭제</td>
+            </tr>
+            <tr>
+              <td class="num">2026-12-18</td>
+              <td class="num"><span class="badge orange">배포</span></td>
+              <td>첫 배포, 카카오 로그인·카카오맵 연결, 행사·공지 자동 가져오기, 관리자 화면 체험</td>
+            </tr>
+            <tr>
+              <td class="num">2026-12-20</td>
+              <td class="num"><span class="badge yellow">앱</span></td>
+              <td>iOS 앱 Apple 로그인과 탈퇴 시 연결 해제, App Store 심사 준비</td>
+            </tr>
+            <tr>
+              <td class="num">2026-12-22</td>
+              <td class="num"><span class="badge current">현행</span></td>
+              <td>직접 찍지 않은 탱크 사진을 직접 그린 그림으로 교체, 앱 이름 "탱크산책"</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="doc">
+      <span>문화비축기지 리뉴얼 v2 · 개인 포트폴리오, 비공식</span>
+      <a href="https://github.com/seokachu/culturetank" target="_blank" rel="noopener noreferrer">github.com/seokachu/culturetank</a>
+    </footer>
+  </div>
+</body>
+</html>
