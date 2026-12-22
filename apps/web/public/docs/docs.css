@@ -180,6 +180,18 @@ a.card:hover {
   font-weight: 700;
   font-size: 14.5px;
 }
+.card .links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.card .links a {
+  text-decoration: none;
+}
+.card .links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
 /* ---------- 배지 ---------- */
 .badge {
