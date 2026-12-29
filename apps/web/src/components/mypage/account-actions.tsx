@@ -55,7 +55,7 @@ export function AccountActions({ logout }: { logout: () => Promise<void> }) {
     <div className="flex items-center justify-between">
       <AlertDialog>
         <AlertDialogTrigger asChild>
-          <Button variant="outline" className="h-11 rounded-full px-5" disabled={pending}>
+          <Button variant="outline" size="lg" disabled={pending}>
             로그아웃
           </Button>
         </AlertDialogTrigger>
@@ -80,7 +80,7 @@ export function AccountActions({ logout }: { logout: () => Promise<void> }) {
       </AlertDialog>
       <AlertDialog open={open} onOpenChange={(v) => (done && !v ? finish() : setOpen(v))}>
         <AlertDialogTrigger asChild>
-          <Button variant="link" className="h-11 text-muted-foreground">
+          <Button variant="link" size="lg" className="px-2.5 text-muted-foreground">
             회원 탈퇴
           </Button>
         </AlertDialogTrigger>
@@ -104,7 +104,7 @@ export function AccountActions({ logout }: { logout: () => Promise<void> }) {
                 <AlertDialogDescription asChild>
                   <div>
                     <p>탈퇴하면 아래 정보가 바로 삭제되고 되돌릴 수 없어요.</p>
-                    <ul className="mt-2 list-disc pl-5">
+                    <ul className="mx-auto mt-2 w-fit list-disc pl-5 text-left sm:mx-0">
                       <li>관심 행사와 알림 설정</li>
                       <li>문의 내역과 첨부파일</li>
                       <li>로그인 연결 정보</li>
